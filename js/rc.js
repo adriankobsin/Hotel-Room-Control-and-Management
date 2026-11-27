@@ -1,46 +1,55 @@
-/* Room Control tablet screen: light silver/gold, bound to the live suite (S.room). */
+/* Room Control tablet: dark gold, bound to the live suite (S.room). */
 (function(){
 const A=window.APP;if(!A)return;
-const {$,commit,R,ZONES,SCENES}=A;
+const {$,commit,R,ZONES}=A;
 A.SCENES.dining={l:Object.fromEntries(ZONES.map(([k],i)=>[k,[60,40,50,70,30,40,20,30,50][i]])),cct:3000,sheer:100,black:100,shade:100,tv:false,music:true};
 A.T.en.sc.dining='Dining';
-const ORDER=['welcome','relax','read','dining','sleep','off'];
-const NAME={welcome:'Welcome',relax:'Relax',read:'Reading',dining:'Dining',sleep:'Night',off:'All Off'};
-const ICON={welcome:'<path d="M5 21V4l10-1v18M15 21h4V6h-4M11 12h.01"/>',relax:'<path d="M3 15h18M5 15V9a3 3 0 0 1 6 0v6M4 19v-4M20 19v-4"/>',read:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',dining:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/>',sleep:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',off:'<path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/>'};
-const st={zone:'Living',unit:'C'};
-const ZGROUP={Living:z=>z!=='Bedroom'&&z!=='Bathroom'};
+const IC={welcome:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',relax:'<path d="M3 15h18M5 15V9a3 3 0 0 1 6 0v6M4 19v-4M20 19v-4"/>',read:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',dining:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/>',sleep:'<rect x="4" y="9" width="16" height="9" rx="1"/><path d="M4 13h16M7 9V6h10v3"/>',off:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10zM17 3v3M15.5 4.5h3"/>'};
+const NAME={welcome:'Bright',relax:'Relax',read:'Reading',dining:'Dining',sleep:'Bedtime',off:'All Off'};
+const st={zone:'Bedroom',unit:'F',page:'room'};
 const toU=c=>st.unit==='C'?c:c*9/5+32;
-function dial(r){const a=(r.set-16)/14,ang=-225+270*a,rad=d=>d*Math.PI/180,P=(d,R)=>[110+R*Math.cos(rad(d)),110+R*Math.sin(rad(d))];
- const [x0,y0]=P(-225,86),[x1,y1]=P(ang,86),big=270*a>180?1:0;
- return `<svg id="rcDial" viewBox="0 0 220 220" role="slider" aria-label="Set temperature" aria-valuemin="16" aria-valuemax="30" aria-valuenow="${r.set}" tabindex="0"><path d="M${P(-225,86)} A86 86 0 1 1 ${P(45,86)}" fill="none" stroke="#c9ced5" stroke-width="10" stroke-linecap="round"/><path d="M${x0} ${y0} A86 86 0 ${big} 1 ${x1} ${y1}" fill="none" stroke="#f4b942" stroke-width="10" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="12" fill="#a8700a" stroke="#fff" stroke-width="3"/><text x="110" y="112" text-anchor="middle" style="font:500 46px 'Cormorant Garamond',serif;fill:#1f2329">${toU(r.set).toFixed(1)}°</text><text x="110" y="136" text-anchor="middle" style="font:500 12px Jost;fill:#4b535d">Room ${toU(r.act).toFixed(1)}° · ${r.hum}%</text></svg>`}
-function render(){const r=R(),root=$('rcRoot');if(!root)return;
+const PAGES=[['room','Room Control'],['lights','Lights'],['curtains','Curtains'],['services','Services'],['full','Full panel']];
+function dial(r){const a=(r.set-16)/14,ang=(90+180*a)*Math.PI/180,C=320,R1=300,R2=225;let t='';
+ for(let i=0;i<=120;i++){const q=(90+1.5*i)*Math.PI/180,x1=C+R1*Math.cos(q),y1=C+R1*Math.sin(q),x2=C+(R1-(i%5?10:20))*Math.cos(q),y2=C+(R1-(i%5?10:20))*Math.sin(q);t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8a7550" stroke-opacity="${i%5?.45:.8}"/>`}
+ const mx=C+(R2+30)*Math.cos(ang),my=C+(R2+30)*Math.sin(ang),dx=Math.cos(ang),dy=Math.sin(ang),px=-dy,py=dx;
+ const pts=[[mx+dx*-18,my+dy*-18],[mx+px*14,my+py*14],[mx+dx*18,my+dy*18],[mx-px*14,my-py*14]].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+ return `<svg class="rc-dial2" id="rcDial" viewBox="0 0 640 640" role="slider" aria-label="Set temperature" aria-valuemin="16" aria-valuemax="30" aria-valuenow="${r.set}" tabindex="0"><defs><radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#c9a15c" stop-opacity=".12"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#f3d9a4" stop-opacity=".55"/><stop offset="1" stop-color="#f3d9a4" stop-opacity="0"/></radialGradient></defs><circle cx="320" cy="320" r="310" fill="url(#rg)" stroke="#3a3326"/><circle cx="320" cy="320" r="225" fill="none" stroke="#2c271d"/>${t}<circle cx="${mx}" cy="${my}" r="46" fill="url(#gl)"/><polygon points="${pts}" fill="#f3d9a4"/><text x="120" y="345" style="font:300 78px Jost">${Math.round(toU(r.set))}°</text><text x="122" y="378" text-anchor="start" style="font:400 15px Jost;fill:#b8ab92">Room ${toU(r.act).toFixed(1)}° · ${r.hum}%</text></svg>`}
+function body(r){
+ if(st.page==='lights')return `<div class="rc-lab">Lighting zones</div><div class="rc-page">${ZONES.map(([k,n])=>`<div class="row"><label for="rz-${k}">${n}</label><input id="rz-${k}" type="range" min="0" max="100" value="${r.l[k]}" data-z2="${k}"><output>${r.l[k]}%</output></div>`).join('')}</div>`;
+ if(st.page==='curtains')return `<div class="rc-lab">Curtains</div><div class="rc-page">${[['sheer','Sheer curtains'],['black','Blackout curtains'],['shade','Bathroom shade']].map(([k,n])=>`<div class="row"><label for="rc-${k}">${n}</label><input id="rc-${k}" type="range" min="0" max="100" step="5" value="${r[k]}" data-cv="${k}"><output>${r[k]}%</output></div>`).join('')}</div><div class="rc-cur2"><button data-cur="open" type="button">Open All</button><button data-cur="close" type="button">Close All</button></div>`;
+ if(st.page==='services')return `<div class="rc-lab">Guest services</div><div class="rc-tog"><button data-svc="dnd" class="${r.dnd?'on':''}" type="button">Do not disturb<br><small>${r.dnd?'On':'Off'}</small></button><button data-svc="mur" class="${r.mur?'on':''}" type="button">Make up room<br><small>${r.mur?'Requested':'Off'}</small></button></div>`;
+ const keys=st.zone==='Living'?['welcome','relax','read','dining','sleep','off']:['welcome','read','sleep','off'];
  const fans=[['off','AC Off'],['low','Low'],['medium','Medium'],['high','High'],['auto','Auto'],['eco','Eco']];
- const fanOn=k=>k==='off'?r.mode==='off':k==='eco'?(r.mode!=='off'&&r.fan==='low'&&r.eco):(r.mode!=='off'&&r.fan===k&&!r.eco);
- root.innerHTML=`<div class="rc"><div class="rc-h"><div><h2>Room Control</h2><small>Suite 2808 · ${r.in?r.guest:'Vacant'}</small></div><div class="rc-unit"><button data-u="C" class="${st.unit==='C'?'on':''}" type="button">°C</button> <button data-u="F" class="${st.unit==='F'?'on':''}" type="button">°F</button></div></div>
- <div class="rc-tabs">${['Living','Bedroom','Bathroom'].map(z=>`<button data-z="${z}" class="${st.zone===z?'on':''}" type="button">${z}</button>`).join('')}</div>
- <div class="rc-grid"><div><div class="rc-scenes">${ORDER.map(k=>`<button class="sc ${r.scene===k?'on':''}" data-sc="${k}" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28">${ICON[k]}</svg>${NAME[k]}</button>`).join('')}</div>
- <div class="rc-card" style="margin-top:12px"><h3>${st.zone} lighting</h3>${ZONES.filter(([k,n,g])=>st.zone==='Living'?!/bed|bath/i.test(g):new RegExp(st.zone.slice(0,4),'i').test(g)).map(([k,n])=>`<div class="row"><label for="rz-${k}">${n}</label><input id="rz-${k}" type="range" min="0" max="100" value="${r.l[k]}" data-z2="${k}"><output>${r.l[k]}%</output></div>`).join('')||'<p class="rc-note">No lighting zones in this area.</p>'}</div></div>
- <div><div class="rc-card rc-dial"><h3>Temperature</h3>${dial(r)}<div class="rc-seg">${fans.map(([k,n])=>`<button data-fan="${k}" class="${fanOn(k)?'on':''}" type="button">${n}</button>`).join('')}</div></div>
- <div class="rc-cur"><button data-cur="open" type="button">Open all curtains</button><button data-cur="close" type="button">Close all curtains</button></div></div></div>
- <div class="rc-dock"><button class="on" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Room</button><button data-svc="dnd" class="${r.dnd?'on':''}" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>DND</button><button data-svc="mur" class="${r.mur?'on':''}" type="button"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 8V6"/></svg>Make up</button><button data-go="suite" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>Full panel</button></div>
- <p class="rc-note">Simulated room. Setpoint, scenes and curtains drive the same live state as the Guest suite panel and Reception.</p></div>`}
-function setFromPointer(svg,e){const b=svg.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;let d=Math.atan2(y,x)*180/Math.PI;if(d<-225+360&&d>45&&d<=135){d=d<90?45:135}
- let t=d;if(t>45)t=t-360;if(t<-225)t+=360;if(t<-225||t>45){t=t>-90?45:-225}
- const v=16+14*((t+225)/270);const r=R();r.set=Math.max(16,Math.min(30,Math.round(v*2)/2));if(r.mode==='off')r.mode='cool';return r}
+ const on=k=>k==='off'?r.mode==='off':r.mode!=='off'&&(k==='eco'?!!r.eco:(!r.eco&&r.fan===k));
+ return `<div class="rc-lab">Lighting scenes</div><div class="rc-sc ${keys.length>4?'six':''}">${keys.map(k=>`<button data-sc="${k}" class="${r.scene===k?'on':''}" type="button"><svg viewBox="0 0 24 24">${IC[k]}</svg>${NAME[k]}</button>`).join('')}</div>
+ <div class="rc-lab">Controls<span class="rc-u"><button data-u="C" class="${st.unit==='C'?'on':''}" type="button">°C</button><button data-u="F" class="${st.unit==='F'?'on':''}" type="button">°F</button></span></div>
+ <div class="rc-fan">${fans.map(([k,n])=>`<button data-fan="${k}" class="${on(k)?'on':''}" type="button">${n}</button>`).join('')}</div>
+ <div class="rc-cur2"><button data-cur="open" type="button">Open All</button><button data-cur="close" type="button">Close All</button></div>`}
+function render(){const r=R(),root=$('rcRoot');if(!root||(document.activeElement&&root.contains(document.activeElement)&&document.activeElement.type==='range'))return;
+ const d=new Date();
+ root.innerHTML=`<div class="rc"><div class="rc-top"><span>${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} &nbsp; ${d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</span><span>Suite 2808 · ${r.in?r.guest:'Vacant'}</span></div>
+ <div class="rc-main"><div class="rc-hd"><button class="rc-back" data-go="suite" type="button" aria-label="Back to guest panel">←</button><h2>Room Control</h2></div>
+ <div class="rc-seg2">${['Living','Bedroom','Bathroom'].map(z=>`<button data-z="${z}" class="${st.zone===z?'on':''}" type="button">${z}</button>`).join('')}</div>${body(r)}</div>
+ ${dial(r)}
+ <button class="rc-fab" data-go="admin" type="button" aria-label="Menu">≡</button>
+ <nav class="rc-nav" aria-label="Room control sections">${PAGES.map(([k,n])=>`<button data-page="${k}" class="${st.page===k?'on':''}" type="button">${n}</button>`).join('')}</nav>
+ <div class="rc-note">Simulated room. Drives the same live state as the Guest suite panel and Reception.</div></div>`}
+function setFromPointer(svg,e){const b=svg.getBoundingClientRect(),x=e.clientX-(b.left+b.width/2),y=e.clientY-(b.top+b.height/2);let g=Math.atan2(y,x)*180/Math.PI;if(g<0)g+=360;if(g<90)g=90;if(g>270)g=g<315?270:90;
+ const r=R();r.set=Math.max(16,Math.min(30,Math.round((16+14*(g-90)/180)*2)/2));if(r.mode==='off')r.mode='cool'}
 document.addEventListener('click',e=>{const root=$('rcRoot');if(!root||!root.contains(e.target))return;const t=e.target.closest('button');if(!t)return;const r=R(),d=t.dataset;
  if(d.u){st.unit=d.u;return render()}if(d.z){st.zone=d.z;return render()}
+ if(d.page){if(d.page==='full'){location.hash='#suite';return}st.page=d.page;return render()}
  if(d.sc){A.applyScene(d.sc);return}
  if(d.fan){if(d.fan==='off'){r.mode='off';r.eco=false}else{if(r.mode==='off')r.mode='cool';r.eco=d.fan==='eco';r.fan=d.fan==='eco'?'low':d.fan}return commit('Climate set from room control: '+t.textContent)}
  if(d.cur){const v=d.cur==='open'?100:0;r.sheer=v;r.black=v;r.shade=v;return commit(d.cur==='open'?'All curtains opened':'All curtains closed')}
  if(d.svc){r[d.svc]=!r[d.svc];if(r[d.svc])r[d.svc==='dnd'?'mur':'dnd']=false;return commit(d.svc==='dnd'?(r.dnd?'Do not disturb on':'Do not disturb off'):(r.mur?'Make up room requested':'Make up room cleared'))}
- if(d.go){location.hash='#'+d.go}});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.z2){const r=R();r.l[t.dataset.z2]=+t.value;r.scene='';t.nextElementSibling.textContent=t.value+'%';A.commit()}});
+ if(d.go)location.hash='#'+d.go});
+document.addEventListener('input',e=>{const t=e.target,r=R();if(!t.dataset)return;if(t.dataset.z2){r.l[t.dataset.z2]=+t.value;r.scene=''}else if(t.dataset.cv){r[t.dataset.cv]=+t.value}else return;t.nextElementSibling.textContent=t.value+'%';A.commit()});
 let drag=false;document.addEventListener('pointerdown',e=>{const s=e.target.closest&&e.target.closest('#rcDial');if(s){drag=true;setFromPointer(s,e);A.commit()}});
 document.addEventListener('pointermove',e=>{if(!drag)return;const s=$('rcDial');if(s){setFromPointer(s,e);A.commit()}});
 document.addEventListener('pointerup',()=>{if(drag){drag=false;A.commit('Setpoint set to '+R().set.toFixed(1)+'°')}});
 document.addEventListener('keydown',e=>{if(e.target.id==='rcDial'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){const r=R();r.set=Math.max(16,Math.min(30,r.set+(e.key==='ArrowUp'?.5:-.5)));commit();setTimeout(()=>{const d=$('rcDial');d&&d.focus()},0)}});
-render();
-const mo=new MutationObserver(()=>{});window.addEventListener('storage',render);window.addEventListener('hashchange',render);
-setInterval(()=>{if(document.body.dataset.v==='rc'&&!drag&&!document.activeElement?.matches?.('input[type=range]'))render()},2000);
-window.APP.renderRC=render;
+render();window.addEventListener('storage',render);window.addEventListener('hashchange',render);
+setInterval(()=>{if(document.body.dataset.v==='rc'&&!drag)render()},2000);
+A.renderRC=render;
 })();
