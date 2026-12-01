@@ -221,6 +221,52 @@ form.sf input,form.sf select{font:inherit;font-size:16px;padding:9px 10px;border
 .role{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #eceff2;font-size:14px}
 .role:first-child{border-top:0}.role i{width:10px;height:10px;border-radius:50%;margin-top:6px}
 .role small{display:block;color:var(--mute);font-size:13px}
+/* operations */
+.atabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.atabs button{border:1px solid #d3d8de;background:linear-gradient(180deg,#fff,#eceff3);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;min-height:42px;color:#14181d}
+.atabs button.on{background:linear-gradient(180deg,#3a4048,#1c2127);color:#fff;border-color:#1c2127}
+.ap{display:none}.ap.on{display:block}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sc2{background:linear-gradient(180deg,#fff,#f5f6f8);border:1px solid #d9dee4;border-radius:16px;padding:12px 14px;display:grid;gap:8px;box-shadow:0 10px 24px -20px rgba(30,40,55,.5)}
+.sc2 .hd{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;color:#14181d;border:2px solid #fff;box-shadow:0 0 0 1px #d3d8de}
+.sc2 b{font-weight:600;font-size:15px}.sc2 small{display:block;color:var(--mute);font-size:12.5px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.p-av{background:#dff7ef;color:#0a6b5f}.p-busy{background:#fdebc2;color:#7a5200}.p-brk{background:#e9ecef;color:#4b535d}.p-off{background:#f1f3f5;color:#8a929c}
+.p-assigned{background:#e9ecef;color:#2a2f36}.p-accepted{background:#dcebff;color:#0d4fb3}.p-progress{background:#fdebc2;color:#7a5200}.p-done{background:#dff7ef;color:#0a6b5f}
+.bar{height:6px;border-radius:6px;background:#e3e6ea;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f4b942,#e8aa30);transition:width .8s}
+.bar.dn i{background:#16a34a}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:1000px){.kan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kan{grid-template-columns:minmax(0,1fr)}}
+.col{background:#eef1f4;border-radius:16px;padding:10px;min-height:120px}
+.col h3{margin:2px 4px 10px;font-size:14px;font-weight:600;display:flex;justify-content:space-between}
+.tk{background:#fff;border:1px solid #dfe3e8;border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;gap:6px;font-size:13.5px}
+.tk .tt{font-weight:600}.tk small{color:var(--mute);font-size:12.5px}
+.tk select{font:inherit;font-size:13px;border:1px solid #d3d8de;border-radius:8px;padding:4px 6px;min-height:32px;background:#fff;max-width:100%}
+.tkf{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.tkf label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.tkf input,.tkf select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #d3d8de;border-radius:10px;background:#fff;min-height:44px;color:#14181d}
+.act{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+.act li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.act li:first-child{border-top:0}
+.act .bar{grid-column:2/4}
+.act b{font-variant-numeric:tabular-nums}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:#14181d}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.flow span{background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #d3d8de;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500}
+.flow span.k{background:linear-gradient(180deg,#fff7e6,#fdebc2);border-color:#f4b942}
+.flow em{font-style:normal;color:var(--mute)}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.chc{background:linear-gradient(180deg,#fff,#f5f6f8);border:1px solid #d9dee4;border-radius:16px;padding:14px;display:grid;gap:8px}
+.chc .hd{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.mono{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.chc small{color:var(--mute);font-size:12.5px;display:block}
+.chc .row2{display:flex;justify-content:space-between;font-size:13px;color:#4b535d}
+.shr{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
+.shr i{height:10px;border-radius:5px;background:#e3e6ea;display:block;overflow:hidden}.shr i b{display:block;height:100%}
+.shr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 /* presenter dock */
 .dock{position:fixed;right:16px;bottom:16px;z-index:9;background:linear-gradient(180deg,#ffffff,#eef1f4);border:1px solid #d3d8de;border-radius:14px;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
 .dock summary{padding:10px 16px;cursor:pointer;font-size:14px;font-weight:500;min-height:44px;display:flex;align-items:center}
@@ -268,14 +314,26 @@ form.sf input,form.sf select{font:inherit;font-size:16px;padding:9px 10px;border
   <div class="card livec" id="livec"></div>
   <div class="rlow">
     <div class="card"><h2>Live events</h2><ul class="list" id="log"></ul></div>
-    <div class="card"><h2>Housekeeping</h2><ul class="list" id="hk"></ul></div>
+    <div class="card"><h2>Staff activity · live</h2><ul class="act" id="hk"></ul></div>
     <div class="card"><h2>Alerts</h2><ul class="list" id="alerts"></ul></div>
   </div>
 </section>
 
 <section class="view" id="v-admin" aria-label="Admin">
-  <div class="rhead"><div><h1>Admin · staff &amp; roles</h1><p>Assign staff to roles and sections, plan the weekly roster, and route notifications to the right person · sample staff</p></div><div class="kpis" id="akpi"></div></div>
-  <div class="agrid">
+  <div class="rhead"><div><h1>Admin · hotel operations</h1><p>Live staff board, tasks, staff and roles, rosters and booking channels · sample data, demo time runs fast</p></div><div class="kpis" id="akpi"></div></div>
+  <nav class="atabs" id="atabs" aria-label="Admin sections">
+    <button type="button" data-at="live" class="on">Live staff board</button><button type="button" data-at="tasks">Tasks</button><button type="button" data-at="staff">Staff &amp; roles</button><button type="button" data-at="roster">Roster &amp; cover</button><button type="button" data-at="book">Booking channels</button>
+  </nav>
+  <div class="ap on" id="ap-live">
+    <div class="card"><div class="fhead"><h2 style="margin:0">On shift now</h2><label class="toggle"><input type="checkbox" id="showAll"> Show off-shift staff</label></div><p class="hint" style="margin-top:6px">Each card updates live as staff accept, start and finish their tasks.</p><div class="sgrid" id="sboard"></div></div>
+  </div>
+  <div class="ap" id="ap-tasks">
+    <div class="card"><div class="fhead"><h2 style="margin:0">Task board</h2><label class="toggle"><input type="checkbox" id="autoAs"> Auto-assign new requests and faults</label></div>
+      <form class="tkf" id="tkform" style="margin-top:12px"><label>Suite<input id="tkRoom" inputmode="numeric" required placeholder="e.g. 2604" style="width:120px"></label><label>Task<select id="tkKind"><option value="clean">Clean suite</option><option value="turndown">Turndown service</option><option value="fix">Maintenance fault</option><option value="request">Butler request</option></select></label><label style="flex:1;min-width:180px">Details<input id="tkNote" placeholder="e.g. Vanity light flickering"></label><button class="rb p" type="submit">Create and assign</button></form>
+      <div class="kan" id="kan"></div></div>
+  </div>
+  <div class="ap" id="ap-staff">
+    <div class="agrid">
     <div class="card"><h2>Staff</h2><div class="scroll"><table class="tbl" id="stbl"></table></div></div>
     <div class="card"><h2 id="sfH">Add staff member</h2>
       <form class="sf" id="sform">
@@ -287,10 +345,23 @@ form.sf input,form.sf select{font:inherit;font-size:16px;padding:9px 10px;border
         <div class="acts"><button class="rb p" type="submit" id="sfSave">Add staff member</button><button class="rb" type="button" id="sfCancel" hidden>Cancel</button><button class="rb" type="button" id="sfDel" hidden style="color:#b0213e">Remove</button></div>
       </form></div>
   </div>
-  <div class="card" style="margin-top:16px"><h2>Weekly roster</h2><p class="hint">Tap a shift to change it: M morning 07–15, A afternoon 15–23, N night 23–07, Off.</p><div class="scroll"><table class="tbl roster" id="roster"></table></div></div>
-  <div class="agrid2">
-    <div class="card"><h2>Cover right now</h2><p class="hint">Who receives notifications for each section on the current shift.</p><div class="scroll"><table class="tbl cov" id="cover"></table></div></div>
-    <div class="card"><h2>Roles &amp; responsibilities</h2><div id="roles"></div></div>
+  <div style="margin-top:16px"><div class="card"><h2>Roles &amp; responsibilities</h2><div id="roles"></div></div>
+  </div>
+  </div>
+  <div class="ap" id="ap-roster">
+    <div class="card" style="margin-top:16px"><h2>Weekly roster</h2><p class="hint">Tap a shift to change it: M morning 07–15, A afternoon 15–23, N night 23–07, Off.</p><div class="scroll"><table class="tbl roster" id="roster"></table></div></div>
+  <div style="margin-top:16px"><div class="card"><h2>Cover right now</h2><p class="hint">Who receives notifications for each section on the current shift.</p><div class="scroll"><table class="tbl cov" id="cover"></table></div></div>
+    </div>
+  </div>
+  <div class="ap" id="ap-book">
+    <div class="card"><h2>How bookings reach the suite</h2>
+      <div class="flow"><span>Booking channels</span><em>→</em><span>Channel manager · SiteMinder</span><em>→</em><span>PMS · OPERA Cloud</span><em>→</em><span class="k">GRMS prepares the suite</span></div>
+      <p class="hint" style="margin:0">Booking sites never connect to the room controls directly. Reservations flow through the hotel's channel manager into the PMS, and the PMS tells the GRMS who arrives in which suite.</p></div>
+    <div class="agrid2" style="margin-top:16px">
+      <div class="card"><h2>Live reservations</h2><div class="scroll"><table class="tbl" id="resv"></table></div></div>
+      <div class="card"><h2>Today's bookings by channel</h2><div id="share"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Channels and integrations</h2><div class="chg" id="chg"></div></div>
   </div>
 </section>
 </main>
@@ -304,6 +375,7 @@ form.sf input,form.sf select{font:inherit;font-size:16px;padding:9px 10px;border
   <button class="rb" type="button" data-d="sos">Emergency call from 2808</button>
   <button class="rb" type="button" data-d="fault">Random fault in a suite</button>
   <button class="rb" type="button" data-d="req">Random guest request</button>
+  <button class="rb" type="button" data-d="book">New booking arriving today</button>
   <button class="rb" type="button" data-d="reset">Reset demo</button>
 </div></details>
 
@@ -336,12 +408,12 @@ function freshHotel(){let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;cons
  set(2305,'Balcony door open, fan coil paused');set(3102,'Thermostat offline');set(2607,'High humidity, 72%');
  return h}
 function freshLog(){const ago=m=>new Date(Date.now()-m*6e4).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return[[4,'3104','Make up room requested'],[9,'2203','PMS check-out, suite set to eco'],[16,'2808','Guest arrived, welcome scene'],[34,'3507','Do not disturb on']].map(([m,r,x])=>({t:ago(m),r,x}))}
-const NT={emergency:['Emergency','#e3405f'],request:['Guest request','#3b8cff'],fault:['Fault','#ff7a2f'],info:['Update','#8a929c']};
+const NT={emergency:['Emergency','#e3405f'],request:['Guest request','#3b8cff'],fault:['Fault','#ff7a2f'],done:['Completed','#16a34a'],info:['Update','#8a929c']};
 const FAULTS=['Bedside wall light circuit not responding','Bathroom downlight failed, DALI driver fault','Blackout curtain motor did not open','TV not responding to power on','Thermostat offline','Bath shade motor overload','Music zone offline','Living cove strip flickering'];
 const REQS=['Butler call from suite','Guest called reception','Laundry pickup requested','In-suite dining order placed','Make up room requested','Late check-out request','Extra towels requested'];
 function freshNotes(){const ago=m=>new Date(Date.now()-m*6e4).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});let id=1;
  return[['fault',3102,'Thermostat offline',3],['request',3301,'Butler call from suite',6],['fault',2512,'Bedside wall light circuit not responding',11],['info',2808,'Setpoint changed to 22.5°C',16],['request',3104,'Make up room requested',22],['fault',2607,'High humidity, 72%',35]].map(([type,r,x,m])=>({id:id++,t:ago(m),r:String(r),type,x,read:m>10,ack:m>20}))}
-function notify(r,type,x){S.notes.unshift({id:Date.now()+Math.random(),t:now(),r:String(r),type,x,read:false,ack:type==='info'});S.notes=S.notes.slice(0,80)}
+function notify(r,type,x){const n={id:Date.now()+Math.random(),t:now(),r:String(r),type,x,read:false,ack:type==='info'||type==='done'};S.notes.unshift(n);S.notes=S.notes.slice(0,80);if(S.auto!==false&&(type==='request'||type==='fault')&&typeof autoAssign==='function')autoAssign(n);return n}
 function classify(x){if(/Emergency/i.test(x))return'emergency';if(/butler|Laundry|dining|Wake-up|Make up room requested/i.test(x))return'request';if(/Balcony door open/i.test(x))return'fault';if(/Setpoint|Do not disturb on|PMS check|Climate mode/i.test(x))return'info';return null}
 let S;
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.room&&v.hotel)return v}catch(e){}return{room:freshRoom(),hotel:freshHotel(),log:freshLog(),sel:2808,floor:28}}
@@ -516,7 +588,7 @@ function ringSVG(W,H){const cx=W/2,cy=H/2,Ro=Math.min(W,H)/2-14,Ri=Ro*.5,rooms=S
  let s=`<defs><radialGradient id="rc" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef1f4"/><stop offset="1" stop-color="#cfd5dc"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${Ri-10}" fill="url(#rc)" stroke="#c9ced5"/><text x="${cx}" y="${cy-4}" text-anchor="middle" style="font:600 ${Math.max(18,Ro*.13)}px 'Cormorant Garamond',serif;fill:var(--ink)">Floor ${S.floor}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" style="fill:var(--mute)">Lift core</text>`;
  rooms.forEach((q,i)=>{const a0=-Math.PI/2+i*2*Math.PI/n+gap,a1=-Math.PI/2+(i+1)*2*Math.PI/n-gap,am=(a0+a1)/2,sel=q.no===S.sel;
   s+=`<path class="seg-r" data-no="${q.no}" d="M${pt(a0,Ri)} L${pt(a0,Ro)} A${Ro} ${Ro} 0 0 1 ${pt(a1,Ro)} L${pt(a1,Ri)} A${Ri} ${Ri} 0 0 0 ${pt(a0,Ri)}Z" fill="${COL[q.st]}" stroke="${sel?'var(--ink)':'var(--card)'}" stroke-width="${sel?3:2}"><title>Suite ${q.no}</title></path>`;
-  const [tx,ty]=pt(am,(Ri+Ro)/2).split(' ');s+=`<text x="${tx}" y="${+ty+5}" text-anchor="middle" style="pointer-events:none;font-weight:600;fill:${q.st==='arr'||q.st==='ooo'?'#fff':q.st==='vac'?'var(--ink)':'#1c2127'}">${q.no}</text>`;
+  const [tx,ty]=pt(am,(Ri+Ro)/2).split(' ');{const tk=activeTask(q.no);if(tk)s+=`<text x="${tx}" y="${+ty+22}" text-anchor="middle" style="pointer-events:none;font-size:11.5px;font-weight:600;fill:${q.st==='arr'||q.st==='ooo'?'#fff':'#14181d'}">${STAGE[tk.kind][0]}</text>`}s+=`<text x="${tx}" y="${+ty+5}" text-anchor="middle" style="pointer-events:none;font-weight:600;fill:${q.st==='arr'||q.st==='ooo'?'#fff':q.st==='vac'?'var(--ink)':'#1c2127'}">${q.no}</text>`;
   const fc=flagCol(q);if(fc){const [fx,fy]=pt(am,Ro-12).split(' ');s+=`<circle cx="${fx}" cy="${fy}" r="6" fill="${fc}" stroke="var(--card)" stroke-width="2" style="pointer-events:none"/>`}
   if(q.no===2808){const [lx,ly]=pt(am,Ro+2).split(' ');s+=`<circle cx="${lx}" cy="${ly}" r="5" fill="var(--arr)"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>`}});
  return s}
@@ -539,7 +611,7 @@ function renderRec(){const r=R();live();const H=S.hotel,cnt=f=>H.filter(f).lengt
   <div style="margin:6px 0">${`<span class="badge" style="background:${COL[q.st]};color:${q.st==='arr'||q.st==='ooo'?'#fff':q.st==='vac'?'var(--ink)':'#1c2127'}">${LBL[q.st]}</span>`}${q.dnd?'<span class="badge" style="background:var(--dnd)">Do not disturb</span>':''}${q.mur?'<span class="badge" style="background:var(--mur)">Make up room</span>':''}</div>
   <dl class="dt"><dt>Type</dt><dd>${esc(q.type)}</dd><dt>Guest</dt><dd>${esc(q.guest)||'None'}</dd><dt>Presence</dt><dd>${q.st==='occ'?'Guest in suite':q.st==='out'?'Vacant, setback':'No guest'}</dd>
   <dt>Temperature</dt><dd>${isL?`${r.act.toFixed(1)}° · set ${r.set.toFixed(1)}°`:`set ${q.set.toFixed(1)}°`}</dd><dt>Lighting</dt><dd>${isL?ZONES.filter(([k])=>r.l[k]>0).length+' of 9 circuits on':st}</dd>${isL?`<dt>Entertainment</dt><dd>${r.tv?'TV on, '+esc(r.src):'TV off'}${r.music?', music':''}</dd><dt>Scene</dt><dd>${r.scene?T.en.sc[r.scene]||'Custom':'Custom'}</dd>`:''}
-  ${q.alm?`<dt>Alert</dt><dd style="color:var(--alm)">${esc(q.alm)}</dd>`:''}</dl>
+  ${q.alm?`<dt>Alert</dt><dd style="color:var(--alm)">${esc(q.alm)}</dd>`:''}${(()=>{const tk=activeTask(q.no);if(!tk)return'';const w=staffOf(tk);return`<dt>Staff</dt><dd>${esc(stageLabel(tk))} · ${esc(w?w.name.split(' ')[0]:'')}</dd>`})()}</dl>
   <div class="acts">${q.st==='vac'||q.st==='arr'?`<button class="rb p" data-ra="in" type="button">PMS check-in</button>`:`<button class="rb p" data-ra="outc" type="button">PMS check-out</button>`}
   <button class="rb" data-ra="tdown" type="button">Setpoint −</button><button class="rb" data-ra="tup" type="button">Setpoint +</button>
   <button class="rb" data-ra="loff" type="button">All lights off</button>${q.mur?'<button class="rb" data-ra="clean" type="button">Mark cleaned</button>':''}${q.alm?'<button class="rb" data-ra="ack" type="button">Acknowledge alert</button>':''}
@@ -548,8 +620,7 @@ function renderRec(){const r=R();live();const H=S.hotel,cnt=f=>H.filter(f).lengt
  const seen=renderRec.seen||0;
  $('log').innerHTML=S.log.slice(0,25).map(e=>`<li class="${(e.n||0)>seen?'new':''}"><time>${esc(e.t)}</time><b>${esc(e.r)}</b><span>${esc(e.x)}</span></li>`).join('')||'<li class="empty">No events yet</li>';
  renderRec.seen=Date.now();
- const hk=H.filter(x=>x.mur||(x.st==='vac'&&x.f%5===0));
- $('hk').innerHTML=hk.map(x=>`<li><time>${x.mur?'MUR':'Vacant'}</time><b>${x.no}</b><span>${x.mur?'Make up room requested':'Vacant clean due'}${x.dnd?' · DND':''}</span></li>`).join('')||'<li class="empty">Nothing waiting</li>';
+ renderActivity();
  $('alerts').innerHTML=H.filter(x=>x.alm).map(x=>`<li><time>${x.no===2808?'Live':'Open'}</time><b>${x.no}</b><span>${esc(x.alm)}</span></li>`).join('')||'<li class="empty">All systems normal</li>';}
 $('v-rec').addEventListener('click',e=>{const t=e.target.closest('[data-fl],[data-no],[data-ra]');if(!t)return;const d=t.dataset;
  if(d.fl){S.floor=+d.fl;S.sel=S.hotel.find(q=>q.f===S.floor).no;return renderRec()}
@@ -576,7 +647,8 @@ $('v-rec').addEventListener('click',e=>{const t=e.target.closest('[data-fl],[dat
 document.querySelector('.dock').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const r=R(),d=b.dataset.d;
  if(d==='sos'){r.sos=true;r.msg='Reception and security have been alerted. Help is on the way.';return commit('Emergency assistance pressed in bathroom')}
  if(d==='fault'||d==='req')return randomEvent(d==='fault'?'fault':'request');
- if(d==='reset'){S={room:freshRoom(),hotel:freshHotel(),log:freshLog(),notes:freshNotes(),staff:freshStaff(),sel:2808,floor:28};log(2808,'Demo reset');save();return renderAll()}
+ if(d==='book')return newBooking(true);
+ if(d==='reset'){S={room:freshRoom(),hotel:freshHotel(),log:freshLog(),notes:freshNotes(),staff:freshStaff(),sel:2808,floor:28};S.tasks=freshTasks();S.resv=freshResv();S.ch=freshCh();S.auto=true;log(2808,'Demo reset');save();return renderAll()}
  if(!r.in){Object.assign(r,{in:true,guest:'Ms Laurent'})}
  if(d==='in'){r.occ=true;r.doorOpen=true;r.set=22.5;if(ZONES.every(([k])=>r.l[k]===0)){r.l={...SCENES.welcome.l};r.scene='welcome'}commit('Door opened, presence detected · welcome scene');setTimeout(()=>{r.doorOpen=false;save();renderAll()},2500)}
  if(d==='out'){r.occ=false;ZONES.forEach(([k])=>r.l[k]=0);r.tv=false;r.music=false;r.set=25;r.scene='off';commit('No presence for 20 min · lights off, setback to 25°')}
@@ -597,14 +669,14 @@ function freshStaff(){let id=1;return[['Siti Rahman','hk','a','M',[5,6],'4101'],
  ['Daniel Koh','bt','b','M',[5,6],'4201'],['Priya Menon','bt','a','A',[2,3],'4202'],['Marco Ferri','bt','all','A',[0,1],'4203'],['Sofia Lim','bt','all','M',[2,3],'4205'],['Hui Min Ong','bt','all','N',[2,3],'4204'],
  ['Wei Jie Lim','mt','all','M',[5,6],'4301'],['Kumar Selvam','mt','all','A',[0,1],'4302'],['Aaron Goh','mt','all','N',[3,4],'4303'],
  ['Farah Aziz','sc','all','M',[1,2],'4401'],['Ravi Das','sc','all','A',[5,6],'4402'],['Jonas Weber','sc','all','N',[0,1],'4403'],
- ['Hannah Lee','fo','pub','M',[2,3],'4001'],['Jonathan Ong','dm','all','A',[4,5],'4000']].map(([name,role,area,sh,off,ext])=>({id:id++,name,role,area,week:pat(sh,off),ext}))}
+ ['Joyce Ng','hk','all','N',[2,3],'4108'],['Elena Cruz','bt','all','N',[5,6],'4206'],['Ben Tay','mt','all','M',[2,3],'4304'],['Lee Chong','mt','all','A',[3,4],'4305'],['Hafiz Rahim','mt','all','N',[0,1],'4306'],['Grace Teo','sc','all','M',[5,6],'4404'],['Shafiq Ali','sc','all','A',[1,2],'4405'],['Vikram Rao','sc','all','N',[4,5],'4406'],['Hannah Lee','fo','pub','M',[2,3],'4001'],['Jonathan Ong','dm','all','A',[4,5],'4000']].map(([name,role,area,sh,off,ext])=>({id:id++,name,role,area,week:pat(sh,off),ext}))}
 const todayI=()=>(new Date().getDay()+6)%7,curSh=()=>{const h=new Date().getHours();return h>=7&&h<15?'M':h>=15&&h<23?'A':'N'};
 const onShift=st=>st.week[todayI()]===curSh();
 const covers=(st,f)=>{const a=AREAS[st.area];return st.area==='all'||(f>=a[1]&&f<=a[2])};
 function routeRole(n){return n.type==='emergency'?'sc':n.type==='fault'?'mt':/Make up|Laundry|towels|clean/i.test(n.x)?'hk':'bt'}
 function pickStaff(n){const role=routeRole(n),f=Math.floor(+n.r/100),L=S.staff.filter(x=>x.role===role);
  return L.find(x=>onShift(x)&&covers(x,f)&&x.area!=='all')||L.find(x=>onShift(x)&&covers(x,f))||L.find(onShift)||L[0]}
-if(!S.staff)S.staff=freshStaff();
+if(!S.staff||(S.v||1)<2){S.staff=freshStaff();S.tasks=null;S.v=2}
 let editId=null;
 function renderAdmin(){if(!S.staff)return;const st=S.staff,ti=todayI();
  const onN=r=>st.filter(x=>(!r||x.role===r)&&onShift(x)).length;
@@ -643,17 +715,17 @@ function renderBell(){const N=S.notes,un=N.filter(n=>!n.read).length,sos=N.some(
  const list=N.filter(n=>nF==='all'||n.type===nF);
  $('npanel').hidden=!nOpen;
  if(nOpen)$('npanel').innerHTML=`<div class="nh"><b>Notifications</b><button class="ack" data-n="readall" type="button">Mark all read</button></div>
-  <div class="nf">${[['all','All'],['emergency','Emergencies'],['request','Requests'],['fault','Faults'],['info','Updates']].map(([k,l])=>`<button class="${nF===k?'on':''}" data-nf="${k}" type="button">${l} ${cnt(k)}</button>`).join('')}</div>
-  <ul class="nl">${list.map(n=>`<li class="ni ${n.type} ${n.read?'':'unread'} ${n.ack?'':'unack'}"><i style="background:${NT[n.type][1]}"></i><div><span class="ty" style="color:${n.type==='emergency'?'#b0213e':'#14181d'}">${NT[n.type][0]}</span> · Suite ${esc(n.r)}<small>${esc(n.t)} · ${esc(n.x)}</small>${!n.ack&&n.type!=='info'&&S.staff?(()=>{const w=pickStaff(n);return w?`<small>Routes to ${esc(w.name)}, ${ROLES[w.role][0]}${onShift(w)?'':' (off shift)'}</small>`:''})():''}</div>${n.type==='info'?'':n.ack?`<span class="ack done">${n.to?'Sent · '+esc(n.to.split(' ')[0]):'Handled'}</span>`:`<button class="ack" data-n="${n.id}" type="button">${n.type==='emergency'?'Respond':n.type==='fault'?'Send engineer':'Assign'}</button>`}</li>`).join('')||'<li class="empty" style="padding:10px 4px">Nothing here</li>'}</ul>`;
+  <div class="nf">${[['all','All'],['emergency','Emergencies'],['request','Requests'],['fault','Faults'],['done','Completed'],['info','Updates']].map(([k,l])=>`<button class="${nF===k?'on':''}" data-nf="${k}" type="button">${l} ${cnt(k)}</button>`).join('')}</div>
+  <ul class="nl">${list.map(n=>`<li class="ni ${n.type} ${n.read?'':'unread'} ${n.ack?'':'unack'}"><i style="background:${NT[n.type][1]}"></i><div><span class="ty" style="color:${n.type==='emergency'?'#b0213e':'#14181d'}">${NT[n.type][0]}</span> · Suite ${esc(n.r)}<small>${esc(n.t)} · ${esc(n.x)}</small>${!n.ack&&n.type!=='info'&&n.type!=='done'&&S.staff?(()=>{const w=pickStaff(n);return w?`<small>Routes to ${esc(w.name)}, ${ROLES[w.role][0]}${onShift(w)?'':' (off shift)'}</small>`:''})():''}</div>${n.type==='info'||n.type==='done'?'':n.ack?`<span class="ack done">${n.to?'Sent · '+esc(n.to.split(' ')[0]):'Handled'}</span>`:`<button class="ack" data-n="${n.id}" type="button">${n.type==='emergency'?'Respond':n.type==='fault'?'Send engineer':'Assign'}</button>`}</li>`).join('')||'<li class="empty" style="padding:10px 4px">Nothing here</li>'}</ul>`;
  const fresh=N.filter(n=>n.id>lastToast&&n.type!=='info');
  if(fresh.length){lastToast=Math.max(...N.map(n=>n.id));fresh.slice(0,3).reverse().forEach(n=>toastN(n))}}
 function toastN(n){const el=document.createElement('div');el.className='nt '+n.type;
  el.innerHTML=`<i style="background:${NT[n.type][1]}"></i><div><b>${NT[n.type][0]} · Suite ${esc(n.r)}</b><br>${esc(n.x)}</div><button type="button" data-tn="${n.id}">${n.type==='emergency'?'Respond':'View'}</button>`;
  $('ntoasts').prepend(el);setTimeout(()=>el.remove(),n.type==='emergency'?20000:8000)}
-function ackNote(id){const n=S.notes.find(x=>String(x.id)===String(id));if(!n)return;n.ack=true;n.read=true;const who=pickStaff(n);n.to=who?who.name:'';const whoT=who?` → ${who.name} (${ROLES[who.role][0]}, ext ${who.ext})`:'';
+function ackNote(id,quiet){const n=S.notes.find(x=>String(x.id)===String(id));if(!n||n.ack&&n.task)return;n.ack=true;n.read=true;const who=pickStaff(n);n.to=who?who.name:'';if(who)n.task=newTask(n.r,kindOf(n),n.x,who).id;const whoT=who?` → ${who.name} (${ROLES[who.role][0]}, ext ${who.ext})`:'';
  if(n.type==='emergency'&&n.r==='2808'){R().sos=false;R().msg='Reception has received your call. Our team is on the way to your suite.';log(2808,'Emergency acknowledged'+whoT)}
- else if(n.type==='fault'){const q=S.hotel.find(x=>String(x.no)===n.r);if(q&&q.alm===n.x)q.alm=null;log(n.r,'Engineer dispatched: '+n.x+whoT)}
- else log(n.r,'Request assigned'+whoT);save();renderAll()}
+ else if(n.type==='fault'){log(n.r,'Engineer dispatched: '+n.x+whoT)}
+ else log(n.r,'Request assigned'+whoT);if(!quiet){save();renderAll()}}
 $('bell').addEventListener('click',()=>{nOpen=!nOpen;if(nOpen){S.notes.forEach(n=>n.read=true);save()}renderBell()});
 $('npanel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.nf){nF=b.dataset.nf;return renderBell()}
@@ -664,10 +736,88 @@ $('ntoasts').addEventListener('click',e=>{const b=e.target.closest('[data-tn]');
  nOpen=true;nF=n?n.type:'all';if(location.hash!=='#split')location.hash='#reception';renderBell()});
 setInterval(()=>{if(document.visibilityState==='visible'&&document.hasFocus()&&Math.random()<.6){const x=Math.random();randomEvent(x<.55?'request':x<.8?'info':'fault')}},40000);
 
+/* ---------- tasks & staff activity ---------- */
+const STAGE={clean:['Housekeeping','Assigned','Accepted','Cleaning in progress','Cleaned'],turndown:['Turndown','Assigned','Accepted','Turndown in progress','Turndown done'],fix:['Engineer','Assigned','Engineer on the way','Engineer on site, fixing','Fixed'],request:['Butler','Assigned','Accepted','On the way','Delivered'],emergency:['Security','Dispatched','Responding','On scene','Resolved']};
+const KROLE={clean:'hk',turndown:'hk',fix:'mt',request:'bt',emergency:'sc'};
+const ORDER=['assigned','accepted','progress','done'];
+function kindOf(n){return n.type==='emergency'?'emergency':n.type==='fault'?'fix':/Make up|clean/i.test(n.x)?'clean':/Laundry|towels|Turndown/i.test(n.x)?'turndown':'request'}
+function plan(kind,t0){const sp=kind==='emergency'?[3,6,25]:kind==='fix'?[6,14,45]:kind==='clean'?[5,10,55]:[5,9,30],j=()=>.8+Math.random()*.4;const ac=t0+sp[0]*1e3*j(),p=ac+sp[1]*1e3*j(),d=p+sp[2]*1e3*j();return{ac,p,d}}
+function newTask(r,kind,x,who,t0){const t=t0||Date.now();const tk={id:t+Math.random(),r:String(r),kind,x,sid:who.id,a:t,...plan(kind,t),seen:'assigned'};S.tasks=S.tasks||[];S.tasks.unshift(tk);S.tasks=S.tasks.slice(0,120);return tk}
+const stOf=tk=>{const n=Date.now();return n>=tk.d?'done':n>=tk.p?'progress':n>=tk.ac?'accepted':'assigned'};
+const stageLabel=tk=>STAGE[tk.kind][1+ORDER.indexOf(stOf(tk))];
+const pct=tk=>{const s2=stOf(tk);return s2==='done'?100:s2==='progress'?Math.min(99,Math.round((Date.now()-tk.p)/(tk.d-tk.p)*100)):s2==='accepted'?8:3};
+const staffOf=tk=>S.staff&&S.staff.find(x=>x.id===tk.sid);
+const activeTask=no=>(S.tasks||[]).find(t=>t.r===String(no)&&stOf(t)!=='done');
+const mmss=ms=>{const v=Math.max(0,Math.round(ms/1e3));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
+function autoAssign(n){if(typeof pickStaff!=='function'||!S.staff)return;ackNote(n.id,true)}
+function freshTasks(){if(!S.staff)return[];const T0=Date.now(),mk=(r,kind,x,ago)=>{const who=pickStaff({r:String(r),type:kind==='fix'?'fault':kind==='emergency'?'emergency':'request',x});const tk={id:Math.random(),r:String(r),kind,x,sid:who.id,a:T0-ago*1e3,...plan(kind,T0-ago*1e3)};tk.seen=stOf(tk);tk.fx=tk.seen==='done';return tk};
+ return[mk(2305,'fix','Balcony door open, fan coil paused',22),mk(3104,'clean','Make up room requested',18),mk(3301,'request','Butler call from suite',8),mk(2203,'clean','Vacant clean after check-out',4),mk(2607,'fix','High humidity, 72%',2),mk(2504,'turndown','Turndown service',120),mk(3402,'fix','Living cove strip flickering',200),mk(2106,'request','In-suite dining order placed',260)]}
+function finishEffects(tk){const w=staffOf(tk),nm=w?w.name:'Staff',q=S.hotel.find(x=>String(x.no)===tk.r),isL=tk.r==='2808';
+ if(tk.kind==='clean'||tk.kind==='turndown'){if(q)q.mur=false;if(isL)R().mur=false}
+ if(tk.kind==='fix'){if(q&&q.alm)q.alm=null;if(isL)R().balcony=false;S.notes.forEach(n=>{if(n.r===tk.r&&n.type==='fault')n.ack=true})}
+ if(tk.kind==='emergency'&&isL)R().sos=false;
+ log(tk.r,`${STAGE[tk.kind][4]} by ${nm}`);notify(tk.r,'done',`${STAGE[tk.kind][4]} by ${nm} · ${tk.x}`)}
+function tasksTick(){if(!S.tasks)return;let ch=false;
+ S.tasks.forEach(tk=>{const s2=stOf(tk);if(s2!==tk.seen){const w=staffOf(tk);if(s2==='done'&&!tk.fx){tk.fx=true;finishEffects(tk)}else if(s2==='progress'&&tk.seen!=='done')log(tk.r,`${STAGE[tk.kind][3]} · ${w?w.name:''}`);else if(s2==='accepted')log(tk.r,`${STAGE[tk.kind][2]} · ${w?w.name:''}`);tk.seen=s2;ch=true}});
+ if(ch){save();renderRec();renderBell();renderPanel()}renderActivity();renderOps()}
+function advance(id){const tk=S.tasks.find(t=>String(t.id)===String(id));if(!tk)return;const n=Date.now(),s2=stOf(tk);
+ if(s2==='assigned'){const sh=tk.ac-n;tk.ac=n;tk.p-=sh;tk.d-=sh}else if(s2==='accepted'){const sh=tk.p-n;tk.p=n;tk.d-=sh}else if(s2==='progress')tk.d=n;tasksTick()}
+function renderActivity(){const el=$('hk');if(!el||!S.tasks)return;const T=S.tasks,act=T.filter(t=>stOf(t)!=='done'),dn=T.filter(t=>stOf(t)==='done').slice(0,8);
+ const waiting=S.hotel.filter(q=>q.mur&&!activeTask(q.no));
+ el.innerHTML=[...act,...dn].map(tk=>{const w=staffOf(tk),s2=stOf(tk);return`<li><b>${esc(tk.r)}</b><span>${esc(STAGE[tk.kind][0])} · ${esc(w?w.name:'Unassigned')}<br><small style="color:var(--mute)">${esc(tk.x)}</small></span><span class="pill p-${s2}">${esc(stageLabel(tk))}</span><div class="bar ${s2==='done'?'dn':''}"><i style="width:${pct(tk)}%"></i></div></li>`}).join('')+waiting.map(q=>`<li><b>${q.no}</b><span>Housekeeping · waiting<br><small style="color:var(--mute)">Make up room requested</small></span><span class="pill p-off">Not assigned</span></li>`).join('')||'<li class="empty">No staff activity</li>'}
+
+/* ---------- operations admin ---------- */
+let aTab='live';
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+function sStatus(x){const tk=(S.tasks||[]).find(t=>t.sid===x.id&&stOf(t)!=='done');if(tk)return['busy',stageLabel(tk)+' · '+tk.r,tk];if(!onShift(x))return['off','Off shift'];if(x.brk)return['brk','On break'];return['av','Available']}
+function renderOps(){if(!S.staff||!S.tasks||!$('sboard'))return;const T=S.tasks,st=S.staff;
+ const doneBy=id=>T.filter(t=>t.sid===id&&stOf(t)==='done').length;
+ const on=st.filter(onShift),busy=on.filter(x=>sStatus(x)[0]==='busy').length,brk=on.filter(x=>sStatus(x)[0]==='brk').length;
+ const resp=T.filter(t=>stOf(t)!=='assigned').map(t=>t.ac-t.a),avg=resp.length?resp.reduce((a2,b2)=>a2+b2,0)/resp.length:0;
+ if(aTab==='live'||aTab==='tasks')$('akpi').innerHTML=[['On shift',on.length,'#0a7d6f'],['Busy',busy,'#f4b942'],['Available',on.length-busy-brk,'#16a34a'],['On break',brk,'#8a929c'],['Open tasks',T.filter(t=>stOf(t)!=='done').length,'#3b8cff'],['Avg response',mmss(avg),'#ff7a2f']].map(([n,v,c])=>`<div class="kpi"><b>${v}</b><span><i style="background:${c}"></i>${n}</span></div>`).join('');
+ const list=($('showAll').checked?st:on).slice().sort((a2,b2)=>({busy:0,av:1,brk:2,off:3}[sStatus(a2)[0]]-{busy:0,av:1,brk:2,off:3}[sStatus(b2)[0]]));
+ $('sboard').innerHTML=list.map(x=>{const [k,l,tk]=sStatus(x);return`<div class="sc2"><div class="hd"><span class="av" style="background:${ROLES[x.role][1]}33">${esc(initials(x.name))}</span><div><b>${esc(x.name)}</b><small>${ROLES[x.role][0]} · ${AREAS[x.area][0]} · ext ${esc(x.ext)}</small><span class="pill p-${k}" style="margin-top:6px">${k==='busy'?'On task':esc(l)}</span></div></div>${tk?`<div style="font-size:13.5px">${esc(l)}<small>${esc(tk.x)} · ${mmss(Date.now()-tk.a)}</small></div><div class="bar"><i style="width:${pct(tk)}%"></i></div>`:''}<div class="row2" style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4b535d"><span>Done today: <b>${doneBy(x.id)}</b></span>${onShift(x)&&k!=='busy'?`<button class="ack" data-brk="${x.id}" type="button">${x.brk?'Back from break':'Start break'}</button>`:''}</div></div>`}).join('')||'<p class="empty">Nobody on shift</p>';
+ const cols=[['assigned','New, assigned'],['accepted','Accepted, on the way'],['progress','In progress'],['done','Completed']];
+ $('kan').innerHTML=cols.map(([k,l])=>{const L=T.filter(t=>stOf(t)===k).slice(0,k==='done'?12:40);return`<div class="col"><h3><span>${l}</span><span>${L.length}</span></h3>${L.map(tk=>{const w=staffOf(tk),same=st.filter(y=>y.role===KROLE[tk.kind]);return`<div class="tk"><div class="tt">Suite ${esc(tk.r)} · ${esc(STAGE[tk.kind][0])}</div><small>${esc(tk.x)}</small><span class="pill p-${k}" style="justify-self:start">${esc(stageLabel(tk))}</span>${k!=='done'?`<div class="bar"><i style="width:${pct(tk)}%"></i></div><select data-re="${tk.id}" aria-label="Reassign">${same.map(y=>`<option value="${y.id}" ${y.id===tk.sid?'selected':''}>${esc(y.name)}${onShift(y)?'':' (off)'}</option>`).join('')}</select><button class="ack" data-adv="${tk.id}" type="button">${k==='assigned'?'Mark accepted':k==='accepted'?'Mark started':'Mark complete'}</button>`:`<small>${esc(w?w.name:'')} · took ${mmss(tk.d-tk.a)}</small>`}</div>`}).join('')}</div>`}).join('');
+ $('autoAs').checked=S.auto!==false;
+ renderBook()}
+$('atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;aTab=b.dataset.at;document.querySelectorAll('#atabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ap').forEach(x=>x.classList.toggle('on',x.id==='ap-'+aTab));if(aTab==='staff'||aTab==='roster')renderAdmin();else renderOps()});
+$('showAll').addEventListener('change',renderOps);
+$('autoAs').addEventListener('change',e=>{S.auto=e.target.checked;save()});
+$('v-admin').addEventListener('click',e=>{const b=e.target.closest('[data-adv],[data-brk]');if(!b)return;if(b.dataset.adv)return advance(b.dataset.adv);const x=S.staff.find(y=>y.id===+b.dataset.brk);x.brk=!x.brk;log('Staff',`${x.name} ${x.brk?'started a break':'is back from break'}`);save();renderOps()});
+$('v-admin').addEventListener('change',e=>{const el=e.target.closest('[data-re]');if(!el)return;const tk=S.tasks.find(t=>String(t.id)===el.dataset.re),w=S.staff.find(y=>y.id===+el.value);if(tk&&w){tk.sid=w.id;log(tk.r,`Task reassigned to ${w.name}`);save();renderAll()}});
+$('tkform').addEventListener('submit',e=>{e.preventDefault();const r=$('tkRoom').value.trim(),kind=$('tkKind').value,note=$('tkNote').value.trim();if(!/^\d{4}$/.test(r))return;
+ const x=note||({clean:'Clean suite',turndown:'Turndown service',fix:'Maintenance check',request:'Butler request'})[kind];const who=pickStaff({r,type:kind==='fix'?'fault':'request',x:kind==='clean'?'Make up room':kind==='turndown'?'Turndown':x});
+ if(!who)return;newTask(r,kind,x,who);log(r,`Task created: ${x} → ${who.name}`);$('tkNote').value='';save();renderAll()});
+
+/* ---------- booking channels ---------- */
+const CHS=[['opera','OPERA Cloud','Property management system','PMS · source of truth','#c74634','OP'],['siteminder','SiteMinder','Channel manager','Distributes rates and inventory','#1f6feb','SM'],['bookingcom','Booking.com','Online travel agency','Via channel manager','#003580','B.'],['expedia','Expedia Group','Online travel agency','Expedia, Hotels.com · via channel manager','#1e243a','EG'],['agoda','Agoda','Online travel agency','Via channel manager','#5b2a86','AG'],['tripcom','Trip.com','Online travel agency','Via channel manager','#287dfa','TC'],['google','Google Hotel Ads','Metasearch','Free booking links and ads','#4285f4','G'],['gds','Amadeus · Sabre','GDS · travel agents','Via channel manager','#0a6b5f','GD'],['direct','RWS booking engine','Direct website bookings','rwsentosa.com','#14181d','RW'],['airbnb','Airbnb','Short-stay platform','Optional, not connected','#ff5a5f','AB']];
+function freshCh(){return CHS.map(c=>({k:c[0],on:c[0]!=='airbnb',sync:Date.now()-Math.round(Math.random()*240)*1e3}))}
+const GN=['Mr Tan','Ms Rossi','Mr Nakamura','Ms Chen','Mr Al-Sayed','Ms Laurent','Mr Kim','Ms Patel','Mr Weber','Ms Wong','Mr Haddad','Ms Sato','Mr Dubois','Ms Lim'];
+const ST=['Deluxe Suite','Premium Suite','Crockfords Mansion'];
+function freshResv(){const out=[];const pick=a2=>a2[Math.floor(Math.random()*a2.length)],live=['bookingcom','expedia','agoda','tripcom','google','gds','direct','direct','bookingcom'];for(let i=0;i<9;i++){const d=Math.floor(Math.random()*10);out.push({id:Math.random(),t:new Date(Date.now()-(i*7+3)*6e4).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),ch:pick(live),g:pick(GN),type:pick(ST),arr:d,n:1+Math.floor(Math.random()*5),st:i===4?'Modified':'New'})}return out}
+const chName=k=>(CHS.find(c=>c[0]===k)||[])[1]||k;
+const arrTxt=d=>d===0?'Today':d===1?'Tomorrow':new Date(Date.now()+d*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function newBooking(today){const on=(S.ch||[]).filter(c=>c.on&&!['opera','siteminder'].includes(c.k));if(!on.length)return;const c=on[Math.floor(Math.random()*on.length)],g=GN[Math.floor(Math.random()*GN.length)],arr=today?0:Math.floor(Math.random()*12),type=ST[Math.random()<.75?0:1];
+ const rv={id:Math.random(),t:now(),ch:c.k,g,type,arr,n:1+Math.floor(Math.random()*4),st:'New'};S.resv.unshift(rv);S.resv=S.resv.slice(0,40);c.sync=Date.now();
+ if(arr===0){const q=S.hotel.find(x=>x.st==='vac'&&x.no!==2808&&x.type===type)||S.hotel.find(x=>x.st==='vac'&&x.no!==2808);if(q){Object.assign(q,{st:'arr',guest:g,set:22.5});rv.suite=q.no;log(q.no,`New booking via ${chName(c.k)} · ${g} arriving today · suite assigned`);notify(q.no,'info',`Arrival booked via ${chName(c.k)}: ${g}`)}}
+ else log('PMS',`New booking via ${chName(c.k)} · ${g} · ${type} · ${arrTxt(arr)}`);save();renderAll()}
+function renderBook(){if(!$('chg')||!S.ch)return;const R2=S.resv||[];
+ $('resv').innerHTML=`<thead><tr><th>Time</th><th>Channel</th><th>Guest</th><th>Suite type</th><th>Arrival</th><th>Nights</th><th>Status</th></tr></thead><tbody>${R2.slice(0,12).map(r=>`<tr><td>${esc(r.t)}</td><td style="white-space:nowrap">${esc(chName(r.ch))}</td><td>${esc(r.g)}</td><td>${esc(r.type)}</td><td style="white-space:nowrap">${arrTxt(r.arr)}${r.suite?' · '+r.suite:''}</td><td>${r.n}</td><td><span class="pill ${r.st==='New'?'p-done':'p-accepted'}">${r.st}</span></td></tr>`).join('')}</tbody>`;
+ const cnt={};R2.forEach(r=>cnt[r.ch]=(cnt[r.ch]||0)+1);const tot=R2.length||1,mx=Math.max(1,...Object.values(cnt));
+ $('share').innerHTML=Object.entries(cnt).sort((a2,b2)=>b2[1]-a2[1]).map(([k,v])=>{const c=CHS.find(x=>x[0]===k);return`<div class="shr"><span>${esc(c[1])}</span><i><b style="width:${v/mx*100}%;background:${c[4]}"></b></i><span>${Math.round(v/tot*100)}%</span></div>`}).join('')+`<p class="hint" style="margin-top:10px">${R2.length} reservations received in this session · sample data</p>`;
+ const ago=ms=>{const m=Math.round(ms/6e4);return m<1?'just now':m+' min ago'};
+ $('chg').innerHTML=CHS.map(c=>{const st2=S.ch.find(x=>x.k===c[0]);return`<div class="chc"><div class="hd"><span class="mono" style="background:${c[4]}">${c[5]}</span><div><b>${c[1]}</b><small>${c[2]}</small></div><span class="pill ${st2.on?'p-done':'p-off'}">${st2.on?'Connected':'Not connected'}</span></div><small>${c[3]}</small><div class="row2"><span>${st2.on?'Last sync '+ago(Date.now()-st2.sync):'Not syncing'}</span><span>${R2.filter(r=>r.ch===c[0]).length} bookings</span></div><div class="acts">${st2.on?`<button class="rb" data-sync="${c[0]}" type="button">Sync now</button><button class="rb" data-con="${c[0]}" type="button">Disconnect</button>`:`<button class="rb p" data-con="${c[0]}" type="button">Connect</button>`}</div></div>`}).join('')}
+$('ap-book').addEventListener('click',e=>{const b=e.target.closest('[data-sync],[data-con]');if(!b)return;const c=S.ch.find(x=>x.k===(b.dataset.sync||b.dataset.con));
+ if(b.dataset.sync){c.sync=Date.now();log('PMS',`${chName(c.k)} synced`)}else{c.on=!c.on;c.sync=Date.now();log('PMS',`${chName(c.k)} ${c.on?'connected':'disconnected'}`)}save();renderBook()});
+if(!S.tasks)S.tasks=freshTasks();if(!S.resv)S.resv=freshResv();if(!S.ch)S.ch=freshCh();if(S.auto===undefined)S.auto=true;
+setInterval(tasksTick,2000);
+setInterval(()=>{if(document.visibilityState==='visible'&&document.hasFocus()&&Math.random()<.5)newBooking(Math.random()<.35)},30000);
+
 /* ---------- views & loop ---------- */
 function setView(){const v=['suite','reception','split','admin'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
 window.addEventListener('hashchange',setView);
-function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin()}
+function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin();renderOps()}
 setInterval(()=>{const r=R();$('clock').textContent=now();
  if(r.mode!=='off'&&!r.balcony&&r.in){const d=r.set-r.act;if(Math.abs(d)>.05){r.act=+(r.act+Math.sign(d)*.1).toFixed(1);if(document.activeElement?.type!=='range'){$('plan').innerHTML=planSVG('p');$('pfb').innerHTML=feedbackHTML();if(r.tab===1)$('pane').innerHTML=paneHTML()}}}
  else if(r.balcony&&r.act<29){r.act=+(r.act+.1).toFixed(1)}},2000);
