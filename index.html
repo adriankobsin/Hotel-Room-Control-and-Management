@@ -395,6 +395,39 @@ body[data-v=split] .rmc{display:none}
 .wallrow{max-width:1560px;margin:26px auto 0}
 .wallrow .ipadwrap{margin:0 auto}
 @media(max-width:700px){.rcol .devfig figcaption span{display:none}.devfig figcaption{font-size:12px}}
+
+/* energy */
+.encard{margin-bottom:16px}.ensuite{margin-top:16px}
+.enh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.enh h2{margin:0}.enh .mute{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.enh input{width:58px;font:inherit;font-size:13px;padding:1px 4px;margin:0 2px;border:1px solid #d3d8de;border-radius:6px;background:#fff;color:var(--ink)}
+.seg{display:inline-flex;background:#eef0f3;border:1px solid #d9dee4;border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;color:#2a2f36;min-height:34px;cursor:pointer}
+.seg button.on{background:linear-gradient(180deg,#3a4048,#1c2127);color:#fff}
+.seg.sm button{padding:4px 11px;font-size:12.5px;min-height:28px}
+.fhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fhead .seg{margin-left:auto}
+.eng{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,.95fr);gap:22px;margin-top:12px;align-items:start}
+.eng2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:12px;align-items:start}
+.ekpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ekpis.k3{grid-template-columns:1fr 1fr}
+.ek{background:linear-gradient(160deg,#fff,#f1f3f6);border:1px solid #dde1e6;border-radius:12px;padding:8px 12px;display:grid;gap:1px}
+.ek span{font-size:12px;color:var(--mute)}.ek b{font-size:21px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}.ek b small{font-size:12px;font-weight:500;color:var(--mute)}
+.ek em{font-style:normal;font-size:12px;color:var(--mute)}
+.ek.sv{background:linear-gradient(160deg,#f2fbf5,#e3f5ea);border-color:#bfe5cc}.ek.sv b{color:#15803d}.ek.sv em{color:#166534}
+.ebr{grid-column:1/-1;font-size:12px;color:var(--mute)}.ebr .bar{display:flex;height:9px;border-radius:9px;overflow:hidden;margin:5px 0 6px;background:#eef0f3}
+.bl2{display:flex;gap:12px;flex-wrap:wrap}.bl2 i,.echh i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 6px;vertical-align:-1px}
+.ech{min-width:0}.echh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:6px}.echh span{color:var(--mute)}
+.etops{display:grid;gap:10px}.etops h3,.esrc h3{font-size:13px;margin:0 0 4px;font-weight:600}
+.etops ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.etops button{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;width:100%;text-align:left;border:0;background:none;padding:4px 6px;border-radius:8px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer}
+.etops button:hover{background:#f1f3f6}.etops span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.etops em{font-style:normal;font-variant-numeric:tabular-nums}
+.esrc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.esrc li{display:grid;grid-template-columns:minmax(0,1fr) 70px 64px;gap:8px;align-items:center;font-size:13px}
+.esrc li i{height:7px;background:#e3f5ea;border-radius:7px;overflow:hidden}.esrc li i b{display:block;height:100%;background:#22a35a}
+.esrc li em{font-style:normal;text-align:right;color:#15803d;font-variant-numeric:tabular-nums}
+.legend .grad{display:inline-block;width:90px;height:9px;border-radius:9px;background:linear-gradient(90deg,#fbf3e1,#c7790f)}
+@media(max-width:1100px){.eng,.eng2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.etops,.esrc{grid-column:1/-1}}
+@media(max-width:700px){.eng,.eng2{grid-template-columns:minmax(0,1fr)}}
+body[data-v=split] .eng,body[data-v=split] .eng2{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body data-v="suite" style="color-scheme:light">
@@ -444,12 +477,14 @@ body[data-v=split] .rmc{display:none}
     <div><h1>Front office · suite status</h1><p>Crockfords Tower · 126 suites on 18 floors · <span id="rnow"></span> · sample data, suite 2808 is live</p></div>
     <div class="rr"><div class="kpis" id="kpis"></div><div class="bellw"><button class="bell" id="bell" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="n" id="bellN" hidden></span></button><div class="npanel" id="npanel" hidden></div></div></div>
   </div>
+  <section class="card encard" id="encard" aria-label="Hotel energy"></section>
   <div class="rgrid">
     <aside class="card tower" aria-label="Tower floors"><h2>Tower</h2><div id="tower"></div></aside>
     <div class="card floor"><div class="fhead" id="fhead"></div><div class="fig" id="ring"></div><div class="legend" id="legend"></div></div>
     <aside class="card detail" id="detail"></aside>
   </div>
   <div class="card livec" id="livec"></div>
+  <section class="card ensuite" id="ensuite" aria-label="Suite energy"></section>
   <div class="rlow">
     <div class="card"><h2>Live events</h2><ul class="list" id="log"></ul></div>
     <div class="card"><h2>Staff activity · live</h2><ul class="act" id="hk"></ul></div>
@@ -738,7 +773,7 @@ function ringSVG(W,H){const cx=W/2,cy=H/2,Ro=Math.min(W,H)/2-14,Ri=Ro*.5,rooms=S
  const pt=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)].map(v=>v.toFixed(1)).join(' ');
  let s=`<defs><radialGradient id="rc" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef1f4"/><stop offset="1" stop-color="#cfd5dc"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${Ri-10}" fill="url(#rc)" stroke="#c9ced5"/><text x="${cx}" y="${cy-4}" text-anchor="middle" style="font:600 ${Math.max(18,Ro*.13)}px 'Cormorant Garamond',serif;fill:var(--ink)">Floor ${S.floor}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" style="fill:var(--mute)">Lift core</text>`;
  rooms.forEach((q,i)=>{const a0=-Math.PI/2+i*2*Math.PI/n+gap,a1=-Math.PI/2+(i+1)*2*Math.PI/n-gap,am=(a0+a1)/2,sel=q.no===S.sel;
-  s+=`<path class="seg-r" data-no="${q.no}" d="M${pt(a0,Ri)} L${pt(a0,Ro)} A${Ro} ${Ro} 0 0 1 ${pt(a1,Ro)} L${pt(a1,Ri)} A${Ri} ${Ri} 0 0 0 ${pt(a0,Ri)}Z" fill="${COL[q.st]}" stroke="${sel?'var(--ink)':'var(--card)'}" stroke-width="${sel?3:2}"><title>Suite ${q.no}</title></path>`;
+  s+=`<path class="seg-r" data-no="${q.no}" d="M${pt(a0,Ri)} L${pt(a0,Ro)} A${Ro} ${Ro} 0 0 1 ${pt(a1,Ro)} L${pt(a1,Ri)} A${Ri} ${Ri} 0 0 0 ${pt(a0,Ri)}Z" fill="${S.ringMode==='energy'&&typeof enCol==='function'?enCol(q):COL[q.st]}" stroke="${sel?'var(--ink)':'var(--card)'}" stroke-width="${sel?3:2}"><title>Suite ${q.no}</title></path>`;
   const [tx,ty]=pt(am,(Ri+Ro)/2).split(' ');{const tk=activeTask(q.no);if(tk)s+=`<text x="${tx}" y="${+ty+22}" text-anchor="middle" style="pointer-events:none;font-size:11.5px;font-weight:600;fill:${q.st==='arr'||q.st==='ooo'?'#fff':'#14181d'}">${STAGE[tk.kind][0]}</text>`}s+=`<text x="${tx}" y="${+ty+5}" text-anchor="middle" style="pointer-events:none;font-weight:600;fill:${q.st==='arr'||q.st==='ooo'?'#fff':q.st==='vac'?'var(--ink)':'#1c2127'}">${q.no}</text>`;
   const fc=flagCol(q);if(fc){const [fx,fy]=pt(am,Ro-12).split(' ');s+=`<circle cx="${fx}" cy="${fy}" r="6" fill="${fc}" stroke="var(--card)" stroke-width="2" style="pointer-events:none"/>`}
   if(q.no===2808){const [lx,ly]=pt(am,Ro+2).split(' ');s+=`<circle cx="${lx}" cy="${ly}" r="5" fill="var(--arr)"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>`}});
@@ -773,7 +808,7 @@ function renderRec(){const r=R();live();if(S.sel&&S.sel!==2808)roomFor(S.sel);co
  $('log').innerHTML=S.log.slice(0,25).map(e=>`<li class="${(e.n||0)>seen?'new':''}"><time>${esc(e.t)}</time><b>${esc(e.r)}</b><span>${esc(e.x)}</span></li>`).join('')||'<li class="empty">No events yet</li>';
  renderRec.seen=Date.now();
  renderActivity();
- $('alerts').innerHTML=H.filter(x=>x.alm).map(x=>`<li><time>${x.no===2808?'Live':'Open'}</time><b>${x.no}</b><span>${esc(x.alm)}</span></li>`).join('')||'<li class="empty">All systems normal</li>';}
+ $('alerts').innerHTML=H.filter(x=>x.alm).map(x=>`<li><time>${x.no===2808?'Live':'Open'}</time><b>${x.no}</b><span>${esc(x.alm)}</span></li>`).join('')||'<li class="empty">All systems normal</li>';if(typeof renderEnergy==='function')renderEnergy()}
 $('v-rec').addEventListener('click',e=>{const t=e.target.closest('[data-fl],[data-no],[data-ra],[data-rsc]');if(!t)return;const d=t.dataset;
  if(d.rsc){const no=S.sel||2808;if(+no===2808)return applyScene(d.rsc);const rm=roomFor(no),s2=SCENES[d.rsc];rm.scene=d.rsc;rm.l={...s2.l};if(s2.cct)rm.cct=s2.cct;if(s2.sheer!=null)rm.sheer=s2.sheer;if(s2.black!=null)rm.black=s2.black;if(s2.shade!=null)rm.shade=s2.shade;rm.tv=s2.tv;rm.music=s2.music;if(s2.set){rm.set=s2.set;S.hotel.find(x=>x.no===+no).set=s2.set}roomFor(no);log(no,`Reception set ${T.en.sc[d.rsc]} scene`);save();return renderAll()}
  if(d.fl){S.floor=+d.fl;S.sel=S.hotel.find(q=>q.f===S.floor).no;return renderRec()}
@@ -796,6 +831,107 @@ $('v-rec').addEventListener('click',e=>{const t=e.target.closest('[data-fl],[dat
   if(d.ra==='ack'){q.alm=null;log(q.no,'Alert acknowledged')}
   save();renderAll()}});
 
+/* ---------- energy: suites and hotel ---------- */
+const EW={e_dl:90,l_dl:140,l_strip:45,l_wall:60,b_dl:110,b_wall:40,b_strip:25,ba_dl:80,ba_strip:35};
+const EN_CO2=0.41; // kg CO2 per kWh, Singapore grid (approx.)
+const FA=[.78,.76,.75,.74,.74,.76,.82,.9,.88,.8,.72,.7,.72,.74,.76,.8,.88,.98,1.05,1.08,1.06,1,.92,.84];
+const FB=[.96,.95,.94,.94,.94,.95,.97,1,1.02,1.03,1.05,1.07,1.09,1.1,1.1,1.08,1.06,1.05,1.05,1.04,1.02,1,.99,.97];
+const tariff=()=>S.tariff||0.30;
+const hvacKW=(set,on)=>on?Math.max(.15,.42+.11*(26-set)):.06;
+function sun(){const h=new Date().getHours();return h>=10&&h<18}
+function enRoom(rm){const lt=ZONES.reduce((a,[k])=>a+(EW[k]||50)*(rm.l[k]||0)/100,0)/1000;
+ const on=rm.mode!=='off'&&!rm.balcony;let hv=hvacKW(rm.set,on);if(on&&sun()&&rm.sheer===0)hv=Math.max(.15,hv-.08);
+ const av=(rm.tv?.15:0)+(rm.music?.03:0)+.02;
+ const ooo=rm.mode==='off'&&!rm.in;
+ const bH=ooo?.06:rm.balcony?1.3:hvacKW(rm.in?22:24,true);
+ const wl=ZONES.reduce((a,[k])=>a+(EW[k]||50)*SCENES.welcome.l[k]/100,0)/1000;
+ const bL=rm.occ?lt:rm.in?wl*.6:.05;
+ const bA=rm.occ?av:rm.in?.08:.02;
+ const src=[];const add=(n,v)=>{if(v>.005)src.push([n,v])};
+ if(rm.balcony)add('AC paused, balcony door open',bH-hv);
+ else if(ooo){}
+ else if(!rm.in)add('Vacant suite in eco mode',bH-hv);
+ else if(!rm.occ)add('Setback while the guest is out',bH-hv);
+ else add('Guest setpoint above 22°',bH-hv-(on&&sun()&&rm.sheer===0?-.08:0));
+ if(on&&sun()&&rm.sheer===0)add('Sheers closed against the sun',.08);
+ add(rm.in?'Lights off when the guest left':'Lights off in the empty suite',bL-lt);
+ add('TV and music off when the guest left',bA-av);
+ const a={hvac:hv,light:lt,av,t:hv+lt+av},b={hvac:bH,light:bL,av:bA,t:bH+bL+bA};
+ return{a,b,save:Math.max(0,b.t-a.t),src:src.sort((x,y)=>y[1]-x[1])}}
+function enHotel(){const out={a:{hvac:0,light:0,av:0,t:0},b:{t:0},save:0,rooms:[]};
+ S.hotel.forEach(q=>{const rm=q.no===2808?R():roomFor(q.no),e=enRoom(rm);['hvac','light','av','t'].forEach(k=>out.a[k]+=e.a[k]);out.b.t+=e.b.t;out.save+=e.save;out.rooms.push([q,e])});return out}
+const TYP={occ:[1.15,.22],out:[1.15,.34],arr:[.9,.3],vac:[.66,.55],ooo:[.1,.5]};
+function typ(q){const [b,r]=TYP[q.st]||TYP.occ;return[b*(1-r),b]}
+function rnd(seed){let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647}
+const dayKey=()=>new Date().toISOString().slice(0,10);
+const mFA=FA.reduce((s,v)=>s+v,0)/24,mFB=FB.reduce((s,v)=>s+v,0)/24;
+function enHist(key,a,b,ta,tb){S.enH=S.enH&&S.enH.day===dayKey()?S.enH:{day:dayKey(),h:{}};let x=S.enH.h[key];const nh=new Date().getHours();
+ if(!x){const r=rnd((parseInt(String(key).replace(/\D/g,''))||9)*131+nh),A=Array(24).fill(null),B=Array(24).fill(null),DA=[],DB=[];
+  for(let h=0;h<nh;h++){const n=.93+r()*.14;A[h]=+(ta*FA[h]/mFA*n).toFixed(3);B[h]=+(tb*FB[h]/mFB*(.97+r()*.06)).toFixed(3)}
+  const fullA=ta*24,fullB=tb*24;
+  for(let d=0;d<29;d++){const o=.86+r()*.2;DA.push(+(fullA*o).toFixed(2));DB.push(+(fullB*(.95+r()*.08)*Math.max(1,o*.98)).toFixed(2))}
+  x=S.enH.h[key]={A,B,DA,DB}}
+ for(let h=0;h<nh;h++){if(x.A[h]==null){x.A[h]=+a.toFixed(3);x.B[h]=+b.toFixed(3)}}
+ const fr=new Date().getMinutes()/60,tA=x.A.slice(0,nh).reduce((s,v)=>s+v,0)+a*fr,tB=x.B.slice(0,nh).reduce((s,v)=>s+v,0)+b*fr;
+ return{...x,nh,today:[tA,tB],cur:[a,b],week:[x.DA.slice(0,6).reduce((s,v)=>s+v,0)+tA,x.DB.slice(0,6).reduce((s,v)=>s+v,0)+tB],month:[x.DA.reduce((s,v)=>s+v,0)+tA,x.DB.reduce((s,v)=>s+v,0)+tB]}}
+const f0=n=>Math.round(n).toLocaleString('en-GB'),f1=n=>(Math.round(n*10)/10).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1}),f2=n=>n.toFixed(2);
+const sgd=n=>'S$'+(n>=1000?f0(n):n>=100?Math.round(n):n.toFixed(2));
+function enChart(per,h,W,H){const days=per==='week'?7:per==='month'?30:0;let A,B,labs;
+ if(!days){A=h.A.map((v,i)=>i<h.nh?v:i===h.nh?h.cur[0]*new Date().getMinutes()/60:null);B=h.B.map((v,i)=>i<h.nh?v:i===h.nh?h.cur[1]*new Date().getMinutes()/60:null);labs=i=>i%6===0?String(i).padStart(2,'0')+':00':''}
+ else{A=[...h.DA.slice(0,days-1).reverse(),h.today[0]];B=[...h.DB.slice(0,days-1).reverse(),h.today[1]];labs=i=>{const d=new Date(Date.now()-(days-1-i)*864e5);return i===days-1?'Today':days===7?d.toLocaleDateString('en-GB',{weekday:'short'}):(i%5===0||i===days-1)?d.getDate()+'/'+(d.getMonth()+1):''}}
+ const n=A.length,mx=Math.max(...B.filter(v=>v!=null),...A.filter(v=>v!=null))*1.08||1,pl=8,pb=20,bw=(W-pl*2)/n;
+ let s=`<line x1="${pl}" x2="${W-pl}" y1="${H-pb}" y2="${H-pb}" stroke="#d8dce2"/>`;
+ for(let i=0;i<n;i++){const x=pl+i*bw,w=Math.max(2,bw*.66),cx=x+(bw-w)/2;
+  if(B[i]!=null){const hb=(H-pb-6)*B[i]/mx;s+=`<rect x="${cx}" y="${H-pb-hb}" width="${w}" height="${hb}" rx="2" fill="#e8ebef"/>`}
+  if(A[i]!=null){const ha=(H-pb-6)*A[i]/mx;s+=`<rect x="${cx}" y="${H-pb-ha}" width="${w}" height="${ha}" rx="2" fill="${(!days&&i===h.nh)||(days&&i===n-1)?'#f4b942':'#c99a3a'}"><title>${f1(A[i])} kWh used · ${f1(B[i]||0)} kWh without GRMS</title></rect>`}
+  const l=labs(i);if(l)s+=`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle" style="font-size:10.5px;fill:var(--mute)">${l}</text>`}
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" role="img" aria-label="Energy used against the no-GRMS baseline">${s}</svg>`}
+const PERL={today:'Today',week:'This week',month:'This month'};
+function renderEnergy(){const box=$('encard');if(!box||!S.hotel)return;const per=S.enPer||'today',E=enHotel(),TT=S.hotel.reduce((s,q)=>{const t=typ(q);return[s[0]+t[0],s[1]+t[1]]},[0,0]),h=enHist('hotel2',E.a.t,E.b.t,TT[0],TT[1]),[uA,uB]=h[per],sv=Math.max(0,uB-uA),pc=uB?sv/uB*100:0;
+ const br=[['HVAC',E.a.hvac,'#c99a3a'],['Lighting',E.a.light,'#f4b942'],['AV and other',E.a.av,'#8a929c']];
+ const tops=E.rooms.slice().sort((x,y)=>y[1].save-x[1].save).slice(0,4),hi=E.rooms.slice().sort((x,y)=>y[1].a.t-x[1].a.t).slice(0,4);
+ const li=([q,e],v)=>`<li><button type="button" data-jump="${q.no}"><b>${q.no}</b><span>${esc(v===0?(e.src[0]?e.src[0][0]:'—'):(q.alm||LBL[q.st]))}</span><em>${v===0?f2(e.save)+' kW saved':f2(e.a.t)+' kW'}</em></button></li>`;
+ box.innerHTML=`<div class="enh"><div><h2>Energy · guest suites</h2><p class="mute">All 126 suites, measured against the same suites without GRMS automation. Tariff S$<input id="tarIn" type="number" step="0.01" min="0.05" max="1" value="${tariff().toFixed(2)}" aria-label="Tariff in Singapore dollars per kWh">/kWh</p></div>
+  <div class="seg" role="tablist">${Object.entries(PERL).map(([k,v])=>`<button type="button" role="tab" aria-selected="${per===k}" class="${per===k?'on':''}" data-per="${k}">${v}</button>`).join('')}</div></div>
+ <div class="eng">
+  <div class="ekpis">
+   <div class="ek"><span>Energy used</span><b>${f0(uA)} <small>kWh</small></b><em>${sgd(uA*tariff())}</em></div>
+   <div class="ek sv"><span>Energy saved</span><b>${f0(sv)} <small>kWh</small></b><em>${sgd(sv*tariff())} · ${f1(pc)}% less</em></div>
+   <div class="ek"><span>CO₂ avoided</span><b>${sv*EN_CO2>=1000?f1(sv*EN_CO2/1000)+' <small>t</small>':f0(sv*EN_CO2)+' <small>kg</small>'}</b><em>${PERL[per].toLowerCase()}</em></div>
+   <div class="ek"><span>Power now</span><b>${f0(E.a.t)} <small>kW</small></b><em>saving ${f0(E.save)} kW now</em></div>
+   <div class="ebr"><span>Where the energy goes now</span><div class="bar">${br.map(([n,v,c])=>`<i style="width:${v/E.a.t*100}%;background:${c}" title="${n}"></i>`).join('')}</div><div class="bl2">${br.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} ${Math.round(v/E.a.t*100)}%</span>`).join('')}</div></div>
+  </div>
+  <div class="ech"><div class="echh"><b>${PERL[per]}: used against no GRMS</b><span><i style="background:#c99a3a"></i>Used <i style="background:#e8ebef;border:1px solid #d3d8de"></i>Without GRMS</span></div>${enChart(per,h,560,170)}</div>
+  <div class="etops"><div><h3>Saving most now</h3><ul>${tops.map(x=>li(x,0)).join('')}</ul></div><div><h3>Using most now</h3><ul>${hi.map(x=>li(x,1)).join('')}</ul></div></div>
+ </div>`;
+ // suite energy
+ const no=S.sel||2808,rm=+no===2808?R():roomFor(no),e=enRoom(rm),q9=S.hotel.find(x=>x.no===+no),t9=typ(q9&&q9.no===2808?{st:'occ'}:q9||{st:'occ'}),sh=enHist('s'+no,e.a.t,e.b.t,t9[0],t9[1]),[sa,sb]=sh.today,ss=Math.max(0,sb-sa);
+ const se=$('ensuite');if(se)se.innerHTML=`<div class="enh"><div><h2>Suite ${no} · energy</h2><p class="mute">${+no===2808?'Live from the demo suite · changes as the guest uses the room':'From the suite\'s room processor and fan coil'}</p></div></div>
+ <div class="eng2"><div class="ekpis k3">
+  <div class="ek"><span>Power now</span><b>${f2(e.a.t)} <small>kW</small></b><em>without GRMS ${f2(e.b.t)} kW</em></div>
+  <div class="ek"><span>Used today</span><b>${f1(sa)} <small>kWh</small></b><em>${sgd(sa*tariff())}</em></div>
+  <div class="ek sv"><span>Saved today</span><b>${f1(ss)} <small>kWh</small></b><em>${sgd(ss*tariff())} · ${f1(sb?ss/sb*100:0)}% less</em></div>
+  <div class="ek"><span>Saved this week</span><b>${f0(Math.max(0,sh.week[1]-sh.week[0]))} <small>kWh</small></b><em>${sgd(Math.max(0,sh.week[1]-sh.week[0])*tariff())}</em></div>
+  <div class="ek"><span>Saved this month</span><b>${f0(Math.max(0,sh.month[1]-sh.month[0]))} <small>kWh</small></b><em>${sgd(Math.max(0,sh.month[1]-sh.month[0])*tariff())}</em></div>
+  <div class="ek"><span>CO₂ avoided today</span><b>${f1(ss*EN_CO2)} <small>kg</small></b><em>Singapore grid factor</em></div>
+  <div class="ebr"><span>Now by system</span><div class="bar">${[['HVAC',e.a.hvac,'#c99a3a'],['Lighting',e.a.light,'#f4b942'],['AV',e.a.av,'#8a929c']].map(([n,v,c])=>`<i style="width:${v/e.a.t*100}%;background:${c}"></i>`).join('')}</div><div class="bl2"><span><i style="background:#c99a3a"></i>HVAC ${f2(e.a.hvac)}</span><span><i style="background:#f4b942"></i>Lighting ${f2(e.a.light)}</span><span><i style="background:#8a929c"></i>AV ${f2(e.a.av)} kW</span></div></div>
+ </div>
+ <div class="ech"><div class="echh"><b>Today, hour by hour</b><span><i style="background:#c99a3a"></i>Used <i style="background:#e8ebef;border:1px solid #d3d8de"></i>Without GRMS</span></div>${enChart('today',sh,520,150)}</div>
+ <div class="esrc"><h3>Where the saving comes from now</h3>${e.src.length?`<ul>${e.src.map(([n,v])=>`<li><span>${esc(n)}</span><i><b style="width:${Math.min(100,v/Math.max(...e.src.map(s=>s[1]))*100)}%"></b></i><em>${f2(v)} kW</em></li>`).join('')}</ul>`:'<p class="empty">Guest in the suite at 22° with lights on. Savings start when the guest steps out or the setpoint goes up.</p>'}</div></div>`;
+ // detail summary
+ const dt=$('detail');if(dt&&!dt.querySelector('.den'))dt.querySelector('.dt')?.insertAdjacentHTML('beforeend',`<dt class="den">Power now</dt><dd>${f2(e.a.t)} kW</dd><dt>Saved today</dt><dd style="color:#15803d">${f1(ss)} kWh · ${sgd(ss*tariff())}</dd>`);
+ // ring mode toggle
+ const fh=$('fhead');if(fh&&!fh.querySelector('.seg'))fh.insertAdjacentHTML('beforeend',`<div class="seg sm">${[['status','Status'],['energy','Energy']].map(([k,v])=>`<button type="button" class="${(S.ringMode||'status')===k?'on':''}" data-rmode="${k}">${v}</button>`).join('')}</div>`);
+ if(S.ringMode==='energy')$('legend').innerHTML=`<span>Power now</span><span class="grad"></span><span>0.2 kW</span><span>1.4 kW +</span><span><i style="background:var(--alm);border-radius:50%"></i>Alert</span>`;
+}
+function enCol(q){const rm=q.no===2808?R():roomFor(q.no),t=Math.max(0,Math.min(1,(enRoom(rm).a.t-.2)/1.2));const a=[251,243,225],b=[199,121,15];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-per],[data-rmode],[data-jump]');if(!t||!t.closest('#v-rec'))return;const d=t.dataset;
+ if(d.per){S.enPer=d.per;save();return renderEnergy()}
+ if(d.rmode){S.ringMode=d.rmode;save();return renderRec()}
+ if(d.jump){const q=S.hotel.find(x=>x.no===+d.jump);if(q){S.floor=q.f;S.sel=q.no;renderRec();$('ring').scrollIntoView({behavior:'smooth',block:'center'})}}});
+document.addEventListener('change',e=>{if(e.target.id==='tarIn'){const v=+e.target.value;if(v>0.04&&v<1.5){S.tariff=+v.toFixed(3);save();renderEnergy()}}});
+setInterval(()=>{if($('v-rec').offsetParent&&!(document.activeElement&&document.activeElement.id==='tarIn'))renderEnergy()},5000);
+window.__en=()=>enRoom(R());
 /* ---------- presenter ---------- */
 document.querySelector('.dock').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const r=R(),d=b.dataset.d;
  if(d==='sos'){r.sos=true;r.msg='Reception and security have been alerted. Help is on the way.';return commit('Emergency assistance pressed in bathroom')}
@@ -1071,7 +1207,7 @@ function renderRemote(){if(!$('remote'))return;const r=R(),L=RL[rui.layout],t=Da
 /* ---------- views & loop ---------- */
 function setView(){const v=['suite','reception','split','admin'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
 window.addEventListener('hashchange',setView);
-function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin();renderOps();if(typeof renderRemote==='function')renderRemote();if(window.APP&&window.APP.renderRC)window.APP.renderRC()}
+function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin();renderOps();if(typeof renderRemote==='function')renderRemote();if(window.APP&&window.APP.renderRC)window.APP.renderRC();if(typeof renderEnergy==='function')renderEnergy()}
 window.APP={T,$,esc,S:()=>S,R,commit,applyScene,ZONES,SCENES,planSVG,renderAll};
 setInterval(()=>{const r=R();$('clock').textContent=now();
  if(r.mode!=='off'&&!r.balcony&&r.in){const d=r.set-r.act;if(Math.abs(d)>.05){r.act=+(r.act+Math.sign(d)*.1).toFixed(1);if(document.activeElement?.type!=='range'){$('plan').innerHTML=planSVG('p');$('pfb').innerHTML=feedbackHTML();if(r.tab===1)$('pane').innerHTML=paneHTML()}}}
