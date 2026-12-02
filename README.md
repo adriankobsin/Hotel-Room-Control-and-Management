@@ -11,7 +11,7 @@ One self-contained web app with four views:
 | Side by side | `#split` | Guest panel and reception together, for live presentations |
 | Admin | `#admin` | Hotel operations: live staff board, task board, staff and roles, roster and cover, and booking channel integrations |
 
-The app represents a Lutron myRoom XC or Crestron Hospitality installation. In this demo, suite 2808 is live-linked between the panel and reception. All other suites, staff names and the suite layout are sample data.
+The app represents a Crestron Hospitality installation. In this demo, suite 2808 is live-linked between the panel and reception. All other suites, staff names and the suite layout are sample data.
 
 ## Operations features
 
@@ -55,4 +55,4 @@ README.md     this file
 
 ## Documentation
 
-The system user manual (integration with Lutron or Crestron, HVAC, PMS and maintenance systems, guest panel, reception, notifications and admin) is kept as a Claude doc alongside this project.
+The system user manual (integration with Crestron, HVAC, PMS and maintenance systems, guest panel, reception, notifications and admin) is kept as a Claude doc alongside this project.
