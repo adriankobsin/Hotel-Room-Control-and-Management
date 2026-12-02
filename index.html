@@ -441,6 +441,38 @@ body[data-v=split] .eng,body[data-v=split] .eng2{grid-template-columns:minmax(0,
 #lang svg{color:currentColor}
 .rc-lang{position:absolute;right:40px;top:26px;z-index:4;height:40px;padding:0 16px;border-radius:20px;border:1px solid #3a352d;background:#1a1816;color:#e9d6ac;font:inherit;font-size:15px;display:flex;align-items:center;cursor:pointer}
 .rc-lang:hover{background:#26231f}
+
+/* reports */
+.rpg{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1100px){.rpg{grid-template-columns:minmax(0,1fr)}}
+.rbuild{display:grid;gap:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:1100px){.rbuild{position:static;max-height:none}}
+.rbuild h2{margin:0}
+.rl{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:500}
+.rl input[type=text],.rl input[type=date],.rl input[type=time],.rl select,.rddb input{font:inherit;font-size:14px;color:var(--ink);border:1px solid #d3d8de;border-radius:10px;padding:8px 10px;background:#fff;min-height:40px;width:100%;box-sizing:border-box}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rfs{border:1px solid #e2e6eb;border-radius:14px;padding:10px 12px 12px;margin:0;display:grid;gap:10px}
+.rfs legend{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:0 6px}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}.rchips .chip{min-height:32px;padding:4px 11px;font-size:12.5px}
+.rchips .chip.on{background:linear-gradient(180deg,#3a4048,#1c2127);color:#fff;border-color:#1c2127}
+.rfl .chip{min-width:40px;justify-content:center}
+.rsecs{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.rck{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink);font-weight:400;cursor:pointer}
+.rck input{width:17px;height:17px;accent-color:#1c2127;flex:none;margin:0}
+.rmut{font-size:12.5px;color:var(--mute);font-weight:400}
+.rdd{border:1px solid #d3d8de;border-radius:10px;background:#fff}.rdd summary{padding:9px 10px;cursor:pointer;color:var(--ink);font-weight:400;font-size:14px}
+.rddb{padding:0 10px 10px;display:grid;gap:8px}.rrooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:4px;max-height:180px;overflow:auto}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rbtns .rb{min-height:44px}.rbtns .rb.p{grid-column:1/-1}.rbtns .ghost{background:none}
+.rph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.rph h2{margin:0 0 2px}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.rtabs button{border:1px solid #d3d8de;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;color:#14181d;min-height:34px;cursor:pointer}
+.rtabs button.on{background:linear-gradient(180deg,#3a4048,#1c2127);color:#fff;border-color:#1c2127}.rtabs em{font-style:normal;opacity:.7;font-size:12px;margin-left:3px}
+.rkp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.rkp div{background:linear-gradient(160deg,#fff,#f1f3f6);border:1px solid #dde1e6;border-left:3px solid #c99a3a;border-radius:10px;padding:8px 11px;display:grid;gap:2px}
+.rkp span{font-size:12px;color:var(--mute)}.rkp b{font-size:17px;font-weight:600}
+.rch{margin:4px 0 12px}.rlg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-bottom:4px}.rlg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.rtw{max-height:560px;overflow:auto;border:1px solid #e6e9ed;border-radius:12px}
+.rtbl{font-size:13px}.rtbl th{position:sticky;top:0;background:#f3f5f8;z-index:1}.rtbl th.n,.rtbl td.n{text-align:right;font-variant-numeric:tabular-nums}.rtbl td{padding:6px 8px;white-space:nowrap}.rtbl td.miss{color:#c2410c;font-weight:600}
 </style>
 </head>
 <body data-v="suite" style="color-scheme:light">
@@ -506,9 +538,9 @@ body[data-v=split] .eng,body[data-v=split] .eng2{grid-template-columns:minmax(0,
 </section>
 
 <section class="view" id="v-admin" aria-label="Admin">
-  <div class="rhead"><div><h1>Admin · hotel operations</h1><p>Live staff board, tasks, staff and roles, rosters and booking channels · sample data, demo time runs fast</p></div><div class="kpis" id="akpi"></div></div>
+  <div class="rhead"><div><h1>Admin · hotel operations</h1><p>Live staff board, tasks, staff and roles, rosters, booking channels and reports · sample data, demo time runs fast</p></div><div class="kpis" id="akpi"></div></div>
   <nav class="atabs" id="atabs" aria-label="Admin sections">
-    <button type="button" data-at="live" class="on">Live staff board</button><button type="button" data-at="tasks">Tasks</button><button type="button" data-at="staff">Staff &amp; roles</button><button type="button" data-at="roster">Roster &amp; cover</button><button type="button" data-at="book">Booking channels</button>
+    <button type="button" data-at="live" class="on">Live staff board</button><button type="button" data-at="tasks">Tasks</button><button type="button" data-at="staff">Staff &amp; roles</button><button type="button" data-at="roster">Roster &amp; cover</button><button type="button" data-at="book">Booking channels</button><button type="button" data-at="reports">Reports</button>
   </nav>
   <div class="ap on" id="ap-live">
     <div class="card"><div class="fhead"><h2 style="margin:0">On shift now</h2><label class="toggle"><input type="checkbox" id="showAll"> Show off-shift staff</label></div><p class="hint" style="margin-top:6px">Each card updates live as staff accept, start and finish their tasks.</p><div class="sgrid" id="sboard"></div></div>
@@ -539,6 +571,7 @@ body[data-v=split] .eng,body[data-v=split] .eng2{grid-template-columns:minmax(0,
   <div style="margin-top:16px"><div class="card"><h2>Cover right now</h2><p class="hint">Who receives notifications for each section on the current shift.</p><div class="scroll"><table class="tbl cov" id="cover"></table></div></div>
     </div>
   </div>
+  <div class="ap" id="ap-reports"></div>
   <div class="ap" id="ap-book">
     <div class="card"><h2>How bookings reach the suite</h2>
       <div class="flow"><span>Booking channels</span><em>→</em><span>Channel manager · SiteMinder</span><em>→</em><span>PMS · OPERA Cloud</span><em>→</em><span class="k">GRMS prepares the suite</span></div>
@@ -945,6 +978,267 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-per],[data
 document.addEventListener('change',e=>{if(e.target.id==='tarIn'){const v=+e.target.value;if(v>0.04&&v<1.5){S.tariff=+v.toFixed(3);save();renderEnergy()}}});
 setInterval(()=>{if($('v-rec').offsetParent&&!(document.activeElement&&document.activeElement.id==='tarIn'))renderEnergy()},5000);
 window.__en=()=>enRoom(R());
+/* ---------- Admin · reports ---------- */
+const RPT={cache:new Map(),f:null,tab:null,last:null};
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const pdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const hm=m=>`${pad2(Math.floor(m/60)%24)}:${pad2(Math.round(m%60))}`;
+const fmtD=s=>pdate(s).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+function seedOf(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0)%2147483646+1}
+const RTYPES=['Deluxe Suite','Premium Suite','Crockfords Mansion','Crockfords Villa'];
+const SLA={hk:10,bt:5,mt:15,sc:3,fo:10,dm:10};
+const DEPT={hk:'Housekeeping',bt:'Butler',mt:'Maintenance',sc:'Security',fo:'Front office',dm:'Duty manager'};
+const FAULTS2={Lighting:['Bedside wall light circuit not responding','Bathroom downlight failed, DALI driver fault','Living cove strip flickering','Keypad not responding'],HVAC:['Fan coil not cooling','Thermostat offline','High humidity, above 70%','Condensate alarm'],AV:['TV not responding to power on','Music zone offline','Screen casting not connecting','Remote not pairing'],Curtains:['Blackout curtain motor did not open','Bath shade motor overload','Sheer curtain stuck halfway'],Sensors:['Occupancy sensor not detecting','Balcony door contact faulty','Door lock battery low']};
+const REQ2=[['Butler call from suite','bt',[5,20]],['In-suite dining delivery','bt',[15,35]],['Laundry pickup','hk',[5,15]],['Extra towels and amenities','hk',[5,12]],['Late check-out request','fo',[2,6]],['Transport booking','bt',[5,15]],['Wake-up call set','fo',[1,3]],['Spa booking','bt',[3,10]]];
+const ALERTS2=[['Balcony door open with AC running','Medium','Fan coil paused automatically'],['High humidity in bathroom','Low','Extract fan boosted'],['Thermostat offline','Medium','Work order raised'],['DALI driver fault','Medium','Work order raised'],['Curtain motor overcurrent','Low','Motor stopped, retried'],['Room controller offline','High','Engineering notified'],['Water leak sensor triggered','High','Security and engineering dispatched'],['Emergency assistance pressed','High','Security dispatched']];
+const CHW=[['bookingcom',.22],['expedia',.13],['agoda',.13],['tripcom',.1],['google',.08],['gds',.07],['direct',.27]];
+const RATE={'Deluxe Suite':[950,1400],'Premium Suite':[1600,2300],'Crockfords Mansion':[6500,9500],'Crockfords Villa':[9000,14000]};
+function wpick(r,list){let x=r(),a=0;for(const [k,w] of list){a+=w;if(x<=a)return k}return list[list.length-1][0]}
+const shAt=m=>m>=420&&m<900?'M':m>=900&&m<1380?'A':'N';
+function rStaff(role,f,m,di,r){const L=(S.staff||[]).filter(x=>x.role===role),sh=shAt(m),on=L.filter(x=>x.week[di]===sh);
+ const c=on.filter(x=>covers(x,f));const pool=c.length?c:on.length?on:L;return pool[Math.floor(r()*pool.length)]||{name:'Unassigned',role}}
+function dayData(ds){if(RPT.cache.has(ds))return RPT.cache.get(ds);
+ const r=rnd(seedOf('crockfords'+ds)),dt=pdate(ds),di=(dt.getDay()+6)%7,today=ymd(new Date()),isT=ds===today,now=new Date(),nowM=isT?now.getHours()*60+now.getMinutes():1440,frac=nowM/1440;
+ const it=(a,b)=>a+r()*(b-a),ii=(a,b)=>Math.floor(it(a,b+1));
+ const occP=di>=4&&di<=5?.9:.8,rooms=[],tasks=[],book=[],alerts=[];
+ (S.hotel||[]).forEach(q=>{let st;if(isT)st=q.st==='out'?'occ':q.st;else{const x=r();st=x<occP?'occ':x<occP+.06?'arr':x<.985?'vac':'ooo'}
+  const occ=st==='occ'||st==='arr',dep=!isT&&occ&&r()<.13;
+  const B=(st==='ooo'?.1:occ?1.15:.66)*24*it(.95,1.05),A=B*(st==='ooo'?.5:occ?1-it(.18,.32):it(.4,.5));
+  const hv=it(.78,.86),li=it(.08,.13);
+  rooms.push({d:ds,no:q.no,f:q.f,type:q.type,st,guest:occ?(q.no===2808?'Ms Laurent':GN[Math.floor(r()*GN.length)]):'',inH:occ?+it(6,16).toFixed(1):0,dndH:occ&&r()<.35?+it(1,9).toFixed(1):0,mur:occ&&r()<.3?1:0,scenes:occ?ii(2,14):0,tvH:occ?+it(.5,6).toFixed(1):0,avgT:+(occ?it(22,24.5):it(24.5,26.5)).toFixed(1),setT:+(occ?it(21,24):26).toFixed(1),hum:ii(50,66),kwh:A*frac,base:B*frac,hvac:A*frac*hv,light:A*frac*li,av:A*frac*(1-hv-li)});
+  const add=(kind,role,type,x,m,resp,dur)=>{if(m>nowM)return;const s=type==='Service clean'||type==='Turndown'?{name:'Room attendants · Floors '+(q.f<=25?'20–25':q.f<=31?'26–31':'32–37'),id:'team'}:rStaff(role,q.f,m,di,r),open=isT&&m+resp+dur>nowM;tasks.push({d:ds,m,room:q.no,f:q.f,type:q.type,kind,dept:DEPT[role],role,cat:type,x,staff:s.name,sid:s.id,resp:Math.round(resp),dur:Math.round(dur),done:open?'':hm(m+resp+dur),status:open?(m+resp>nowM?'Assigned':'In progress'):'Completed',sla:resp<=SLA[role]?'Met':'Missed'})};
+  if(occ&&r()<.85)add('clean','hk','Service clean','Daily service clean',ii(540,960),it(3,14),it(25,45));
+  if(occ&&r()<.6)add('clean','hk','Turndown','Evening turndown',ii(1080,1320),it(2,10),it(10,20));
+  if(dep)add('clean','hk','Check-out clean','Departure clean and reset',ii(660,900),it(4,16),it(45,75));
+  if(occ&&r()<.1)add('clean','hk','Make up room','Guest requested make up room',ii(600,1140),it(2,12),it(20,35));
+ });
+ const occRooms=rooms.filter(x=>x.st==='occ'||x.st==='arr');
+ const pickRoom=()=>occRooms.length?occRooms[Math.floor(r()*occRooms.length)]:rooms[Math.floor(r()*rooms.length)];
+ for(let i=0,n=ii(3,9);i<n;i++){const q=rooms[Math.floor(r()*rooms.length)],cat=wpick(r,[['Lighting',.3],['HVAC',.3],['AV',.18],['Curtains',.12],['Sensors',.1]]),fl=FAULTS2[cat],m=ii(0,1439);if(m>nowM)continue;const s=rStaff('mt',q.f,m,di,r),resp=it(4,19),dur=it(10,90),open=isT&&m+resp+dur>nowM,esc=r()<.05;
+  tasks.push({d:ds,m,room:q.no,f:q.f,type:q.type,kind:'fix',dept:'Maintenance',role:'mt',cat,x:fl[Math.floor(r()*fl.length)],staff:s.name,sid:s.id,resp:Math.round(resp),dur:Math.round(dur),done:open?'':hm(m+resp+dur),status:open?'In progress':esc?'Escalated to vendor':'Fixed',sla:resp<=SLA.mt?'Met':'Missed'})}
+ for(let i=0,n=ii(12,28);i<n;i++){const q=pickRoom(),[x,role,dr]=REQ2[Math.floor(r()*REQ2.length)],m=ii(360,1439);if(m>nowM)continue;const s=rStaff(role,q.f,m,di,r),resp=it(1,role==='bt'?6.5:12),dur=it(dr[0],dr[1]),open=isT&&m+resp+dur>nowM;
+  tasks.push({d:ds,m,room:q.no,f:q.f,type:q.type,kind:'request',dept:DEPT[role],role,cat:'Guest request',x,staff:s.name,sid:s.id,resp:Math.round(resp),dur:Math.round(dur),done:open?'':hm(m+resp+dur),status:open?'In progress':'Completed',sla:resp<=SLA[role]?'Met':'Missed'})}
+ if(r()<.07){const q=pickRoom(),m=ii(0,1439);if(m<=nowM){const s=rStaff('sc',q.f,m,di,r),resp=it(1,4),dur=it(10,40);tasks.push({d:ds,m,room:q.no,f:q.f,type:q.type,kind:'emergency',dept:'Security',role:'sc',cat:'Emergency',x:'Emergency assistance pressed',staff:s.name,sid:s.id,resp:Math.round(resp),dur:Math.round(dur),done:hm(m+resp+dur),status:'Resolved',sla:resp<=SLA.sc?'Met':'Missed'})}}
+ for(let i=0,n=ii(4,8);i<n;i++){const q=rooms[Math.floor(r()*rooms.length)],a=ALERTS2[Math.floor(r()*(ALERTS2.length-1))],m=ii(0,1439);if(m>nowM)continue;const clr=ii(4,60),s=rStaff(a[1]==='High'?'sc':'mt',q.f,m,di,r);
+  alerts.push({d:ds,m,room:q.no,f:q.f,type:q.type,x:a[0],sev:a[1],act:a[2],ack:s.name,clr:isT&&m+clr>nowM?'Open':clr+' min'})}
+ for(let i=0,n=ii(18,34);i<n;i++){const m=ii(0,1439);if(m>nowM)continue;const ch=wpick(r,CHW),type=wpick(r,[['Deluxe Suite',.7],['Premium Suite',.22],['Crockfords Mansion',.05],['Crockfords Villa',.03]]),pool=(S.hotel||[]).filter(q=>q.type===type),q=pool[Math.floor(r()*pool.length)]||{no:'',f:''},arr=new Date(dt.getTime()+ii(0,60)*864e5),nights=type.startsWith('Crockfords')?ii(2,7):ii(1,6),rate=Math.round(it(...RATE[type])/10)*10,x=r(),stt=x<.86?'Confirmed':x<.93?'Modified':'Cancelled';
+  book.push({d:ds,m,ref:'CT'+String(seedOf(ds+i)).slice(-6),ch,chn:chName(ch),guest:GN[Math.floor(r()*GN.length)],type,room:q.no,f:q.f,arr:ymd(arr),nights,rate,total:stt==='Cancelled'?0:rate*nights,status:stt})}
+ if(isT&&S.tasks){S.tasks.forEach(t=>{const a=new Date(t.a);if(ymd(a)!==ds)return;const q=S.hotel.find(x=>x.no===+t.r)||{f:Math.floor(+t.r/100),type:'Deluxe Suite'},st0=stOf(t),w=(S.staff||[]).find(x=>x.id===t.sid)||{name:''},role=KROLE[t.kind],resp=Math.max(1,Math.round((t.ac-t.a)/1000)),dur=Math.max(1,Math.round((t.d-t.p)/1000));
+  tasks.push({d:ds,m:a.getHours()*60+a.getMinutes(),room:+t.r,f:q.f,type:q.type,kind:t.kind==='turndown'?'clean':t.kind,dept:DEPT[role],role,cat:t.kind==='fix'?'Live fault':t.kind==='emergency'?'Emergency':t.kind==='request'?'Guest request':'Live request',x:t.x+' (live)',staff:w.name,sid:t.sid,resp,dur,done:st0==='done'?hm(a.getHours()*60+a.getMinutes()+resp+dur):'',status:st0==='done'?(t.kind==='fix'?'Fixed':'Completed'):STAGE[t.kind][1+ORDER.indexOf(st0)],sla:resp<=SLA[role]?'Met':'Missed'})})}
+ const out={rooms,tasks,book,alerts,di};RPT.cache.set(ds,out);if(RPT.cache.size>420)RPT.cache.delete(RPT.cache.keys().next().value);return out}
+/* filters */
+const RSEC=[['summary','Executive summary'],['staff','Staff performance'],['attendance','Staff shifts and attendance'],['bookings','Bookings'],['channels','Booking channels'],['cleaning','Housekeeping and cleaning'],['engineering','Engineering and faults'],['requests','Guest requests and emergencies'],['usage','Room usage and occupancy'],['energy','Energy'],['alerts','System alerts']];
+const RPRESET={complete:['Complete hotel report',RSEC.map(s=>s[0])],daily:['Daily operations',['summary','cleaning','engineering','requests','alerts']],eng:['Engineering',['summary','engineering','alerts']],hk:['Housekeeping',['summary','cleaning','attendance']],rev:['Bookings and revenue',['summary','bookings','channels','usage']],energy:['Energy',['summary','energy','usage']],people:['Staff',['summary','staff','attendance']]};
+function rDefault(){const t=ymd(new Date()),a=new Date();a.setDate(a.getDate()-6);return{title:'Operations report',secs:['summary','cleaning','engineering','requests','energy'],period:'last7',from:ymd(a),to:t,t0:'00:00',t1:'23:59',floors:[],rooms:[],type:'',role:'',staff:'',chs:[],bst:'',tst:'',sla:'',cat:'',group:'room',q:''}}
+function rPeriod(p){const n=new Date(),t=ymd(n),d=k=>{const x=new Date();x.setDate(x.getDate()-k);return ymd(x)};
+ return p==='today'?[t,t]:p==='yesterday'?[d(1),d(1)]:p==='last7'?[d(6),t]:p==='last30'?[d(29),t]:p==='month'?[ymd(new Date(n.getFullYear(),n.getMonth(),1)),t]:p==='lastmonth'?[ymd(new Date(n.getFullYear(),n.getMonth()-1,1)),ymd(new Date(n.getFullYear(),n.getMonth(),0))]:p==='quarter'?[ymd(new Date(n.getFullYear(),Math.floor(n.getMonth()/3)*3,1)),t]:p==='year'?[ymd(new Date(n.getFullYear(),0,1)),t]:null}
+function rDays(F){let a=pdate(F.from),b=pdate(F.to);const t=pdate(ymd(new Date()));if(b>t)b=t;if(a>b)a=b;const out=[];for(let d=new Date(a);d<=b&&out.length<366;d.setDate(d.getDate()+1))out.push(ymd(d));return out}
+const tm=s=>{const [h,m]=(s||'0:0').split(':').map(Number);return h*60+(m||0)};
+function inWin(F,m){const a=tm(F.t0),b=tm(F.t1);if(a===0&&b>=1439)return true;return a<=b?m>=a&&m<=b:m>=a||m<=b}
+function winFrac(F){const a=tm(F.t0),b=tm(F.t1);if(a===0&&b>=1439)return 1;let s=0,t=0;for(let h=0;h<24;h++){t+=FA[h];if(inWin(F,h*60+30))s+=FA[h]}return s/t}
+function rLoc(F,x){if(F.floors.length&&!F.floors.includes(+x.f))return false;if(F.rooms.length&&!F.rooms.includes(x.room!==undefined?+x.room:+x.no))return false;if(F.type&&x.type!==F.type)return false;return true}
+const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0,sum=a=>a.reduce((s,v)=>s+v,0);
+const n0=v=>Math.round(v).toLocaleString('en-GB'),n1=v=>(Math.round(v*10)/10).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1}),sg=v=>'S$'+Math.round(v).toLocaleString('en-GB');
+function groupKey(F,ds,x){return F.group==='floor'?'Floor '+x.f:F.group==='day'?ds:F.group==='week'?(()=>{const d=pdate(ds);d.setDate(d.getDate()-((d.getDay()+6)%7));return'Week of '+ymd(d)})():F.group==='month'?ds.slice(0,7):String(x.no)}
+function rBuild(F){const days=rDays(F),wf=winFrac(F),T=[],B=[],A=[],U=[],tf=x=>rLoc(F,x)&&inWin(F,x.m)&&(!F.role||x.role===F.role)&&(!F.staff||String(x.sid)===String(F.staff));
+ days.forEach(ds=>{const D=dayData(ds);D.tasks.forEach(x=>{if(tf(x)&&(!F.tst||(F.tst==='done'?x.done!=='':x.done===''))&&(!F.sla||x.sla===F.sla))T.push(x)});
+  D.book.forEach(x=>{if(rLoc(F,x)&&inWin(F,x.m)&&(!F.chs.length||F.chs.includes(x.ch))&&(!F.bst||x.status===F.bst))B.push(x)});
+  D.alerts.forEach(x=>{if(rLoc(F,x)&&inWin(F,x.m))A.push(x)});D.rooms.forEach(x=>{if(rLoc(F,x))U.push(x)})});
+ const sec={},tr=x=>({...x,date:x.d,time:hm(x.m)});
+ const taskCols=[{k:'date',l:'Date',w:9},{k:'time',l:'Req.',w:5},{k:'room',l:'Suite',w:5},{k:'f',l:'Floor',w:4,n:1},{k:'cat',l:'Type',w:10},{k:'x',l:'Detail',w:22},{k:'staff',l:'Staff',w:11},{k:'resp',l:'Resp. min',w:6,n:1},{k:'dur',l:'Work min',w:6,n:1},{k:'done',l:'Done',w:5},{k:'status',l:'Status',w:9},{k:'sla',l:'SLA',w:5}];
+ const cl=T.filter(x=>x.kind==='clean').map(tr),en=T.filter(x=>x.kind==='fix').filter(x=>!F.cat||x.cat===F.cat).map(tr),rq=T.filter(x=>x.kind==='request'||x.kind==='emergency').map(tr);
+ const slaP=a=>a.length?Math.round(a.filter(x=>x.sla==='Met').length/a.length*100)+'%':'–';
+ const byDay=(arr,fn)=>days.map(ds=>fn(arr.filter(x=>x.d===ds),ds));
+ sec.cleaning={title:'Housekeeping and cleaning',cols:taskCols,rows:cl,kpis:[['Cleans',n0(cl.length)],['Service cleans',n0(cl.filter(x=>x.cat==='Service clean').length)],['Turndowns',n0(cl.filter(x=>x.cat==='Turndown').length)],['Check-out cleans',n0(cl.filter(x=>x.cat==='Check-out clean').length)],['Avg response',n1(avg(cl.map(x=>x.resp)))+' min'],['Avg clean time',n1(avg(cl.map(x=>x.dur)))+' min'],['SLA met',slaP(cl)]],chart:days.length>1?{labels:days,series:[{name:'Cleans',c:'#f4b942',v:byDay(cl,a=>a.length)}]}:null};
+ const catC=c=>en.filter(x=>x.cat===c).length;
+ sec.engineering={title:'Engineering and faults',cols:taskCols,rows:en,kpis:[['Faults',n0(en.length)],['Fixed',n0(en.filter(x=>x.status==='Fixed').length)],['Open',n0(en.filter(x=>x.done==='').length)],['Escalated',n0(en.filter(x=>x.status==='Escalated to vendor').length)],['Avg response',n1(avg(en.map(x=>x.resp)))+' min'],['Avg fix time',n1(avg(en.map(x=>x.dur)))+' min'],['SLA met',slaP(en)],['Lighting · HVAC · AV',`${catC('Lighting')} · ${catC('HVAC')} · ${catC('AV')}`]],chart:days.length>1?{labels:days,series:[{name:'Faults',c:'#ff7a2f',v:byDay(en,a=>a.length)}]}:null};
+ sec.requests={title:'Guest requests and emergencies',cols:taskCols.map(c=>c.k==='cat'?{k:'dept',l:'Department',w:10}:c),rows:rq,kpis:[['Requests',n0(rq.filter(x=>x.kind==='request').length)],['Emergencies',n0(rq.filter(x=>x.kind==='emergency').length)],['Avg response',n1(avg(rq.map(x=>x.resp)))+' min'],['SLA met',slaP(rq)]]};
+ const rv=B.filter(x=>x.status!=='Cancelled');
+ sec.bookings={title:'Bookings',cols:[{k:'date',l:'Booked',w:9},{k:'time',l:'Time',w:5},{k:'ref',l:'Ref.',w:7},{k:'chn',l:'Channel',w:12},{k:'guest',l:'Guest',w:10},{k:'type',l:'Suite type',w:12},{k:'room',l:'Suite',w:5},{k:'arr',l:'Arrival',w:9},{k:'nights',l:'Nights',w:5,n:1},{k:'rate',l:'Rate S$',w:7,n:1},{k:'total',l:'Total S$',w:8,n:1},{k:'status',l:'Status',w:8}],rows:B.map(tr),kpis:[['Bookings',n0(B.length)],['Room nights',n0(sum(rv.map(x=>x.nights)))],['Booked value',sg(sum(rv.map(x=>x.total)))],['Avg nightly rate',sg(avg(rv.map(x=>x.rate)))],['Cancelled',n0(B.length-rv.length)],['Direct share',B.length?Math.round(B.filter(x=>x.ch==='direct').length/B.length*100)+'%':'–']],chart:days.length>1?{labels:days,series:[{name:'Bookings',c:'#3b8cff',v:byDay(B,a=>a.length)}]}:null};
+ const chs=[...new Set(B.map(x=>x.ch))];
+ sec.channels={title:'Booking channels',cols:[{k:'chn',l:'Channel',w:16},{k:'n',l:'Bookings',w:7,n:1},{k:'share',l:'Share',w:6},{k:'nights',l:'Room nights',w:8,n:1},{k:'value',l:'Booked value S$',w:10,n:1},{k:'adr',l:'Avg rate S$',w:8,n:1},{k:'canc',l:'Cancelled',w:7,n:1}],rows:chs.map(c=>{const a=B.filter(x=>x.ch===c),ok=a.filter(x=>x.status!=='Cancelled');return{chn:chName(c),n:a.length,share:Math.round(a.length/B.length*100)+'%',nights:sum(ok.map(x=>x.nights)),value:sum(ok.map(x=>x.total)),adr:Math.round(avg(ok.map(x=>x.rate))),canc:a.length-ok.length}}).sort((a,b)=>b.n-a.n)};
+ // usage & energy grouped
+ const G=new Map();U.forEach(x=>{const k=groupKey(F,x.d,x);if(!G.has(k))G.set(k,{k,f:x.f,type:x.type,n:0,occ:0,inH:0,dndH:0,mur:0,scenes:0,tvH:0,t:[],s:[],h:[],kwh:0,base:0,hvac:0,light:0,av:0});const g=G.get(k);
+  g.n++;if(x.st==='occ'||x.st==='arr')g.occ++;g.inH+=x.inH*wf;g.dndH+=x.dndH*wf;g.mur+=x.mur;g.scenes+=x.scenes;g.tvH+=x.tvH*wf;g.t.push(x.avgT);g.s.push(x.setT);g.h.push(x.hum);g.kwh+=x.kwh*wf;g.base+=x.base*wf;g.hvac+=x.hvac*wf;g.light+=x.light*wf;g.av+=x.av*wf});
+ const gl=F.group==='room'?'Suite':F.group==='floor'?'Floor':F.group==='day'?'Date':F.group==='week'?'Week':'Month',GR=[...G.values()].sort((a,b)=>String(a.k).localeCompare(String(b.k),undefined,{numeric:true}));
+ sec.usage={title:'Room usage and occupancy',cols:[{k:'k',l:gl,w:9},...(F.group==='room'?[{k:'f',l:'Floor',w:4,n:1},{k:'type',l:'Suite type',w:11}]:[]),{k:'n',l:'Suite-days',w:6,n:1},{k:'occ',l:'Occupied',w:6,n:1},{k:'occp',l:'Occupancy',w:6},{k:'inH',l:'Guest-in h',w:6,n:1},{k:'dndH',l:'DND h',w:5,n:1},{k:'mur',l:'MUR',w:4,n:1},{k:'scenes',l:'Scenes',w:5,n:1},{k:'tvH',l:'TV h',w:5,n:1},{k:'avgT',l:'Avg °C',w:5,n:1},{k:'setT',l:'Avg set °C',w:6,n:1},{k:'hum',l:'Hum. %',w:5,n:1}],
+  rows:GR.map(g=>({k:F.group==='room'?+g.k:g.k,f:g.f,type:g.type,n:g.n,occ:g.occ,occp:Math.round(g.occ/g.n*100)+'%',inH:+g.inH.toFixed(1),dndH:+g.dndH.toFixed(1),mur:g.mur,scenes:g.scenes,tvH:+g.tvH.toFixed(1),avgT:+avg(g.t).toFixed(1),setT:+avg(g.s).toFixed(1),hum:Math.round(avg(g.h))})),
+  kpis:[['Occupancy',U.length?Math.round(U.filter(x=>x.st==='occ'||x.st==='arr').length/U.length*100)+'%':'–'],['Occupied suite-days',n0(U.filter(x=>x.st==='occ'||x.st==='arr').length)],['Guest-in hours',n0(sum(U.map(x=>x.inH))*wf)],['DND hours',n0(sum(U.map(x=>x.dndH))*wf)],['Make up room requests',n0(sum(U.map(x=>x.mur)))],['Avg room temp',n1(avg(U.map(x=>x.avgT)))+' °C']],
+  chart:days.length>1?{labels:days,series:[{name:'Occupancy %',c:'#16c7b0',v:byDay(U,a=>a.length?Math.round(a.filter(x=>x.st==='occ'||x.st==='arr').length/a.length*100):0)}]}:null};
+ const tar=tariff(),E={kwh:sum(U.map(x=>x.kwh))*wf,base:sum(U.map(x=>x.base))*wf};E.sv=Math.max(0,E.base-E.kwh);
+ sec.energy={title:'Energy',cols:[{k:'k',l:gl,w:9},...(F.group==='room'?[{k:'f',l:'Floor',w:4,n:1},{k:'type',l:'Suite type',w:11}]:[]),{k:'kwh',l:'Used kWh',w:7,n:1},{k:'base',l:'No-GRMS kWh',w:8,n:1},{k:'sv',l:'Saved kWh',w:7,n:1},{k:'pc',l:'Saved %',w:6},{k:'cost',l:'Cost S$',w:7,n:1},{k:'svc',l:'Saved S$',w:7,n:1},{k:'co2',l:'CO2 kg avoided',w:8,n:1},{k:'hvac',l:'HVAC kWh',w:7,n:1},{k:'light',l:'Lighting kWh',w:7,n:1},{k:'av',l:'AV kWh',w:6,n:1}],
+  rows:GR.map(g=>{const sv=Math.max(0,g.base-g.kwh);return{k:F.group==='room'?+g.k:g.k,f:g.f,type:g.type,kwh:+g.kwh.toFixed(1),base:+g.base.toFixed(1),sv:+sv.toFixed(1),pc:g.base?Math.round(sv/g.base*100)+'%':'–',cost:+(g.kwh*tar).toFixed(2),svc:+(sv*tar).toFixed(2),co2:+(sv*EN_CO2).toFixed(1),hvac:+g.hvac.toFixed(1),light:+g.light.toFixed(1),av:+g.av.toFixed(1)}}),
+  kpis:[['Energy used',n0(E.kwh)+' kWh'],['Energy saved',n0(E.sv)+' kWh'],['Saved',E.base?Math.round(E.sv/E.base*100)+'%':'–'],['Energy cost',sg(E.kwh*tar)],['Cost saved',sg(E.sv*tar)],['CO2 avoided',n0(E.sv*EN_CO2)+' kg'],['Tariff','S$'+tar.toFixed(2)+'/kWh']],
+  chart:days.length>1?{labels:days,series:[{name:'Used kWh',c:'#c99a3a',v:byDay(U,a=>Math.round(sum(a.map(x=>x.kwh))*wf))},{name:'Without GRMS kWh',c:'#c9ced5',v:byDay(U,a=>Math.round(sum(a.map(x=>x.base))*wf))}]}:null};
+ sec.alerts={title:'System alerts',cols:[{k:'date',l:'Date',w:9},{k:'time',l:'Time',w:5},{k:'room',l:'Suite',w:5},{k:'f',l:'Floor',w:4,n:1},{k:'x',l:'Alert',w:22},{k:'sev',l:'Severity',w:6},{k:'act',l:'Automatic action',w:18},{k:'ack',l:'Handled by',w:11},{k:'clr',l:'Cleared',w:6}],rows:A.map(tr),kpis:[['Alerts',n0(A.length)],['High',n0(A.filter(x=>x.sev==='High').length)],['Medium',n0(A.filter(x=>x.sev==='Medium').length)],['Low',n0(A.filter(x=>x.sev==='Low').length)],['Open',n0(A.filter(x=>x.clr==='Open').length)]]};
+ // staff
+ const SL=(S.staff||[]).filter(x=>(!F.role||x.role===F.role)&&(!F.staff||String(x.id)===String(F.staff))),SHH={M:['07:00','15:00',420],A:['15:00','23:00',900],N:['23:00','07:00',1380]},AT=[];
+ days.forEach(ds=>{const di=(pdate(ds).getDay()+6)%7;SL.forEach(s=>{const sh=s.week[di];if(sh==='O')return;const st=SHH[sh][2];if(!inWin(F,st)&&!inWin(F,(st+240)%1440))return;const tk=T.filter(x=>x.d===ds&&x.sid===s.id);AT.push({date:ds,name:s.name,dept:DEPT[s.role],area:AREAS[s.area][0],shift:{M:'Morning',A:'Afternoon',N:'Night'}[sh],start:SHH[sh][0],end:SHH[sh][1],hours:8,tasks:tk.length,sid:s.id})})});
+ sec.attendance={title:'Staff shifts and attendance',cols:[{k:'date',l:'Date',w:9},{k:'name',l:'Staff',w:12},{k:'dept',l:'Department',w:10},{k:'area',l:'Section',w:11},{k:'shift',l:'Shift',w:8},{k:'start',l:'Start',w:5},{k:'end',l:'End',w:5},{k:'hours',l:'Hours',w:5,n:1},{k:'tasks',l:'Tasks',w:5,n:1}],rows:AT,kpis:[['Shifts',n0(AT.length)],['Hours rostered',n0(AT.length*8)],['Staff',n0(new Set(AT.map(x=>x.sid)).size)]]};
+ sec.staff={title:'Staff performance',cols:[{k:'name',l:'Staff',w:12},{k:'dept',l:'Department',w:10},{k:'area',l:'Section',w:11},{k:'shifts',l:'Shifts',w:5,n:1},{k:'hours',l:'Hours',w:5,n:1},{k:'tasks',l:'Tasks',w:5,n:1},{k:'perShift',l:'Tasks/shift',w:6,n:1},{k:'resp',l:'Avg resp. min',w:7,n:1},{k:'dur',l:'Avg work min',w:7,n:1},{k:'sla',l:'SLA met',w:6}],
+  rows:SL.map(s=>{const tk=T.filter(x=>x.sid===s.id),sh=AT.filter(x=>x.sid===s.id).length;return{name:s.name,dept:DEPT[s.role],area:AREAS[s.area][0],shifts:sh,hours:sh*8,tasks:tk.length,perShift:sh?+(tk.length/sh).toFixed(1):0,resp:+avg(tk.map(x=>x.resp)).toFixed(1),dur:+avg(tk.map(x=>x.dur)).toFixed(1),sla:slaP(tk)}}).sort((a,b)=>b.tasks-a.tasks),
+  kpis:[['Staff',n0(SL.length)],['Tasks',n0(T.length)],['Avg response',n1(avg(T.map(x=>x.resp)))+' min'],['SLA met',slaP(T)]]};
+ const occ=U.length?Math.round(U.filter(x=>x.st==='occ'||x.st==='arr').length/U.length*100):0;
+ sec.summary={title:'Executive summary',kpis:[['Occupancy',occ+'%'],['Bookings',n0(B.length)],['Booked value',sg(sum(rv.map(x=>x.total)))],['Cleans completed',n0(cl.filter(x=>x.done).length)],['Faults',n0(en.length)+' · '+n0(en.filter(x=>x.done).length)+' fixed'],['Guest requests',n0(rq.length)],['Avg response',n1(avg(T.map(x=>x.resp)))+' min'],['SLA met',slaP(T)],['Energy used',n0(E.kwh)+' kWh'],['Energy saved',n0(E.sv)+' kWh · '+sg(E.sv*tar)],['CO2 avoided',n0(E.sv*EN_CO2)+' kg'],['System alerts',n0(A.length)]],
+  cols:[{k:'dept',l:'Department',w:12},{k:'tasks',l:'Tasks',w:6,n:1},{k:'open',l:'Open',w:5,n:1},{k:'resp',l:'Avg resp. min',w:7,n:1},{k:'dur',l:'Avg work min',w:7,n:1},{k:'sla',l:'SLA met',w:6},{k:'target',l:'SLA target',w:7}],
+  rows:Object.keys(DEPT).map(k=>{const a=T.filter(x=>x.role===k);return{dept:DEPT[k],tasks:a.length,open:a.filter(x=>!x.done).length,resp:+avg(a.map(x=>x.resp)).toFixed(1),dur:+avg(a.map(x=>x.dur)).toFixed(1),sla:slaP(a),target:'≤ '+SLA[k]+' min'}}).filter(x=>x.tasks)};
+ return{F,days,secs:F.secs.map(k=>({id:k,...sec[k]}))}}
+function rFilterText(F,days){const p=[`Period ${fmtD(days[0])} to ${fmtD(days[days.length-1])} (${days.length} day${days.length>1?'s':''})`];if(!(tm(F.t0)===0&&tm(F.t1)>=1439))p.push(`Time ${F.t0} to ${F.t1}`);
+ p.push(F.floors.length?'Floors '+F.floors.join(', '):'All floors');if(F.rooms.length)p.push('Suites '+F.rooms.join(', '));if(F.type)p.push(F.type);if(F.role)p.push(DEPT[F.role]);if(F.staff){const s=S.staff.find(x=>String(x.id)===String(F.staff));if(s)p.push(s.name)}
+ if(F.chs.length)p.push('Channels '+F.chs.map(chName).join(', '));if(F.bst)p.push('Bookings '+F.bst.toLowerCase());if(F.tst)p.push(F.tst==='done'?'Completed tasks':'Open tasks');if(F.sla)p.push('SLA '+F.sla.toLowerCase());if(F.cat)p.push(F.cat+' faults');p.push('Grouped by '+F.group);return p}
+/* ---------- CSV ---------- */
+function csvCell(v){v=v==null?'':String(v);return/[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function rCSV(R){const L=[],one=R.secs.length===1&&R.secs[0].rows;
+ if(!one){L.push(csvCell(R.F.title||'Report')+',Crockfords Tower');rFilterText(R.F,R.days).forEach(t=>L.push(csvCell(t)));L.push('')}
+ R.secs.forEach(s=>{if(!one)L.push(csvCell(s.title));if(s.kpis&&!one){s.kpis.forEach(([a,b])=>L.push(csvCell(a)+','+csvCell(b)));L.push('')}
+  if(s.cols&&s.rows){L.push(s.cols.map(c=>csvCell(c.l)).join(','));s.rows.forEach(r=>L.push(s.cols.map(c=>csvCell(r[c.k])).join(',')))}if(!one)L.push('')});
+ return new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'})}
+/* ---------- XLSX (no libraries) ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+async function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const dr=async b=>{try{return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())}catch(e){return null}};const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>>24&255];
+ for(const [name,str] of files){const nb=enc.encode(name),raw=typeof str==='string'?enc.encode(str):str,crc=crc32(raw),z=window.CompressionStream?await dr(raw):null,db=z||raw,mt=z?8:0,h=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(mt),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(raw.length),...u16(nb.length),...u16(0)]);
+  parts.push(h,nb,db);cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(mt),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(raw.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);off+=h.length+nb.length+db.length}
+ const cs=cen.reduce((s,b)=>s+b.length,0);return new Blob([...parts,...cen,new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+const colL=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+function sheetXML(rows,widths,opt={}){const R=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=colL(ci)+(ri+1),st=(opt.head===ri?1:opt.title===ri?2:opt.kpi&&ci===0&&ri>=opt.kpi?3:0);return v==null||v===''?(st?`<c r="${ref}" s="${st}"/>`:''):typeof v==='number'&&isFinite(v)?`<c r="${ref}" s="${st||(Number.isInteger(v)?4:5)}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr" s="${st}"><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('')}</row>`).join('');
+ const nc=Math.max(1,...rows.map(r=>r.length));
+ return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0">${opt.head!=null?`<pane ySplit="${opt.head+1}" topLeftCell="A${opt.head+2}" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${R}</sheetData>${opt.head!=null&&rows.length>opt.head+1?`<autoFilter ref="A${opt.head+1}:${colL(nc-1)}${rows.length}"/>`:''}</worksheet>`}
+async function rXLSX(R){const sheets=[],used=new Set(),nm=t=>{let b=t.replace(/[\[\]:*?\/\\]/g,'').slice(0,31),n=b,i=2;while(used.has(n))n=b.slice(0,28)+' '+i++;used.add(n);return n};
+ const sum0=[[R.F.title||'Report'],['Crockfords Tower · Resorts World Sentosa · generated '+new Date().toLocaleString('en-GB')],[],...rFilterText(R.F,R.days).map(t=>[t]),[]];let kr=sum0.length;
+ R.secs.forEach(s=>{if(s.kpis){sum0.push([s.title]);s.kpis.forEach(k=>sum0.push([k[0],k[1]]));sum0.push([])}});
+ sum0.push(['Sample data from the Wave-AVI GRMS demo.']);
+ sheets.push([nm('Summary'),sheetXML(sum0,[34,40],{title:0})]);
+ R.secs.forEach(s=>{if(!s.cols||!s.rows)return;const rows=[s.cols.map(c=>c.l),...s.rows.map(r=>s.cols.map(c=>{const v=r[c.k];return c.n&&v!==''&&v!=null&&!isNaN(+v)?+v:v}))];
+  const w=s.cols.map((c,i)=>Math.min(48,Math.max(8,c.l.length+2,...rows.slice(1,400).map(r=>String(r[i]??'').length+1))));sheets.push([nm(s.title),sheetXML(rows,w,{head:0})])});
+ const files=[['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'],
+  ['docProps/core.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe(R.F.title||'Report')}</dc:title><dc:creator>Wave-AVI GRMS</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0,19)}Z</dcterms:created></cp:coreProperties>`],
+  ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.0"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="16"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1C2127"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+  ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,s[1]])];
+ return await zip(files)}
+/* ---------- PDF (no libraries) ---------- */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HBW=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const WA={0x2013:150,0x2014:151,0x2018:145,0x2019:146,0x201C:147,0x201D:148,0x2022:149,0x2026:133,0x20AC:128,0x2122:153,0x2264:60,0x2265:62};
+function winAnsi(s){let o='';for(const ch of String(s??'')){let c=ch.codePointAt(0);if(c===0x2082)c=50;else if(c===0x2264){o+='<=';continue}else if(c===0x2265){o+='>=';continue}else if(WA[c])c=WA[c];else if(c>255||(c>=128&&c<160))c=63;o+=String.fromCharCode(c)}return o}
+function tw(s,sz,b){const W=b?HBW:HW;let w=0;for(const ch of winAnsi(s)){const c=ch.charCodeAt(0);w+=c>=32&&c<=126?W[c-32]:556}return w*sz/1000}
+const pe=s=>winAnsi(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+function fit(s,sz,b,w){s=String(s??'');if(tw(s,sz,b)<=w)return s;while(s.length>1&&tw(s+'…',sz,b)>w)s=s.slice(0,-1);return s+'…'}
+const rgb=h=>{const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(' ')};
+async function rPDF(R){let Z=null;const PW=842,PH=595,M=36,pages=[];let c=null,y=0;const gen=new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ const T=(x,yy,s,sz,b,col)=>{c.push(`BT /${b?'F2':'F1'} ${sz} Tf ${col?rgb(col)+' rg ':'0.08 0.09 0.11 rg '}${x.toFixed(2)} ${yy.toFixed(2)} Td (${pe(s)}) Tj ET`)};
+ const Rf=(x,yy,w,h,col)=>c.push(`${rgb(col)} rg ${x.toFixed(2)} ${yy.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+ const Ln=(x1,y1,x2,y2,col,w)=>c.push(`${rgb(col)} RG ${w||.6} w ${x1} ${y1} m ${x2} ${y2} l S`);
+ const newPage=first=>{c=[];pages.push(c);Rf(0,PH-(first?92:42),PW,first?92:42,'#14181d');Rf(0,PH-(first?94:44),PW,2,'#c99a3a');
+  if(first){T(M,PH-38,'CROCKFORDS TOWER · RESORTS WORLD SENTOSA',8.5,true,'#d7b46e');T(M,PH-64,R.F.title||'Report',22,true,'#ffffff');T(M,PH-82,'Guest room management report · generated '+gen,9,false,'#cfc4b0');y=PH-112}
+  else{T(M,PH-27,fit(R.F.title||'Report',13,true,500),13,true,'#ffffff');T(PW-M-tw('Crockfords Tower',9,false),PH-26,'Crockfords Tower',9,false,'#cfc4b0');y=PH-64}};
+ const need=h=>{if(y-h<M+22)newPage(false)};
+ newPage(true);
+ const ft=rFilterText(R.F,R.days);let line='',lines=[];ft.forEach(t=>{const s=line?line+'   ·   '+t:t;if(tw(s,8.5,false)>PW-2*M){lines.push(line);line=t}else line=s});if(line)lines.push(line);
+ lines.forEach(l=>{T(M,y,l,8.5,false,'#4b535d');y-=12});y-=6;
+ R.secs.forEach((s,si)=>{need(70);if(si)y-=8;T(M,y,s.title,14,true);Ln(M,y-5,PW-M,y-5,'#c99a3a',1);y-=22;
+  if(s.kpis&&s.kpis.length){const per=s.kpis.length>6?6:s.kpis.length,bw=(PW-2*M-(per-1)*8)/per;for(let i=0;i<s.kpis.length;i+=per){need(44);s.kpis.slice(i,i+per).forEach(([k,v],j)=>{const x=M+j*(bw+8);Rf(x,y-34,bw,38,'#f3f4f6');Rf(x,y-34,2,38,'#c99a3a');T(x+8,y-8,fit(k,7.5,false,bw-12),7.5,false,'#4b535d');{const fs=tw(v,12,true)<=bw-14?12:tw(v,10,true)<=bw-14?10:8.5;T(x+8,y-26,fit(v,fs,true,bw-12),fs,true)}});y-=46}}
+  if(s.chart&&s.chart.labels.length>1){need(130);const ch=s.chart,h=92,x0=M+30,w=PW-2*M-30,mx=Math.max(1,...ch.series.flatMap(z=>z.v)),n=ch.labels.length,gw=w/n,bw2=Math.max(1,gw*.7/ch.series.length);
+   [0,.5,1].forEach(f=>{const yy=y-h+h*f;Ln(x0,yy,x0+w,yy,'#e3e6ea',.5);T(M,yy-3,n0(mx*f),7,false,'#8a929c')});
+   ch.labels.forEach((lb,i)=>{ch.series.forEach((z,j)=>{const v=z.v[i]||0,bh=v/mx*h;Rf(x0+i*gw+gw*.15+j*bw2,y-h,bw2,bh,z.c)});const step=Math.ceil(n/16);if(i%step===0)T(x0+i*gw,y-h-10,n>40?lb.slice(5):lb.slice(5).replace('-','/'),6.5,false,'#8a929c')});
+   let lx=x0;ch.series.forEach(z=>{Rf(lx,y+4,7,7,z.c);T(lx+10,y+4,z.name,7.5,false,'#4b535d');lx+=tw(z.name,7.5,false)+26});y-=h+24}
+  if(s.cols&&s.rows){const tot=s.cols.reduce((a,cc)=>a+cc.w,0),W=PW-2*M,ws=s.cols.map(cc=>cc.w/tot*W),rh=13,lim=1500,rows=s.rows.slice(0,lim);
+   const head=()=>{Rf(M,y-rh+3,W,rh+1,'#1c2127');let x=M;s.cols.forEach((cc,i)=>{const t=fit(cc.l,7,true,ws[i]-10);T(cc.n?x+ws[i]-4-tw(t,7,true):x+6,y-6,t,7,true,'#ffffff');x+=ws[i]});y-=rh+1};
+   need(rh*3);head();if(!rows.length){T(M+3,y-6,'No records match these filters.',8,false,'#8a929c');y-=rh}
+   rows.forEach((r,ri)=>{if(y-rh<M+22){newPage(false);head()}if(ri%2)Rf(M,y-rh+3,W,rh,'#f5f6f8');let x=M;s.cols.forEach((cc,i)=>{let v=r[cc.k];if(cc.n&&typeof v==='number')v=Number.isInteger(v)?v.toLocaleString('en-GB'):v.toLocaleString('en-GB',{maximumFractionDigits:2});const t=fit(v,7.5,false,ws[i]-10);T(cc.n?x+ws[i]-4-tw(t,7.5,false):x+6,y-6,t,7.5,false,cc.k==='sla'&&v==='Missed'?'#c2410c':null);x+=ws[i]});y-=rh});
+   if(s.rows.length>lim){y-=4;T(M,y-6,`Showing the first ${lim.toLocaleString('en-GB')} of ${s.rows.length.toLocaleString('en-GB')} rows. The Excel and CSV exports contain every row.`,7.5,false,'#8a929c');y-=rh}
+   y-=6;T(M,y-4,`${s.rows.length.toLocaleString('en-GB')} row${s.rows.length===1?'':'s'}`,7,false,'#8a929c');y-=14}});
+ const N=pages.length;pages.forEach((p,i)=>{c=p;Ln(M,M+6,PW-M,M+6,'#d9dee4',.5);T(M,M-6,'Wave-AVI · guest room management · sample data from the demo',7,false,'#8a929c');const pg=`Page ${i+1} of ${N}`;T(PW-M-tw(pg,7,false),M-6,pg,7,false,'#8a929c')});
+ if(window.CompressionStream){try{Z=await Promise.all(pages.map(async p=>{const st=p.join('\n'),b=new Uint8Array(st.length);for(let i=0;i<st.length;i++)b[i]=st.charCodeAt(i)&255;return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer())}))}catch(e){Z=null}}
+ const objs=[];const add=s=>{objs.push(s);return objs.length};
+ add('<< /Type /Catalog /Pages 2 0 R >>');add('PAGES');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ add(`<< /Title (${pe(R.F.title||'Report')}) /Author (Wave-AVI) /Creator (Crockfords GRMS demo) >>`);
+ const kids=[];pages.forEach((p,pi)=>{const st=p.join('\n'),z=Z&&Z[pi],ci=add(z?{dict:`<< /Length ${z.length} /Filter /FlateDecode >>`,bin:z}:`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${ci} 0 R >>`))});
+ objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+ const chunks=[];let len=0;const put=x=>{const b=typeof x==='string'?(()=>{const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i)&255;return u})():x;chunks.push(b);len+=b.length};
+ put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const xref=[];objs.forEach((o,i)=>{xref.push(len);if(typeof o==='string')put(`${i+1} 0 obj\n${o}\nendobj\n`);else{put(`${i+1} 0 obj\n${o.dict}\nstream\n`);put(o.bin);put('\nendstream\nendobj\n')}});
+ const xs=len;let out='';out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+xref.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xs}\n%%EOF`;
+ put(out);return new Blob(chunks,{type:'application/pdf'})}
+const alert2=null;
+function rDownload(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)}
+/* ---------- UI ---------- */
+function rF(){if(!RPT.f){RPT.f=S.rpt&&S.rpt.secs?{...rDefault(),...S.rpt}:rDefault();const p=rPeriod(RPT.f.period);if(p)[RPT.f.from,RPT.f.to]=p}return RPT.f}
+function rSave(){S.rpt={...RPT.f};save()}
+function renderReports(){const box=$('ap-reports');if(!box||!S.staff)return;const F=rF(),floors=[...new Set(S.hotel.map(q=>q.f))].sort((a,b)=>a-b),roomList=S.hotel.filter(q=>(!F.floors.length||F.floors.includes(q.f))&&(!F.type||q.type===F.type)).map(q=>q.no),stL=S.staff.filter(x=>!F.role||x.role===F.role);
+ const chip=(on,attr,label)=>`<button type="button" class="chip ${on?'on':''}" ${attr}>${label}</button>`;
+ const opt=(v,l,cur)=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${l}</option>`;
+ box.innerHTML=`<div class="rpg">
+ <form class="card rbuild" id="rform" onsubmit="return false">
+  <h2>Report builder</h2>
+  <label class="rl">Report title<input id="rTitle" type="text" value="${esc(F.title)}" maxlength="80"></label>
+  <div class="rl">Quick reports<div class="rchips">${Object.entries(RPRESET).map(([k,v])=>chip(false,`data-rpreset="${k}"`,v[0])).join('')}</div></div>
+  <fieldset class="rfs"><legend>Sections</legend><div class="rsecs">${RSEC.map(([k,l])=>`<label class="rck"><input type="checkbox" data-rsec="${k}" ${F.secs.includes(k)?'checked':''}> ${l}</label>`).join('')}</div></fieldset>
+  <fieldset class="rfs"><legend>Date and time</legend>
+   <label class="rl">Period<select id="rPer">${[['today','Today'],['yesterday','Yesterday'],['last7','Last 7 days'],['last30','Last 30 days'],['month','This month'],['lastmonth','Last month'],['quarter','This quarter'],['year','Year to date'],['custom','Custom dates']].map(([v,l])=>opt(v,l,F.period)).join('')}</select></label>
+   <div class="r2"><label class="rl">From<input id="rFrom" type="date" value="${F.from}" max="${ymd(new Date())}"></label><label class="rl">To<input id="rTo" type="date" value="${F.to}" max="${ymd(new Date())}"></label></div>
+   <div class="r2"><label class="rl">Time from<input id="rT0" type="time" value="${F.t0}"></label><label class="rl">Time to<input id="rT1" type="time" value="${F.t1}"></label></div>
+   <div class="rchips">${[['00:00','23:59','All day'],['07:00','15:00','Morning shift'],['15:00','23:00','Afternoon shift'],['23:00','07:00','Night shift']].map(([a,b,l])=>chip(F.t0===a&&F.t1===b,`data-rwin="${a}-${b}"`,l)).join('')}</div>
+  </fieldset>
+  <fieldset class="rfs"><legend>Location</legend>
+   <div class="rl">Floors<div class="rchips rfl">${chip(!F.floors.length,'data-rfloor="all"','All')}${floors.map(f=>chip(F.floors.includes(f),`data-rfloor="${f}"`,f)).join('')}</div></div>
+   <label class="rl">Suite type<select id="rType">${opt('','All suite types',F.type)}${RTYPES.map(t=>opt(t,t,F.type)).join('')}</select></label>
+   <div class="rl">Suites <span class="rmut">${F.rooms.length?F.rooms.length+' selected':'all suites in the floors above'}</span>
+    <details class="rdd"><summary>${F.rooms.length?F.rooms.slice(0,6).join(', ')+(F.rooms.length>6?'…':''):'Choose suites'}</summary><div class="rddb"><input id="rQ" type="search" placeholder="Find a suite, e.g. 2808" value="${esc(F.q)}"><div class="rchips"><button type="button" class="chip" data-rroom="clear">Clear</button></div><div class="rrooms">${roomList.filter(n=>!F.q||String(n).includes(F.q)).map(n=>`<label class="rck"><input type="checkbox" data-rroom="${n}" ${F.rooms.includes(n)?'checked':''}> ${n}</label>`).join('')}</div></div></details></div>
+  </fieldset>
+  <fieldset class="rfs"><legend>People</legend>
+   <label class="rl">Department<select id="rRole">${opt('','All departments',F.role)}${Object.entries(DEPT).map(([k,v])=>opt(k,v,F.role)).join('')}</select></label>
+   <label class="rl">Staff member<select id="rStaff">${opt('','All staff',F.staff)}${stL.map(s=>opt(s.id,s.name+' · '+DEPT[s.role],F.staff)).join('')}</select></label>
+  </fieldset>
+  <fieldset class="rfs"><legend>Tasks and faults</legend>
+   <div class="r2"><label class="rl">Task status<select id="rTst">${opt('','All',F.tst)}${opt('done','Completed',F.tst)}${opt('open','Open',F.tst)}</select></label><label class="rl">SLA<select id="rSla">${opt('','All',F.sla)}${opt('Met','Met',F.sla)}${opt('Missed','Missed',F.sla)}</select></label></div>
+   <label class="rl">Fault category<select id="rCat">${opt('','All categories',F.cat)}${Object.keys(FAULTS2).map(k=>opt(k,k,F.cat)).join('')}</select></label>
+  </fieldset>
+  <fieldset class="rfs"><legend>Bookings</legend>
+   <div class="rl">Channels<div class="rchips">${chip(!F.chs.length,'data-rch="all"','All')}${CHW.map(([k])=>chip(F.chs.includes(k),`data-rch="${k}"`,chName(k))).join('')}</div></div>
+   <label class="rl">Booking status<select id="rBst">${opt('','All',F.bst)}${['Confirmed','Modified','Cancelled'].map(v=>opt(v,v,F.bst)).join('')}</select></label>
+  </fieldset>
+  <fieldset class="rfs"><legend>Room usage and energy</legend>
+   <label class="rl">Group rows by<select id="rGrp">${[['room','Suite'],['floor','Floor'],['day','Day'],['week','Week'],['month','Month']].map(([v,l])=>opt(v,l,F.group)).join('')}</select></label>
+  </fieldset>
+  <div class="rbtns"><button type="button" class="rb p" data-rdl="pdf">Download PDF</button><button type="button" class="rb" data-rdl="xlsx">Download Excel</button><button type="button" class="rb" data-rdl="csv">Download CSV</button><button type="button" class="rb ghost" data-rreset>Reset filters</button></div>
+ </form>
+ <section class="card rprev" id="rprev" aria-live="polite"></section></div>`;
+ renderRPreview()}
+let rTimer=null;
+function renderRPreview(){const el=$('rprev');if(!el)return;const F=rF();if(!F.secs.length){el.innerHTML='<h2>Preview</h2><p class="empty">Choose at least one section.</p>';return}
+ const t0=performance.now(),R=rBuild(F);RPT.last=R;const ms=Math.round(performance.now()-t0);if(!R.secs.find(s=>s.id===RPT.tab))RPT.tab=R.secs[0].id;const s=R.secs.find(x=>x.id===RPT.tab);
+ const bars=ch=>{if(!ch||ch.labels.length<2)return'';const W=640,H=120,mx=Math.max(1,...ch.series.flatMap(z=>z.v)),n=ch.labels.length,gw=W/n,bw=Math.max(1,gw*.7/ch.series.length);
+  return`<div class="rch"><div class="rlg">${ch.series.map(z=>`<span><i style="background:${z.c}"></i>${z.name}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H+16}" preserveAspectRatio="none" width="100%" height="${H+16}">${ch.labels.map((lb,i)=>ch.series.map((z,j)=>{const h=(z.v[i]||0)/mx*H;return`<rect x="${i*gw+gw*.15+j*bw}" y="${H-h}" width="${bw}" height="${h}" fill="${z.c}" rx="1.5"><title>${lb} · ${z.name} ${z.v[i]}</title></rect>`}).join('')+(i%Math.ceil(n/12)===0?`<text x="${i*gw+gw/2}" y="${H+12}" text-anchor="middle" style="font-size:10px;fill:var(--mute)">${lb.slice(5).replace('-','/')}</text>`:'')).join('')}</svg></div>`};
+ const fmtC=(c,v)=>c.n&&typeof v==='number'?(Number.isInteger(v)?v.toLocaleString('en-GB'):v.toLocaleString('en-GB',{maximumFractionDigits:2})):esc(v??'');
+ el.innerHTML=`<div class="rph"><div><h2>${esc(F.title||'Report')}</h2><p class="rmut">${rFilterText(F,R.days).map(esc).join(' · ')}</p></div><span class="rmut">${ms} ms</span></div>
+ <div class="rtabs" role="tablist">${R.secs.map(x=>`<button type="button" role="tab" aria-selected="${x.id===RPT.tab}" class="${x.id===RPT.tab?'on':''}" data-rtab="${x.id}">${x.title}${x.rows?` <em>${x.rows.length.toLocaleString('en-GB')}</em>`:''}</button>`).join('')}</div>
+ ${s.kpis?`<div class="rkp">${s.kpis.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}${bars(s.chart)}
+ ${s.cols&&s.rows?`<div class="scroll rtw"><table class="tbl rtbl"><thead><tr>${s.cols.map(c=>`<th class="${c.n?'n':''}">${c.l}</th>`).join('')}</tr></thead><tbody>${s.rows.slice(0,150).map(r=>`<tr>${s.cols.map(c=>`<td class="${c.n?'n':''} ${c.k==='sla'&&r[c.k]==='Missed'?'miss':''}">${fmtC(c,r[c.k])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${s.cols.length}" class="empty">No records match these filters.</td></tr>`}</tbody></table></div>${s.rows.length>150?`<p class="rmut">Showing 150 of ${s.rows.length.toLocaleString('en-GB')} rows. Downloads include every row.</p>`:''}`:''}`}
+function rChanged(full){rSave();if(full)renderReports();else{clearTimeout(rTimer);rTimer=setTimeout(renderRPreview,120)}}
+document.addEventListener('click',e=>{const box=$('ap-reports');if(!box||!box.contains(e.target))return;const t=e.target.closest('[data-rpreset],[data-rfloor],[data-rch],[data-rwin],[data-rtab],[data-rdl],[data-rreset],[data-rroom="clear"]');if(!t)return;const F=rF(),d=t.dataset;
+ if(d.rpreset){F.secs=[...RPRESET[d.rpreset][1]];F.title=/report$/i.test(RPRESET[d.rpreset][0])?RPRESET[d.rpreset][0]:RPRESET[d.rpreset][0]+' report';return rChanged(true)}
+ if(d.rfloor){if(d.rfloor==='all')F.floors=[];else{const f=+d.rfloor;F.floors=F.floors.includes(f)?F.floors.filter(x=>x!==f):[...F.floors,f].sort((a,b)=>a-b)}F.rooms=F.rooms.filter(n=>!F.floors.length||F.floors.includes(Math.floor(n/100)));return rChanged(true)}
+ if(d.rch){if(d.rch==='all')F.chs=[];else F.chs=F.chs.includes(d.rch)?F.chs.filter(x=>x!==d.rch):[...F.chs,d.rch];return rChanged(true)}
+ if(d.rwin){[F.t0,F.t1]=d.rwin.split('-');return rChanged(true)}
+ if(d.rroom==='clear'){F.rooms=[];return rChanged(true)}
+ if(d.rtab){RPT.tab=d.rtab;return renderRPreview()}
+ if(d.rreset!==undefined){RPT.f=rDefault();return rChanged(true)}
+ if(d.rdl){const R=rBuild(F),base=(F.title||'Report').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_'+R.days[0]+(R.days.length>1?'_to_'+R.days[R.days.length-1]:'');t.disabled=true;const lab=t.textContent;t.textContent='Preparing…';
+  setTimeout(async()=>{try{rDownload(d.rdl==='pdf'?await rPDF(R):d.rdl==='xlsx'?await rXLSX(R):rCSV(R),base+'.'+d.rdl)}catch(err){console.error(err);alert2&&alert2('Could not build the file')}finally{t.disabled=false;t.textContent=lab}},30)}});
+document.addEventListener('change',e=>{const box=$('ap-reports');if(!box||!box.contains(e.target))return;const F=rF(),t=e.target,id=t.id;
+ if(t.dataset.rsec){const k=t.dataset.rsec;F.secs=t.checked?RSEC.map(s=>s[0]).filter(x=>x===k||F.secs.includes(x)):F.secs.filter(x=>x!==k);return rChanged(false)}
+ if(t.dataset.rroom){const n=+t.dataset.rroom;F.rooms=t.checked?[...F.rooms,n].sort((a,b)=>a-b):F.rooms.filter(x=>x!==n);rSave();const sm=box.querySelector('.rdd summary');if(sm)sm.textContent=F.rooms.length?F.rooms.slice(0,6).join(', ')+(F.rooms.length>6?'…':''):'Choose suites';return renderRPreview()}
+ if(id==='rPer'){F.period=t.value;const p=rPeriod(t.value);if(p)[F.from,F.to]=p;return rChanged(true)}
+ if(id==='rFrom'||id==='rTo'){F[id==='rFrom'?'from':'to']=t.value;F.period='custom';if(F.from>F.to)[F.from,F.to]=[F.to,F.from];return rChanged(true)}
+ const map={rT0:'t0',rT1:'t1',rType:'type',rRole:'role',rStaff:'staff',rTst:'tst',rSla:'sla',rCat:'cat',rBst:'bst',rGrp:'group'};
+ if(map[id]){F[map[id]]=t.value;if(id==='rRole')F.staff='';if(id==='rType')F.rooms=[];return rChanged(id==='rRole'||id==='rType')}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='rTitle'){rF().title=t.value;rChanged(false)}else if(t.id==='rQ'){rF().q=t.value.trim();rSave();const box=$('ap-reports'),F=rF(),rl=S.hotel.filter(q=>(!F.floors.length||F.floors.includes(q.f))&&(!F.type||q.type===F.type)).map(q=>q.no);box.querySelector('.rrooms').innerHTML=rl.filter(n=>!F.q||String(n).includes(F.q)).map(n=>`<label class="rck"><input type="checkbox" data-rroom="${n}" ${F.rooms.includes(n)?'checked':''}> ${n}</label>`).join('')}});
+
 /* ---------- presenter ---------- */
 document.querySelector('.dock').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const r=R(),d=b.dataset.d;
  if(d==='sos'){r.sos=true;r.msg='Reception and security have been alerted. Help is on the way.';return commit('Emergency assistance pressed in bathroom')}
@@ -1083,7 +1377,7 @@ function renderOps(){if(!S.staff||!S.tasks||!$('sboard'))return;const T=S.tasks,
  $('kan').innerHTML=cols.map(([k,l])=>{const L=T.filter(t=>stOf(t)===k).slice(0,k==='done'?12:40);return`<div class="col"><h3><span>${l}</span><span>${L.length}</span></h3>${L.map(tk=>{const w=staffOf(tk),same=st.filter(y=>y.role===KROLE[tk.kind]);return`<div class="tk"><div class="tt">Suite ${esc(tk.r)} · ${esc(STAGE[tk.kind][0])}</div><small>${esc(tk.x)}</small><span class="pill p-${k}" style="justify-self:start">${esc(stageLabel(tk))}</span>${k!=='done'?`<div class="bar"><i style="width:${pct(tk)}%"></i></div><select data-re="${tk.id}" aria-label="Reassign">${same.map(y=>`<option value="${y.id}" ${y.id===tk.sid?'selected':''}>${esc(y.name)}${onShift(y)?'':' (off)'}</option>`).join('')}</select><button class="ack" data-adv="${tk.id}" type="button">${k==='assigned'?'Mark accepted':k==='accepted'?'Mark started':'Mark complete'}</button>`:`<small>${esc(w?w.name:'')} · took ${mmss(tk.d-tk.a)}</small>`}</div>`}).join('')}</div>`}).join('');
  $('autoAs').checked=S.auto!==false;
  renderBook()}
-$('atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;aTab=b.dataset.at;document.querySelectorAll('#atabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ap').forEach(x=>x.classList.toggle('on',x.id==='ap-'+aTab));if(aTab==='staff'||aTab==='roster')renderAdmin();else renderOps()});
+$('atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;aTab=b.dataset.at;document.querySelectorAll('#atabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ap').forEach(x=>x.classList.toggle('on',x.id==='ap-'+aTab));if(aTab==='reports')return renderReports();if(aTab==='staff'||aTab==='roster')renderAdmin();else renderOps()});
 $('showAll').addEventListener('change',renderOps);
 $('autoAs').addEventListener('change',e=>{S.auto=e.target.checked;save()});
 $('v-admin').addEventListener('click',e=>{const b=e.target.closest('[data-adv],[data-brk]');if(!b)return;if(b.dataset.adv)return advance(b.dataset.adv);const x=S.staff.find(y=>y.id===+b.dataset.brk);x.brk=!x.brk;log('Staff',`${x.name} ${x.brk?'started a break':'is back from break'}`);save();renderOps()});
