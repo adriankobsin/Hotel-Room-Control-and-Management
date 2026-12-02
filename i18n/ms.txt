@@ -1,0 +1,235 @@
+0|# jam
+1|# daripada # litar lampu menyala
+2|-
+3|Penghawa dingin dimatikan
+4|Amaran dihantar
+5|Maklumkan kaunter penyambut tetamu dan keselamatan sekarang
+6|Semua ditutup
+7|semua lampu
+8|Semua lampu
+9|Matikan semua
+10|Matikan semua
+11|Hidupkan semua
+12|Semua dibuka
+13|Auto
+14|Kembali ke panel bilik
+15|Balkoni
+16|Tab mandi
+17|bidai bilik mandi
+18|Bidai bilik mandi
+19|Bidai bilik mandi dibuka #%
+20|Bidai bilik mandi ditutup
+21|Bidai bilik mandi dibuka
+22|Bilik mandi
+23|Lampu bilik mandi
+24|Bidai gulung bilik mandi
+25|Bidai bilik mandi
+26|Bilik tidur
+27|Lampu bilik tidur
+28|Tepi katil
+29|Lampu dinding tepi katil
+30|Langsir gelap
+31|langsir gelap
+32|Langsir gelap ditutup
+33|Langsir gelap
+34|Langsir gelap, ruang tamu & bilik tidur
+35|Langsir gelap dibuka
+36|Panggil butler
+37|Saluran
+38|Pilih bahasa
+39|Iklim
+40|Tutup
+41|Tutup semua
+42|Tutup langsir
+43|Ditutup
+44|Sedang ditutup
+45|kod #
+46|Warna cahaya
+47|Sambungkan komputer riba anda di meja
+48|Sambung menonton
+49|Kawalan
+50|Sejuk
+51|Lebih sejuk
+52|Lampu jalur siling
+53|Senarai main pilihan
+54|Langsir
+55|Langsir dibuka #%
+56|Langsir ditutup secara automatik semasa tidur, dan langsir nipis ditarik untuk melindungi perabot daripada matahari petang.
+57|Mod langsir
+58|Suite Deluxe
+59|Santapan
+60|Santapan, spa dan maklumat hotel
+61|Jangan ganggu
+62|Jangan ganggu dihidupkan
+63|Dokumentari
+64|loceng pintu disenyapkan
+65|Bawah
+66|Lampu sorot
+67|Eko
+68|Bantuan kecemasan
+69|Hiburan
+70|Pintu masuk
+71|episod #
+72|Keluar
+73|Kipas
+74|Kelajuan kipas
+75|Laju ke depan
+76|Bola sepak
+77|Ruang legar
+78|Panel penuh
+79|Selamat petang
+80|Selamat malam
+81|Selamat pagi
+82|Selamat tidur
+83|Tetamu
+84|Tetamu telah membaca mesej
+85|Perkhidmatan tetamu
+86|Separuh
+87|bantuan sedang dalam perjalanan
+88|Tinggi
+89|Laman utama
+90|Saluran hotel
+91|Panduan hotel
+92|TV hotel
+93|pengemasan telah dimaklumkan
+94|kelembapan #%
+95|Santapan dalam bilik
+96|Bahasa
+97|Pungutan dobi
+98|Susun atur dimuatkan
+99|Kiri
+100|Pencahayaan
+101|Suasana lampu
+102|Lampu
+103|Mod lampu
+104|Mendengar…
+105|Langsung
+106|Ruang tamu
+107|Lampu ruang tamu
+108|Ruang tamu
+109|Rendah
+110|Sila kemas bilik
+111|Sederhana
+112|Menu
+113|Mod
+114|Filem
+115|Suasana filem
+116|Masa menonton filem
+117|Muzik
+118|muzik turut dimainkan
+119|Muzik dimatikan
+120|Muzik dihidupkan
+121|Senyap
+122|Disenyapkan
+123|disenyapkan
+124|Alam semula jadi
+125|Berita · langsung
+126|Malam
+127|Lampu malam
+128|Sedang dimainkan
+129|Mati
+130|Hidup
+131|Buka
+132|Buka semua
+133|Sedang dibuka
+134|Jeda
+135|Dijeda
+136|dijeda, pintu balkoni terbuka
+137|Mod gambar
+138|Main
+139|Main Netflix
+140|Main atau jeda
+141|Sedang dimainkan
+142|Kuasa
+143|Suite Premium
+144|Tekan butang kuasa
+145|tekan butang kuasa pada alat kawalan jauh
+146|Membaca
+147|Membaca
+148|Sedia untuk cast
+149|Kaunter penyambut tetamu dan keselamatan telah dimaklumkan. Bantuan sedang dalam perjalanan.
+150|Santai
+151|Suasana santai
+152|Diminta
+153|Menu penghantaran resort
+154|Undur
+155|Kanan
+156|Butang goyang
+157|Kawalan Bilik
+158|Bahagian kawalan bilik
+159|Suhu bilik sekarang
+160|Suasana
+161|Butang suasana
+162|Cast skrin
+163|Cast skrin
+164|Dipilih
+165|Malam di Sentosa
+166|Malam di Sentosa, senarai main pilihan hotel
+167|Pemandangan Sentosa
+168|Perkhidmatan
+169|Tetapkan suhu
+170|Tetapkan suhu kepada # darjah
+171|Langsir nipis
+172|Langsir nipis, ruang tamu & bilik tidur
+173|Langsir nipis
+174|langsir nipis
+175|Langsir nipis dibuka #%
+176|Langsir nipis ditutup
+177|Langsir nipis dibuka
+178|Bilik simulasi. Mengawal status langsung yang sama seperti panel dinding, alat kawalan jauh dan kaunter penyambut tetamu.
+179|Tidur
+180|Pemasa tidur
+181|Mod bunyi
+182|Bunyi dihidupkan
+183|Jalur sumber
+184|Tempahan spa
+185|Sila bercakap
+186|Sukan
+187|Siap sedia
+188|Henti
+189|Dihentikan
+190|Sari kata
+191|Suite
+192|Suite # sedang disediakan untuk ketibaan anda
+193|Kawalan suite
+194|Suite dalam mod siap sedia
+195|Pelan suite dengan lampu, langsir, bidai, media dan suhu bilik secara langsung
+196|Televisyen dimatikan
+197|Televisyen dihidupkan
+198|Unit suhu
+199|Terima kasih
+200|Esok #:#
+201|Hidupkan lampu
+202|TV dimatikan
+203|Mod TV
+204|TV dimatikan
+205|TV dihidupkan
+206|Kelantangan TV
+207|Lampu jalur bawah katil
+208|Unit
+209|Atas
+210|Gunakan butang anak panah dan OK pada alat kawalan jauh
+211|Kosong
+212|Petugas akan memungut dalam # minit
+213|Lampu jalur cermin solek
+214|Suara
+215|kelantangan
+216|Kelantangan
+217|kelantangan #
+218|Kurangkan kelantangan atau tahap
+219|Naikkan kelantangan atau tahap
+220|Naikkan kelantangan
+221|Bangun
+222|Panggilan bangun
+223|Almari pakaian walk-in
+224|Lampu dinding
+225|Lebih hangat
+226|Cuaca
+227|Selamat datang
+228|Selamat kembali
+229|Saluran sambutan
+230|Selamat datang ke Crockfords Tower
+231|Seluruh suite
+232|Berita dunia
+233|°C Celsius
+234|°F Fahrenheit

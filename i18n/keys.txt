@@ -1,0 +1,235 @@
+0	# hours
+1	# of # light circuits on
+2	#:#   Wed # Dec
+3	AC Off
+4	Alert sent
+5	Alerts reception and security now
+6	All closed
+7	all lights
+8	All lights
+9	All Off
+10	All off
+11	All on
+12	All open
+13	Auto
+14	Back to guest panel
+15	Balcony
+16	Bath
+17	bath shade
+18	Bath shade
+19	Bath shade #% open
+20	Bath shade closed
+21	Bath shade open
+22	Bathroom
+23	Bathroom lighting
+24	Bathroom roller shade
+25	Bathroom shade
+26	Bedroom
+27	Bedroom lighting
+28	Bedside
+29	Bedside wall lights
+30	Blackout
+31	blackout
+32	Blackout closed
+33	Blackout curtains
+34	Blackout curtains, living & bedroom
+35	Blackout open
+36	Call your butler
+37	Channel
+38	Choose your language
+39	Climate
+40	Close
+41	Close All
+42	Close the curtains
+43	Closed
+44	Closing
+45	code #
+46	Colour
+47	Connect your laptop at the desk
+48	Continue watching
+49	Controls
+50	Cool
+51	Cooler
+52	Cove strip
+53	Curated playlist
+54	Curtains
+55	Curtains at #%
+56	Curtains close automatically at sleep, and the sheers draw to keep the afternoon sun off the furniture.
+57	Curtains mode
+58	Deluxe Suite
+59	Dining
+60	Dining, spa and hotel information
+61	Do not disturb
+62	Do not disturb on
+63	Documentary
+64	doorbell silenced
+65	Down
+66	Downlights
+67	Eco
+68	Emergency assistance
+69	Entertainment
+70	Entrance
+71	episode #
+72	Exit
+73	Fan
+74	Fan speed
+75	Fast forward
+76	Football
+77	Foyer
+78	Full panel
+79	Good afternoon
+80	Good evening
+81	Good morning
+82	Good night
+83	Guest
+84	Guest read the message
+85	Guest services
+86	Half
+87	help is on the way
+88	High
+89	Home
+90	Hotel channel
+91	Hotel guide
+92	Hotel TV
+93	housekeeping notified
+94	humidity #%
+95	In-suite dining
+96	Language
+97	Laundry pickup
+98	Layout loaded
+99	Left
+100	Lighting
+101	Lighting scenes
+102	Lights
+103	Lights mode
+104	Listening…
+105	Live
+106	Living
+107	Living lighting
+108	Living room
+109	Low
+110	Make up room
+111	Medium
+112	Menu
+113	Mode
+114	Movie
+115	Movie scene
+116	Movie time
+117	Music
+118	music also playing
+119	Music off
+120	Music on
+121	Mute
+122	Muted
+123	muted
+124	Nature
+125	News · live
+126	Night
+127	Night light
+128	Now playing
+129	Off
+130	On
+131	Open
+132	Open All
+133	Opening
+134	Pause
+135	Paused
+136	paused, balcony open
+137	Picture mode
+138	Play
+139	Play Netflix
+140	Play or pause
+141	Playing
+142	Power
+143	Premium Suite
+144	Press power
+145	press power on the remote
+146	Read
+147	Reading
+148	Ready to cast
+149	Reception and security have been alerted. Help is on the way.
+150	Relax
+151	Relax scene
+152	Requested
+153	Resort delivery menu
+154	Rewind
+155	Right
+156	Rocker
+157	Room Control
+158	Room control sections
+159	Room now
+160	Scene
+161	Scene button
+162	Screen cast
+163	Screen casting
+164	Selected
+165	Sentosa evening
+166	Sentosa evening, the hotel's curated playlist
+167	Sentosa view
+168	Services
+169	Set temperature
+170	Set the temperature to # degrees
+171	Sheer curtains
+172	Sheer curtains, living & bedroom
+173	Sheers
+174	sheers
+175	Sheers #% open
+176	Sheers closed
+177	Sheers open
+178	Simulated room. Drives the same live state as the wall panel, the remote and reception.
+179	Sleep
+180	Sleep timer
+181	Sound mode
+182	Sound on
+183	Source strip
+184	Spa booking
+185	Speak now
+186	Sports
+187	Standby
+188	Stop
+189	Stopped
+190	Subtitles
+191	Suite
+192	Suite # is being prepared for your arrival
+193	Suite control
+194	Suite on standby
+195	Suite plan with live lighting, curtains, shades, media and room temperatures
+196	Television off
+197	Television on
+198	Temperature unit
+199	Thank you
+200	Tomorrow #:#
+201	Turn on the lights
+202	TV is off
+203	TV mode
+204	TV off
+205	TV on
+206	TV volume
+207	Under-bed strip
+208	Unit
+209	Up
+210	Use the arrows and OK on the remote
+211	Vacant
+212	Valet collects within # min
+213	Vanity mirror strip
+214	Voice
+215	volume
+216	Volume
+217	volume #
+218	Volume or level down
+219	Volume or level up
+220	Volume up
+221	Wake-up
+222	Wake-up call
+223	Walk-in wardrobe
+224	Wall lights
+225	Warmer
+226	Weather
+227	Welcome
+228	Welcome back
+229	Welcome channel
+230	Welcome to Crockfords Tower
+231	Whole suite
+232	World news
+233	°C Celsius
+234	°F Fahrenheit

@@ -1,0 +1,235 @@
+0|# jam
+1|# dari # sirkuit lampu menyala
+2|-
+3|AC mati
+4|Peringatan terkirim
+5|Beri tahu resepsionis dan keamanan sekarang
+6|Semua tertutup
+7|semua lampu
+8|Semua lampu
+9|Matikan semua
+10|Matikan semua
+11|Nyalakan semua
+12|Semua terbuka
+13|Otomatis
+14|Kembali ke panel kamar
+15|Balkon
+16|Bak mandi
+17|tirai kamar mandi
+18|Tirai kamar mandi
+19|Tirai kamar mandi terbuka #%
+20|Tirai kamar mandi tertutup
+21|Tirai kamar mandi terbuka
+22|Kamar mandi
+23|Lampu kamar mandi
+24|Tirai gulung kamar mandi
+25|Tirai kamar mandi
+26|Kamar tidur
+27|Lampu kamar tidur
+28|Samping tempat tidur
+29|Lampu dinding samping tempat tidur
+30|Gorden blackout
+31|gorden blackout
+32|Gorden blackout tertutup
+33|Gorden blackout
+34|Gorden blackout, ruang tamu & kamar tidur
+35|Gorden blackout terbuka
+36|Panggil butler
+37|Saluran
+38|Pilih bahasa
+39|Iklim
+40|Tutup
+41|Tutup semua
+42|Tutup gorden
+43|Tertutup
+44|Menutup
+45|kode #
+46|Warna cahaya
+47|Sambungkan laptop Anda di meja
+48|Lanjutkan menonton
+49|Kontrol
+50|Dingin
+51|Lebih sejuk
+52|Lampu strip plafon
+53|Daftar putar pilihan
+54|Gorden
+55|Gorden terbuka #%
+56|Gorden menutup otomatis saat tidur, dan vitrase tertutup untuk melindungi perabot dari matahari sore.
+57|Mode gorden
+58|Deluxe Suite
+59|Bersantap
+60|Restoran, spa, dan info hotel
+61|Jangan ganggu
+62|Jangan ganggu aktif
+63|Dokumenter
+64|bel pintu dibisukan
+65|Bawah
+66|Lampu sorot
+67|Hemat
+68|Bantuan darurat
+69|Hiburan
+70|Pintu masuk
+71|episode #
+72|Keluar
+73|Kipas
+74|Kecepatan kipas
+75|Maju cepat
+76|Sepak bola
+77|Foyer
+78|Panel lengkap
+79|Selamat siang
+80|Selamat malam
+81|Selamat pagi
+82|Selamat tidur
+83|Tamu
+84|Tamu telah membaca pesan
+85|Layanan tamu
+86|Setengah
+87|bantuan sedang dalam perjalanan
+88|Tinggi
+89|Beranda
+90|Saluran hotel
+91|Panduan hotel
+92|TV hotel
+93|tata graha telah diberi tahu
+94|kelembapan #%
+95|Layanan kamar
+96|Bahasa
+97|Penjemputan cucian
+98|Tata letak dimuat
+99|Kiri
+100|Pencahayaan
+101|Suasana cahaya
+102|Lampu
+103|Mode lampu
+104|Mendengarkan…
+105|Langsung
+106|Ruang tamu
+107|Lampu ruang tamu
+108|Ruang tamu
+109|Rendah
+110|Mohon bersihkan kamar
+111|Sedang
+112|Menu
+113|Mode
+114|Film
+115|Suasana film
+116|Waktunya nonton film
+117|Musik
+118|musik juga diputar
+119|Musik mati
+120|Musik menyala
+121|Bisukan
+122|Dibisukan
+123|dibisukan
+124|Alam
+125|Berita · langsung
+126|Malam
+127|Lampu tidur
+128|Sedang diputar
+129|Mati
+130|Nyala
+131|Buka
+132|Buka semua
+133|Membuka
+134|Jeda
+135|Dijeda
+136|dijeda, pintu balkon terbuka
+137|Mode gambar
+138|Putar
+139|Putar Netflix
+140|Putar atau jeda
+141|Diputar
+142|Daya
+143|Premium Suite
+144|Tekan daya
+145|tekan tombol daya di remote
+146|Membaca
+147|Membaca
+148|Siap untuk cast
+149|Resepsionis dan keamanan telah diberi tahu. Bantuan sedang dalam perjalanan.
+150|Santai
+151|Suasana santai
+152|Diminta
+153|Menu antar resor
+154|Mundur
+155|Kanan
+156|Tombol ayun
+157|Kontrol Kamar
+158|Bagian kontrol kamar
+159|Suhu kamar sekarang
+160|Suasana
+161|Tombol suasana
+162|Cast layar
+163|Cast layar
+164|Dipilih
+165|Malam di Sentosa
+166|Malam di Sentosa, daftar putar pilihan hotel
+167|Pemandangan Sentosa
+168|Layanan
+169|Atur suhu
+170|Atur suhu ke # derajat
+171|Vitrase
+172|Vitrase, ruang tamu & kamar tidur
+173|Vitrase
+174|vitrase
+175|Vitrase terbuka #%
+176|Vitrase tertutup
+177|Vitrase terbuka
+178|Kamar simulasi. Mengendalikan status langsung yang sama dengan panel dinding, remote, dan resepsionis.
+179|Tidur
+180|Pengatur waktu tidur
+181|Mode suara
+182|Suara aktif
+183|Pilihan sumber
+184|Pemesanan spa
+185|Silakan bicara
+186|Olahraga
+187|Siaga
+188|Berhenti
+189|Berhenti
+190|Subtitel
+191|Suite
+192|Suite # sedang disiapkan untuk kedatangan Anda
+193|Kontrol suite
+194|Suite dalam mode siaga
+195|Denah suite dengan lampu, gorden, tirai, media, dan suhu ruangan secara langsung
+196|Televisi mati
+197|Televisi menyala
+198|Satuan suhu
+199|Terima kasih
+200|Besok #:#
+201|Nyalakan lampu
+202|TV mati
+203|Mode TV
+204|TV mati
+205|TV menyala
+206|Volume TV
+207|Lampu strip bawah tempat tidur
+208|Satuan
+209|Atas
+210|Gunakan tombol panah dan OK di remote
+211|Kosong
+212|Petugas mengambil dalam # menit
+213|Lampu strip cermin rias
+214|Suara
+215|volume
+216|Volume
+217|volume #
+218|Kecilkan volume atau tingkat
+219|Besarkan volume atau tingkat
+220|Besarkan volume
+221|Bangun
+222|Panggilan bangun
+223|Lemari walk-in
+224|Lampu dinding
+225|Lebih hangat
+226|Cuaca
+227|Selamat datang
+228|Selamat datang kembali
+229|Saluran sambutan
+230|Selamat datang di Crockfords Tower
+231|Seluruh suite
+232|Berita dunia
+233|°C Celsius
+234|°F Fahrenheit

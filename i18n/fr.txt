@@ -1,0 +1,235 @@
+0|# heures
+1|# circuits d'éclairage allumés sur #
+2|-
+3|Clim éteinte
+4|Alerte envoyée
+5|Alerte immédiatement la réception et la sécurité
+6|Tout fermé
+7|tous les éclairages
+8|Tous les éclairages
+9|Tout éteindre
+10|Tout éteindre
+11|Tout allumer
+12|Tout ouvert
+13|Auto
+14|Retour au panneau de la suite
+15|Balcon
+16|Baignoire
+17|store de salle de bains
+18|Store de salle de bains
+19|Store de salle de bains ouvert à #%
+20|Store de salle de bains fermé
+21|Store de salle de bains ouvert
+22|Salle de bains
+23|Éclairage salle de bains
+24|Store enrouleur de salle de bains
+25|Store de salle de bains
+26|Chambre
+27|Éclairage chambre
+28|Chevet
+29|Appliques de chevet
+30|Rideaux occultants
+31|rideaux occultants
+32|Rideaux occultants fermés
+33|Rideaux occultants
+34|Rideaux occultants, salon et chambre
+35|Rideaux occultants ouverts
+36|Appeler votre majordome
+37|Chaîne
+38|Choisissez votre langue
+39|Climatisation
+40|Fermer
+41|Tout fermer
+42|Ferme les rideaux
+43|Fermé
+44|Fermeture
+45|code #
+46|Teinte
+47|Connectez votre ordinateur au bureau
+48|Reprendre la lecture
+49|Commandes
+50|Froid
+51|Plus frais
+52|Bandeau lumineux
+53|Playlist sélectionnée
+54|Rideaux
+55|Rideaux ouverts à #%
+56|Les rideaux se ferment automatiquement au coucher, et les voilages se tirent l'après-midi pour protéger le mobilier du soleil.
+57|Mode rideaux
+58|Suite Deluxe
+59|Restauration
+60|Restaurants, spa et informations de l'hôtel
+61|Ne pas déranger
+62|Ne pas déranger activé
+63|Documentaire
+64|sonnette coupée
+65|Bas
+66|Spots encastrés
+67|Éco
+68|Assistance d'urgence
+69|Divertissement
+70|Entrée
+71|épisode #
+72|Quitter
+73|Ventilation
+74|Vitesse de ventilation
+75|Avance rapide
+76|Football
+77|Vestibule
+78|Panneau complet
+79|Bon après-midi
+80|Bonsoir
+81|Bonjour
+82|Bonne nuit
+83|Client
+84|Le client a lu le message
+85|Services aux clients
+86|Mi-ouvert
+87|les secours arrivent
+88|Fort
+89|Accueil
+90|Chaîne de l'hôtel
+91|Guide de l'hôtel
+92|TV de l'hôtel
+93|gouvernante prévenue
+94|humidité #%
+95|Room service
+96|Langue
+97|Collecte du linge
+98|Configuration chargée
+99|Gauche
+100|Éclairage
+101|Ambiances lumineuses
+102|Éclairage
+103|Mode éclairage
+104|À l'écoute…
+105|En direct
+106|Salon
+107|Éclairage salon
+108|Salon
+109|Faible
+110|Faire la chambre
+111|Moyen
+112|Menu
+113|Mode
+114|Cinéma
+115|Ambiance cinéma
+116|C'est l'heure du film
+117|Musique
+118|musique en cours
+119|Musique arrêtée
+120|Musique en marche
+121|Muet
+122|Son coupé
+123|son coupé
+124|Nature
+125|Info · en direct
+126|Nuit
+127|Veilleuse
+128|En cours de lecture
+129|Éteint
+130|Allumé
+131|Ouvrir
+132|Tout ouvrir
+133|Ouverture
+134|Pause
+135|En pause
+136|en pause, porte du balcon ouverte
+137|Mode image
+138|Lecture
+139|Lance Netflix
+140|Lecture ou pause
+141|Lecture en cours
+142|Marche/Arrêt
+143|Suite Premium
+144|Appuyez sur Marche
+145|appuyez sur Marche sur la télécommande
+146|Lecture
+147|Lecture
+148|Prêt pour la diffusion
+149|La réception et la sécurité ont été alertées. Les secours arrivent.
+150|Détente
+151|Ambiance détente
+152|Demandé
+153|Carte de livraison du resort
+154|Retour rapide
+155|Droite
+156|Bascule
+157|Contrôle de la suite
+158|Rubriques du contrôle de la suite
+159|Dans la pièce
+160|Ambiance
+161|Touche d'ambiance
+162|Diffusion d'écran
+163|Diffusion d'écran
+164|Sélectionné
+165|Soirée à Sentosa
+166|Soirée à Sentosa, la playlist de l'hôtel
+167|Vue sur Sentosa
+168|Services
+169|Régler la température
+170|Règle la température sur # degrés
+171|Voilages
+172|Voilages, salon et chambre
+173|Voilages
+174|voilages
+175|Voilages ouverts à #%
+176|Voilages fermés
+177|Voilages ouverts
+178|Suite simulée. Pilote le même état en direct que le panneau mural, la télécommande et la réception.
+179|Sommeil
+180|Minuterie de veille
+181|Mode son
+182|Son activé
+183|Bandeau des sources
+184|Réservation au spa
+185|Parlez maintenant
+186|Sport
+187|Veille
+188|Stop
+189|Arrêté
+190|Sous-titres
+191|Suite
+192|La suite # est en cours de préparation pour votre arrivée
+193|Contrôle de la suite
+194|Suite en veille
+195|Plan de la suite avec éclairage, rideaux, stores, médias et températures en direct
+196|Télévision éteinte
+197|Télévision allumée
+198|Unité de température
+199|Merci
+200|Demain #:#
+201|Allume les lumières
+202|La TV est éteinte
+203|Mode TV
+204|TV éteinte
+205|TV allumée
+206|Volume TV
+207|Bandeau sous le lit
+208|Unité
+209|Haut
+210|Utilisez les flèches et OK de la télécommande
+211|Libre
+212|Un voiturier passe sous # min
+213|Bandeau du miroir
+214|Voix
+215|volume
+216|Volume
+217|volume #
+218|Baisser le volume ou le niveau
+219|Monter le volume ou le niveau
+220|Monter le volume
+221|Réveil
+222|Appel de réveil
+223|Dressing
+224|Appliques murales
+225|Plus chaud
+226|Météo
+227|Accueil
+228|Bon retour
+229|Chaîne de bienvenue
+230|Bienvenue au Crockfords Tower
+231|Toute la suite
+232|Infos du monde
+233|°C Celsius
+234|°F Fahrenheit

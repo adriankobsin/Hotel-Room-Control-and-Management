@@ -1,0 +1,235 @@
+0|# horas
+1|# de # circuitos de luz ligados
+2|-
+3|Ar condicionado desligado
+4|Alerta enviado
+5|Avisa já a receção e a segurança
+6|Tudo fechado
+7|todas as luzes
+8|Todas as luzes
+9|Desligar tudo
+10|Desligar tudo
+11|Ligar tudo
+12|Tudo aberto
+13|Auto
+14|Voltar ao painel da suite
+15|Varanda
+16|Banheira
+17|estore da casa de banho
+18|Estore da casa de banho
+19|Estore da casa de banho aberto #%
+20|Estore da casa de banho fechado
+21|Estore da casa de banho aberto
+22|Casa de banho
+23|Luzes da casa de banho
+24|Estore de rolo da casa de banho
+25|Estore da casa de banho
+26|Quarto
+27|Luzes do quarto
+28|Cabeceira
+29|Apliques da cabeceira
+30|Cortinas blackout
+31|cortinas blackout
+32|Cortinas blackout fechadas
+33|Cortinas blackout
+34|Cortinas blackout, sala e quarto
+35|Cortinas blackout abertas
+36|Chamar o mordomo
+37|Canal
+38|Escolha o idioma
+39|Clima
+40|Fechar
+41|Fechar tudo
+42|Fecha as cortinas
+43|Fechado
+44|A fechar
+45|código #
+46|Tom de luz
+47|Ligue o portátil na secretária
+48|Continuar a ver
+49|Controlos
+50|Frio
+51|Mais fresco
+52|Fita de luz indireta
+53|Lista selecionada
+54|Cortinas
+55|Cortinas abertas #%
+56|As cortinas fecham automaticamente ao dormir, e os cortinados fecham à tarde para proteger o mobiliário do sol.
+57|Modo cortinas
+58|Suite Deluxe
+59|Restauração
+60|Restaurantes, spa e informações do hotel
+61|Não incomodar
+62|Não incomodar ativo
+63|Documentário
+64|campainha silenciada
+65|Baixo
+66|Focos embutidos
+67|Eco
+68|Assistência de emergência
+69|Entretenimento
+70|Entrada
+71|episódio #
+72|Sair
+73|Ventilador
+74|Velocidade do ventilador
+75|Avançar
+76|Futebol
+77|Hall de entrada
+78|Painel completo
+79|Boa tarde
+80|Boa noite
+81|Bom dia
+82|Boa noite
+83|Hóspede
+84|O hóspede leu a mensagem
+85|Serviços ao hóspede
+86|Meio
+87|a ajuda está a caminho
+88|Alta
+89|Início
+90|Canal do hotel
+91|Guia do hotel
+92|TV do hotel
+93|limpeza avisada
+94|humidade #%
+95|Serviço de quartos
+96|Idioma
+97|Recolha de roupa
+98|Esquema carregado
+99|Esquerda
+100|Iluminação
+101|Cenários de luz
+102|Luzes
+103|Modo luzes
+104|A ouvir…
+105|Em direto
+106|Sala
+107|Luzes da sala
+108|Sala de estar
+109|Baixa
+110|Arrumar o quarto
+111|Média
+112|Menu
+113|Modo
+114|Cinema
+115|Cenário cinema
+116|Hora do filme
+117|Música
+118|também a tocar música
+119|Música desligada
+120|Música ligada
+121|Silenciar
+122|Sem som
+123|sem som
+124|Natureza
+125|Notícias · em direto
+126|Noite
+127|Luz de presença
+128|A tocar agora
+129|Desligado
+130|Ligado
+131|Abrir
+132|Abrir tudo
+133|A abrir
+134|Pausa
+135|Em pausa
+136|em pausa, porta da varanda aberta
+137|Modo de imagem
+138|Reproduzir
+139|Põe a Netflix
+140|Reproduzir ou pausa
+141|A reproduzir
+142|Ligar/desligar
+143|Suite Premium
+144|Prima ligar
+145|prima o botão de ligar no comando
+146|Leitura
+147|Leitura
+148|Pronto para transmitir
+149|A receção e a segurança foram avisadas. A ajuda está a caminho.
+150|Relaxar
+151|Cenário relaxar
+152|Pedido
+153|Menu de entregas do resort
+154|Recuar
+155|Direita
+156|Balancim
+157|Controlo da suite
+158|Secções do controlo da suite
+159|Na divisão agora
+160|Cenário
+161|Botão de cenário
+162|Transmitir ecrã
+163|Transmissão de ecrã
+164|Selecionado
+165|Fim de tarde em Sentosa
+166|Fim de tarde em Sentosa, a lista do hotel
+167|Vista para Sentosa
+168|Serviços
+169|Definir temperatura
+170|Põe a temperatura a # graus
+171|Cortinados
+172|Cortinados, sala e quarto
+173|Cortinados
+174|cortinados
+175|Cortinados abertos #%
+176|Cortinados fechados
+177|Cortinados abertos
+178|Suite simulada. Controla o mesmo estado em tempo real que o painel de parede, o comando e a receção.
+179|Dormir
+180|Temporizador
+181|Modo de som
+182|Som ligado
+183|Barra de fontes
+184|Reserva no spa
+185|Fale agora
+186|Desporto
+187|Em espera
+188|Parar
+189|Parado
+190|Legendas
+191|Suite
+192|A suite # está a ser preparada para a sua chegada
+193|Controlo da suite
+194|Suite em espera
+195|Planta da suite com luzes, cortinas, estores, multimédia e temperaturas em tempo real
+196|Televisão desligada
+197|Televisão ligada
+198|Unidade de temperatura
+199|Obrigado
+200|Amanhã #:#
+201|Liga as luzes
+202|A TV está desligada
+203|Modo TV
+204|TV desligada
+205|TV ligada
+206|Volume da TV
+207|Fita debaixo da cama
+208|Unidade
+209|Cima
+210|Use as setas e o OK do comando
+211|Livre
+212|Recolha em menos de # min
+213|Fita do espelho
+214|Voz
+215|volume
+216|Volume
+217|volume #
+218|Baixar volume ou nível
+219|Subir volume ou nível
+220|Subir o volume
+221|Despertar
+222|Chamada de despertar
+223|Closet
+224|Apliques de parede
+225|Mais quente
+226|Meteorologia
+227|Boas-vindas
+228|Bem-vindo de volta
+229|Canal de boas-vindas
+230|Bem-vindo ao Crockfords Tower
+231|Toda a suite
+232|Notícias do mundo
+233|°C Celsius
+234|°F Fahrenheit

@@ -1,0 +1,235 @@
+0|# ore
+1|# di # circuiti luce accesi
+2|-
+3|Clima spento
+4|Allarme inviato
+5|Avvisa subito la reception e la sicurezza
+6|Tutto chiuso
+7|tutte le luci
+8|Tutte le luci
+9|Spegni tutto
+10|Spegni tutto
+11|Accendi tutto
+12|Tutto aperto
+13|Auto
+14|Torna al pannello della suite
+15|Balcone
+16|Vasca
+17|tenda del bagno
+18|Tenda del bagno
+19|Tenda del bagno aperta al #%
+20|Tenda del bagno chiusa
+21|Tenda del bagno aperta
+22|Bagno
+23|Luci del bagno
+24|Tenda a rullo del bagno
+25|Tenda del bagno
+26|Camera
+27|Luci della camera
+28|Comodino
+29|Applique del comodino
+30|Tende oscuranti
+31|tende oscuranti
+32|Tende oscuranti chiuse
+33|Tende oscuranti
+34|Tende oscuranti, soggiorno e camera
+35|Tende oscuranti aperte
+36|Chiama il maggiordomo
+37|Canale
+38|Scegli la lingua
+39|Clima
+40|Chiudi
+41|Chiudi tutto
+42|Chiudi le tende
+43|Chiuso
+44|In chiusura
+45|codice #
+46|Tonalità
+47|Collega il portatile alla scrivania
+48|Continua a guardare
+49|Comandi
+50|Freddo
+51|Più fresco
+52|Striscia luminosa
+53|Playlist selezionata
+54|Tende
+55|Tende aperte al #%
+56|Le tende si chiudono da sole quando si dorme, e le tende velate si chiudono nel pomeriggio per proteggere gli arredi dal sole.
+57|Modalità tende
+58|Suite Deluxe
+59|Ristorazione
+60|Ristoranti, spa e informazioni sull'hotel
+61|Non disturbare
+62|Non disturbare attivo
+63|Documentario
+64|campanello silenziato
+65|Giù
+66|Faretti
+67|Eco
+68|Assistenza di emergenza
+69|Intrattenimento
+70|Ingresso
+71|episodio #
+72|Esci
+73|Ventola
+74|Velocità ventola
+75|Avanti veloce
+76|Calcio
+77|Atrio
+78|Pannello completo
+79|Buon pomeriggio
+80|Buonasera
+81|Buongiorno
+82|Buonanotte
+83|Ospite
+84|L'ospite ha letto il messaggio
+85|Servizi per gli ospiti
+86|A metà
+87|i soccorsi stanno arrivando
+88|Alta
+89|Home
+90|Canale dell'hotel
+91|Guida dell'hotel
+92|TV dell'hotel
+93|housekeeping avvisato
+94|umidità #%
+95|Servizio in camera
+96|Lingua
+97|Ritiro lavanderia
+98|Layout caricato
+99|Sinistra
+100|Illuminazione
+101|Scenari luce
+102|Luci
+103|Modalità luci
+104|In ascolto…
+105|In diretta
+106|Soggiorno
+107|Luci del soggiorno
+108|Soggiorno
+109|Bassa
+110|Riassettare la camera
+111|Media
+112|Menu
+113|Modalità
+114|Cinema
+115|Scenario cinema
+116|È ora del film
+117|Musica
+118|anche la musica è in riproduzione
+119|Musica spenta
+120|Musica accesa
+121|Muto
+122|Audio disattivato
+123|audio disattivato
+124|Natura
+125|Notizie · in diretta
+126|Notte
+127|Luce notturna
+128|In riproduzione
+129|Spento
+130|Acceso
+131|Apri
+132|Apri tutto
+133|In apertura
+134|Pausa
+135|In pausa
+136|in pausa, porta del balcone aperta
+137|Modalità immagine
+138|Riproduci
+139|Avvia Netflix
+140|Riproduci o pausa
+141|In riproduzione
+142|Accensione
+143|Suite Premium
+144|Premi accensione
+145|premi il tasto di accensione sul telecomando
+146|Lettura
+147|Lettura
+148|Pronto per la trasmissione
+149|Reception e sicurezza sono state avvisate. I soccorsi stanno arrivando.
+150|Relax
+151|Scenario relax
+152|Richiesto
+153|Menu delivery del resort
+154|Indietro veloce
+155|Destra
+156|Bilanciere
+157|Controllo suite
+158|Sezioni del controllo suite
+159|Ora nella stanza
+160|Scenario
+161|Tasto scenario
+162|Trasmetti schermo
+163|Trasmissione schermo
+164|Selezionato
+165|Sera a Sentosa
+166|Sera a Sentosa, la playlist dell'hotel
+167|Vista su Sentosa
+168|Servizi
+169|Imposta temperatura
+170|Imposta la temperatura a # gradi
+171|Tende velate
+172|Tende velate, soggiorno e camera
+173|Tende velate
+174|tende velate
+175|Tende velate aperte al #%
+176|Tende velate chiuse
+177|Tende velate aperte
+178|Suite simulata. Controlla lo stesso stato in tempo reale del pannello a parete, del telecomando e della reception.
+179|Notte
+180|Timer di spegnimento
+181|Modalità audio
+182|Audio attivo
+183|Barra delle sorgenti
+184|Prenota la spa
+185|Parla ora
+186|Sport
+187|Standby
+188|Stop
+189|Fermo
+190|Sottotitoli
+191|Suite
+192|La suite # è in preparazione per il suo arrivo
+193|Controllo suite
+194|Suite in standby
+195|Pianta della suite con luci, tende, schermature, media e temperature in tempo reale
+196|Televisione spenta
+197|Televisione accesa
+198|Unità di temperatura
+199|Grazie
+200|Domani #:#
+201|Accendi le luci
+202|La TV è spenta
+203|Modalità TV
+204|TV spenta
+205|TV accesa
+206|Volume TV
+207|Striscia sotto il letto
+208|Unità
+209|Su
+210|Usa le frecce e OK del telecomando
+211|Libera
+212|Ritiro entro # min
+213|Striscia dello specchio
+214|Voce
+215|volume
+216|Volume
+217|volume #
+218|Abbassa volume o livello
+219|Alza volume o livello
+220|Alza il volume
+221|Sveglia
+222|Sveglia telefonica
+223|Cabina armadio
+224|Applique
+225|Più caldo
+226|Meteo
+227|Benvenuto
+228|Bentornato
+229|Canale di benvenuto
+230|Benvenuto al Crockfords Tower
+231|Tutta la suite
+232|Notizie dal mondo
+233|°C Celsius
+234|°F Fahrenheit

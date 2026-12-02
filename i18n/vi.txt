@@ -1,0 +1,235 @@
+0|# giờ
+1|# / # mạch đèn đang bật
+2|-
+3|Tắt điều hòa
+4|Đã gửi cảnh báo
+5|Báo ngay cho lễ tân và bảo vệ
+6|Đã đóng tất cả
+7|tất cả đèn
+8|Tất cả đèn
+9|Tắt tất cả
+10|Tắt tất cả
+11|Bật tất cả
+12|Đã mở tất cả
+13|Tự động
+14|Quay lại bảng điều khiển phòng
+15|Ban công
+16|Bồn tắm
+17|rèm phòng tắm
+18|Rèm phòng tắm
+19|Rèm phòng tắm mở #%
+20|Rèm phòng tắm đã đóng
+21|Rèm phòng tắm đã mở
+22|Phòng tắm
+23|Đèn phòng tắm
+24|Rèm cuốn phòng tắm
+25|Rèm phòng tắm
+26|Phòng ngủ
+27|Đèn phòng ngủ
+28|Đầu giường
+29|Đèn tường đầu giường
+30|Rèm cản sáng
+31|rèm cản sáng
+32|Rèm cản sáng đã đóng
+33|Rèm cản sáng
+34|Rèm cản sáng, phòng khách và phòng ngủ
+35|Rèm cản sáng đã mở
+36|Gọi quản gia
+37|Kênh
+38|Chọn ngôn ngữ
+39|Điều hòa
+40|Đóng
+41|Đóng tất cả
+42|Đóng rèm lại
+43|Đã đóng
+44|Đang đóng
+45|mã #
+46|Nhiệt độ màu
+47|Kết nối máy tính xách tay tại bàn làm việc
+48|Xem tiếp
+49|Điều khiển
+50|Làm mát
+51|Mát hơn
+52|Đèn hắt trần
+53|Danh sách nhạc chọn lọc
+54|Rèm
+55|Rèm mở #%
+56|Rèm tự động đóng khi ngủ, và rèm voan được kéo lại để che nắng chiều cho đồ nội thất.
+57|Chế độ rèm
+58|Phòng Deluxe Suite
+59|Ẩm thực
+60|Ẩm thực, spa và thông tin khách sạn
+61|Không làm phiền
+62|Đã bật Không làm phiền
+63|Phim tài liệu
+64|đã tắt chuông cửa
+65|Xuống
+66|Đèn âm trần
+67|Tiết kiệm
+68|Hỗ trợ khẩn cấp
+69|Giải trí
+70|Lối vào
+71|tập #
+72|Thoát
+73|Quạt
+74|Tốc độ quạt
+75|Tua nhanh
+76|Bóng đá
+77|Tiền sảnh
+78|Bảng điều khiển đầy đủ
+79|Chào buổi chiều
+80|Chào buổi tối
+81|Chào buổi sáng
+82|Chúc ngủ ngon
+83|Khách
+84|Khách đã đọc tin nhắn
+85|Dịch vụ khách
+86|Một nửa
+87|nhân viên đang đến hỗ trợ
+88|Cao
+89|Trang chủ
+90|Kênh khách sạn
+91|Cẩm nang khách sạn
+92|TV khách sạn
+93|đã báo bộ phận buồng phòng
+94|độ ẩm #%
+95|Ăn uống tại phòng
+96|Ngôn ngữ
+97|Lấy đồ giặt
+98|Đã tải bố cục
+99|Trái
+100|Chiếu sáng
+101|Cảnh ánh sáng
+102|Đèn
+103|Chế độ đèn
+104|Đang nghe…
+105|Trực tiếp
+106|Phòng khách
+107|Đèn phòng khách
+108|Phòng khách
+109|Thấp
+110|Dọn phòng
+111|Trung bình
+112|Menu
+113|Chế độ
+114|Xem phim
+115|Cảnh xem phim
+116|Giờ xem phim
+117|Âm nhạc
+118|nhạc cũng đang phát
+119|Tắt nhạc
+120|Bật nhạc
+121|Tắt tiếng
+122|Đã tắt tiếng
+123|đã tắt tiếng
+124|Thiên nhiên
+125|Tin tức · trực tiếp
+126|Ban đêm
+127|Đèn ngủ
+128|Đang phát
+129|Tắt
+130|Bật
+131|Mở
+132|Mở tất cả
+133|Đang mở
+134|Tạm dừng
+135|Đã tạm dừng
+136|tạm dừng, cửa ban công đang mở
+137|Chế độ hình ảnh
+138|Phát
+139|Phát Netflix
+140|Phát hoặc tạm dừng
+141|Đang phát
+142|Nguồn
+143|Phòng Premium Suite
+144|Nhấn nút nguồn
+145|nhấn nút nguồn trên điều khiển
+146|Đọc sách
+147|Đọc sách
+148|Sẵn sàng truyền màn hình
+149|Đã báo cho lễ tân và bảo vệ. Nhân viên đang đến hỗ trợ.
+150|Thư giãn
+151|Cảnh thư giãn
+152|Đã yêu cầu
+153|Thực đơn giao món của khu nghỉ dưỡng
+154|Tua lại
+155|Phải
+156|Nút gạt
+157|Điều khiển phòng
+158|Các mục điều khiển phòng
+159|Trong phòng hiện tại
+160|Cảnh
+161|Nút cảnh
+162|Truyền màn hình
+163|Truyền màn hình
+164|Đã chọn
+165|Đêm Sentosa
+166|Đêm Sentosa, danh sách nhạc chọn lọc của khách sạn
+167|Hướng nhìn Sentosa
+168|Dịch vụ
+169|Đặt nhiệt độ
+170|Đặt nhiệt độ # độ
+171|Rèm voan
+172|Rèm voan, phòng khách và phòng ngủ
+173|Rèm voan
+174|rèm voan
+175|Rèm voan mở #%
+176|Rèm voan đã đóng
+177|Rèm voan đã mở
+178|Phòng mô phỏng. Điều khiển cùng trạng thái trực tiếp với bảng tường, điều khiển từ xa và lễ tân.
+179|Ngủ
+180|Hẹn giờ tắt
+181|Chế độ âm thanh
+182|Đã bật âm thanh
+183|Thanh chọn nguồn
+184|Đặt lịch spa
+185|Mời bạn nói
+186|Thể thao
+187|Chờ
+188|Dừng
+189|Đã dừng
+190|Phụ đề
+191|Suite
+192|Suite # đang được chuẩn bị đón bạn
+193|Điều khiển suite
+194|Suite đang ở chế độ chờ
+195|Sơ đồ suite với đèn, rèm, rèm cuốn, đa phương tiện và nhiệt độ phòng theo thời gian thực
+196|Đã tắt TV
+197|Đã bật TV
+198|Đơn vị nhiệt độ
+199|Cảm ơn
+200|Ngày mai #:#
+201|Bật đèn lên
+202|TV đang tắt
+203|Chế độ TV
+204|TV tắt
+205|TV bật
+206|Âm lượng TV
+207|Đèn dải gầm giường
+208|Đơn vị
+209|Lên
+210|Dùng các phím mũi tên và OK trên điều khiển
+211|Trống
+212|Nhân viên sẽ đến lấy trong # phút
+213|Đèn dải gương trang điểm
+214|Giọng nói
+215|âm lượng
+216|Âm lượng
+217|âm lượng #
+218|Giảm âm lượng hoặc mức
+219|Tăng âm lượng hoặc mức
+220|Tăng âm lượng
+221|Báo thức
+222|Gọi báo thức
+223|Phòng thay đồ
+224|Đèn tường
+225|Ấm hơn
+226|Thời tiết
+227|Chào đón
+228|Chào mừng quay lại
+229|Kênh chào mừng
+230|Chào mừng đến Crockfords Tower
+231|Toàn bộ suite
+232|Tin thế giới
+233|°C độ C
+234|°F độ F

@@ -1,0 +1,235 @@
+0|# Stunden
+1|# von # Lichtkreisen an
+2|-
+3|Klimaanlage aus
+4|Alarm gesendet
+5|Alarmiert sofort Rezeption und Sicherheitsdienst
+6|Alle geschlossen
+7|alle Lichter
+8|Alle Lichter
+9|Alles aus
+10|Alles aus
+11|Alles an
+12|Alle geöffnet
+13|Auto
+14|Zurück zum Zimmerpanel
+15|Balkon
+16|Badewanne
+17|Bad-Rollo
+18|Bad-Rollo
+19|Bad-Rollo #% offen
+20|Bad-Rollo geschlossen
+21|Bad-Rollo offen
+22|Bad
+23|Badbeleuchtung
+24|Bad-Rollo
+25|Bad-Rollo
+26|Schlafzimmer
+27|Schlafzimmerbeleuchtung
+28|Bett
+29|Wandleuchten am Bett
+30|Verdunkelung
+31|Verdunkelung
+32|Verdunkelung geschlossen
+33|Verdunkelungsvorhänge
+34|Verdunkelungsvorhänge, Wohn- und Schlafzimmer
+35|Verdunkelung offen
+36|Butler rufen
+37|Kanal
+38|Sprache wählen
+39|Klima
+40|Schließen
+41|Alle schließen
+42|Schließ die Vorhänge
+43|Geschlossen
+44|Schließt
+45|Code #
+46|Lichtfarbe
+47|Laptop am Schreibtisch anschließen
+48|Weiterschauen
+49|Steuerung
+50|Kühlen
+51|Kühler
+52|Lichtvoute
+53|Ausgewählte Playlist
+54|Vorhänge
+55|Vorhänge #% offen
+56|Die Vorhänge schließen sich beim Schlafen automatisch, und nachmittags ziehen sich die Gardinen zu, um die Möbel vor der Sonne zu schützen.
+57|Vorhangmodus
+58|Deluxe-Suite
+59|Restaurants
+60|Restaurants, Spa und Hotelinformationen
+61|Bitte nicht stören
+62|Bitte nicht stören an
+63|Dokumentation
+64|Türklingel stumm
+65|Runter
+66|Downlights
+67|Eco
+68|Notruf
+69|Unterhaltung
+70|Eingang
+71|Folge #
+72|Beenden
+73|Lüfter
+74|Lüfterstufe
+75|Vorspulen
+76|Fußball
+77|Foyer
+78|Vollständiges Panel
+79|Guten Tag
+80|Guten Abend
+81|Guten Morgen
+82|Gute Nacht
+83|Gast
+84|Gast hat die Nachricht gelesen
+85|Gästeservice
+86|Halb
+87|Hilfe ist unterwegs
+88|Hoch
+89|Start
+90|Hotelkanal
+91|Hotelführer
+92|Hotel-TV
+93|Housekeeping informiert
+94|Luftfeuchte #%
+95|Zimmerservice
+96|Sprache
+97|Wäscheabholung
+98|Layout geladen
+99|Links
+100|Beleuchtung
+101|Lichtszenen
+102|Licht
+103|Lichtmodus
+104|Hört zu…
+105|Live
+106|Wohnbereich
+107|Wohnbereichsbeleuchtung
+108|Wohnzimmer
+109|Niedrig
+110|Bitte Zimmer reinigen
+111|Mittel
+112|Menü
+113|Modus
+114|Kino
+115|Kinoszene
+116|Kinozeit
+117|Musik
+118|Musik läuft ebenfalls
+119|Musik aus
+120|Musik an
+121|Stumm
+122|Stummgeschaltet
+123|stummgeschaltet
+124|Natur
+125|Nachrichten · live
+126|Nacht
+127|Nachtlicht
+128|Läuft gerade
+129|Aus
+130|An
+131|Öffnen
+132|Alle öffnen
+133|Öffnet
+134|Pause
+135|Pausiert
+136|pausiert, Balkontür offen
+137|Bildmodus
+138|Abspielen
+139|Spiel Netflix ab
+140|Abspielen oder Pause
+141|Läuft
+142|Ein/Aus
+143|Premium-Suite
+144|Ein/Aus drücken
+145|Ein/Aus-Taste auf der Fernbedienung drücken
+146|Lesen
+147|Lesen
+148|Bereit zum Streamen
+149|Rezeption und Sicherheitsdienst sind alarmiert. Hilfe ist unterwegs.
+150|Entspannen
+151|Entspannungsszene
+152|Angefordert
+153|Lieferkarte des Resorts
+154|Zurückspulen
+155|Rechts
+156|Wippe
+157|Zimmersteuerung
+158|Bereiche der Zimmersteuerung
+159|Im Raum jetzt
+160|Szene
+161|Szenentaste
+162|Bildschirm teilen
+163|Bildschirm teilen
+164|Ausgewählt
+165|Abend auf Sentosa
+166|Abend auf Sentosa, die Playlist des Hotels
+167|Blick auf Sentosa
+168|Service
+169|Temperatur einstellen
+170|Stell die Temperatur auf # Grad
+171|Gardinen
+172|Gardinen, Wohn- und Schlafzimmer
+173|Gardinen
+174|Gardinen
+175|Gardinen #% offen
+176|Gardinen geschlossen
+177|Gardinen offen
+178|Simuliertes Zimmer. Steuert denselben Live-Zustand wie Wandpanel, Fernbedienung und Rezeption.
+179|Schlafen
+180|Sleep-Timer
+181|Tonmodus
+182|Ton an
+183|Quellenleiste
+184|Spa-Buchung
+185|Bitte sprechen
+186|Sport
+187|Standby
+188|Stopp
+189|Gestoppt
+190|Untertitel
+191|Suite
+192|Suite # wird für Ihre Ankunft vorbereitet
+193|Suite-Steuerung
+194|Suite im Standby
+195|Grundriss der Suite mit Licht, Vorhängen, Rollos, Medien und Raumtemperaturen in Echtzeit
+196|Fernseher aus
+197|Fernseher an
+198|Temperatureinheit
+199|Danke
+200|Morgen #:#
+201|Mach das Licht an
+202|Der Fernseher ist aus
+203|TV-Modus
+204|TV aus
+205|TV an
+206|TV-Lautstärke
+207|Lichtband unterm Bett
+208|Einheit
+209|Hoch
+210|Mit den Pfeiltasten und OK der Fernbedienung bedienen
+211|Frei
+212|Abholung innerhalb von # Min.
+213|Spiegelleuchte
+214|Sprache
+215|Lautstärke
+216|Lautstärke
+217|Lautstärke #
+218|Lautstärke oder Stufe runter
+219|Lautstärke oder Stufe hoch
+220|Lauter
+221|Wecken
+222|Weckruf
+223|Ankleidezimmer
+224|Wandleuchten
+225|Wärmer
+226|Wetter
+227|Willkommen
+228|Willkommen zurück
+229|Willkommenskanal
+230|Willkommen im Crockfords Tower
+231|Ganze Suite
+232|Weltnachrichten
+233|°C Celsius
+234|°F Fahrenheit
