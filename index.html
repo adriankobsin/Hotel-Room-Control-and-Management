@@ -424,6 +424,19 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const v=JSON.parse(e.newValue);S={...v,sel:S.sel,floor:S.floor};renderAll()}catch(x){}}});
 function log(r,x){S.log.unshift({t:now(),r:String(r),x,n:Date.now()});S.log=S.log.slice(0,40)}
 const R=()=>S.room;
+function withRoom(rm,fn){const keep=S.room;S.room=rm;try{return fn()}finally{S.room=keep}}
+function mkRoom(q){const rm=freshRoom(),no=q.no,pickS=['welcome','relax','read','movie'][no%4];rm.tab=0;rm.guest=q.guest||'';
+ const sc=k=>{const s2=SCENES[k];rm.scene=k;rm.l={...s2.l};if(s2.cct)rm.cct=s2.cct;if(s2.sheer!=null)rm.sheer=s2.sheer;if(s2.black!=null)rm.black=s2.black;if(s2.shade!=null)rm.shade=s2.shade;rm.tv=s2.tv;rm.music=s2.music};
+ const off=()=>{sc('off');rm.scene='off'};
+ if(q.st==='occ'){sc(pickS);rm.in=true;rm.occ=true;if(pickS==='movie')rm.src=['Hotel TV','Screen casting'][no%2]}
+ else if(q.st==='out'){off();rm.in=true;rm.occ=false;rm.sheer=0;rm.black=100;rm.shade=50}
+ else if(q.st==='arr'){off();rm.in=false;rm.occ=false;rm.sheer=100;rm.black=100;rm.shade=100}
+ else{off();rm.in=false;rm.occ=false;rm.sheer=0;rm.black=100;rm.shade=50;if(q.st==='ooo')rm.mode='off'}
+ rm.set=q.set;rm.act=+(q.set+((no*7)%13-6)/10).toFixed(1);rm.hum=52+no%9;return rm}
+function roomFor(no){if(+no===2808)return S.room;S.rooms=S.rooms||{};const q=S.hotel.find(x=>x.no===+no);if(!q)return S.room;
+ let rm=S.rooms[no];if(!rm||rm.st0!==q.st){rm=S.rooms[no]=mkRoom(q);rm.st0=q.st}
+ Object.assign(rm,{dnd:q.dnd,mur:q.mur,guest:q.guest||'',set:q.set,balcony:/Balcony/.test(q.alm||'')});
+ q.lights=ZONES.filter(([k])=>rm.l[k]>0).length;return rm}
 function commit(evt){if(evt){log(2808,evt);const ty=classify(evt);if(ty)notify(2808,ty,evt)}save();renderAll()}
 
 /* ---------- suite plan ---------- */
@@ -595,7 +608,7 @@ function ringSVG(W,H){const cx=W/2,cy=H/2,Ro=Math.min(W,H)/2-14,Ri=Ro*.5,rooms=S
 const ringBox=$('ring');ringBox.innerHTML='<svg role="img" aria-label="Floor plan of suites around the lift core"></svg>';
 const ringSvg=ringBox.firstChild;const drawRing=()=>{ringSvg.innerHTML=ringSVG(ringSvg.clientWidth||400,ringSvg.clientHeight||380)};
 const ro=new ResizeObserver(drawRing);ro.observe(ringSvg);
-function renderRec(){const r=R();live();const H=S.hotel,cnt=f=>H.filter(f).length;
+function renderRec(){const r=R();live();if(S.sel&&S.sel!==2808)roomFor(S.sel);const H=S.hotel,cnt=f=>H.filter(f).length;
  $('rnow').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+now();
  const k=[['Occupied',cnt(q=>q.st==='occ'||q.st==='out'),'var(--occ)'],['Arrivals',cnt(q=>q.st==='arr'),'var(--arr)'],['Vacant, eco',cnt(q=>q.st==='vac'),'var(--vac)'],['Do not disturb',cnt(q=>q.dnd),'var(--dnd)'],['Make up room',cnt(q=>q.mur),'var(--mur)'],['Alerts',cnt(q=>q.alm),'var(--alm)']];
  $('kpis').innerHTML=k.map(([n,v,c])=>`<div class="kpi"><b>${v}</b><span><i style="background:${c}"></i>${n}</span></div>`).join('');
@@ -606,23 +619,25 @@ function renderRec(){const r=R();live();const H=S.hotel,cnt=f=>H.filter(f).lengt
  drawRing();
  $('legend').innerHTML=Object.keys(LBL).map(s=>`<span><i style="background:${COL[s]}"></i>${LBL[s]}</span>`).join('')+'<span><i style="background:var(--dnd);border-radius:50%"></i>Do not disturb</span><span><i style="background:var(--mur);border-radius:50%"></i>Make up room</span><span><i style="background:var(--alm);border-radius:50%"></i>Alert</span>';
  const q=H.find(x=>x.no===S.sel)||H[0],isL=q.no===2808;
- const st=`${q.lights} lighting circuits on`;
+ const st=`${q.lights} of 9 circuits on`;
  $('detail').innerHTML=`<h2>Suite ${q.no}</h2><div>${isL?'<span class="live">● Live link to the demo panel</span>':''}</div>
   <div style="margin:6px 0">${`<span class="badge" style="background:${COL[q.st]};color:${q.st==='arr'||q.st==='ooo'?'#fff':q.st==='vac'?'var(--ink)':'#1c2127'}">${LBL[q.st]}</span>`}${q.dnd?'<span class="badge" style="background:var(--dnd)">Do not disturb</span>':''}${q.mur?'<span class="badge" style="background:var(--mur)">Make up room</span>':''}</div>
   <dl class="dt"><dt>Type</dt><dd>${esc(q.type)}</dd><dt>Guest</dt><dd>${esc(q.guest)||'None'}</dd><dt>Presence</dt><dd>${q.st==='occ'?'Guest in suite':q.st==='out'?'Vacant, setback':'No guest'}</dd>
-  <dt>Temperature</dt><dd>${isL?`${r.act.toFixed(1)}° · set ${r.set.toFixed(1)}°`:`set ${q.set.toFixed(1)}°`}</dd><dt>Lighting</dt><dd>${isL?ZONES.filter(([k])=>r.l[k]>0).length+' of 9 circuits on':st}</dd>${isL?`<dt>Entertainment</dt><dd>${r.tv?'TV on, '+esc(r.src):'TV off'}${r.music?', music':''}</dd><dt>Scene</dt><dd>${r.scene?T.en.sc[r.scene]||'Custom':'Custom'}</dd>`:''}
+  <dt>Temperature</dt><dd>${isL?`${r.act.toFixed(1)}° · set ${r.set.toFixed(1)}°`:`${roomFor(q.no).act.toFixed(1)}° · set ${q.set.toFixed(1)}°`}</dd><dt>Lighting</dt><dd>${isL?ZONES.filter(([k])=>r.l[k]>0).length+' of 9 circuits on':st}</dd>${isL?`<dt>Entertainment</dt><dd>${r.tv?'TV on, '+esc(r.src):'TV off'}${r.music?', music':''}</dd><dt>Scene</dt><dd>${r.scene?T.en.sc[r.scene]||'Custom':'Custom'}</dd>`:''}
   ${q.alm?`<dt>Alert</dt><dd style="color:var(--alm)">${esc(q.alm)}</dd>`:''}${(()=>{const tk=activeTask(q.no);if(!tk)return'';const w=staffOf(tk);return`<dt>Staff</dt><dd>${esc(stageLabel(tk))} · ${esc(w?w.name.split(' ')[0]:'')}</dd>`})()}</dl>
   <div class="acts">${q.st==='vac'||q.st==='arr'?`<button class="rb p" data-ra="in" type="button">PMS check-in</button>`:`<button class="rb p" data-ra="outc" type="button">PMS check-out</button>`}
   <button class="rb" data-ra="tdown" type="button">Setpoint −</button><button class="rb" data-ra="tup" type="button">Setpoint +</button>
   <button class="rb" data-ra="loff" type="button">All lights off</button>${q.mur?'<button class="rb" data-ra="clean" type="button">Mark cleaned</button>':''}${q.alm?'<button class="rb" data-ra="ack" type="button">Acknowledge alert</button>':''}
   ${isL&&r.in?'<button class="rb" data-ra="msg" type="button">Send welcome message</button>':''}</div>`;
- {const on=R().in;$('livec').innerHTML=`<div class="mini">${planSVG('r')}</div><div><h2>Suite 2808 · live room feedback</h2><p class="live" style="margin:0 0 8px">● Updates as the guest uses the panel</p>${on?`<div class="rfb fb" style="margin-top:0">${feedbackHTML()}</div><div class="circ">${ZONES.map(([k,n,gp])=>`<div><span>${gp==='Living room'?'Living':gp} · ${n.toLowerCase()}</span><i><b style="width:${r.l[k]}%"></b></i><span>${r.l[k]}%</span></div>`).join('')}</div><dl class="dt"><dt>Climate</dt><dd>${r.act.toFixed(1)}° now · set ${r.set.toFixed(1)}° · ${r.mode}</dd><dt>Scene</dt><dd>${r.scene?T.en.sc[r.scene]:'Custom'}</dd><dt>Guest</dt><dd>${esc(r.guest)} · ${r.occ?'in suite':'out'}</dd></dl>`:'<p class="empty">Suite checked out, in eco mode. Use PMS check-in to prepare it for the next guest.</p>'}</div>`}
+ {const no=S.sel||2808,isL=+no===2808,rm=roomFor(no),q0=S.hotel.find(x=>x.no===+no);
+  $('livec').innerHTML=withRoom(rm,()=>`<div class="mini">${planSVG('r')}</div><div><h2>Suite ${no} · live room feedback</h2><p class="live" style="margin:0 0 8px">● ${isL?'Live link to the demo panel · updates as the guest uses it':'Live from the suite\'s room processor'}</p>${!rm.in?`<p class="empty" style="margin:0 0 10px">${q0&&q0.st==='arr'?'Arrival today · suite prepared, waiting for the guest':q0&&q0.st==='ooo'?'Out of order · systems off':'Vacant · eco mode'}</p>`:''}<div class="rfb fb" style="margin-top:0">${feedbackHTML()}</div><div class="circ">${ZONES.map(([k,n,gp])=>`<div><span>${gp==='Living room'?'Living':gp} · ${n.toLowerCase()}</span><i><b style="width:${rm.l[k]}%"></b></i><span>${rm.l[k]}%</span></div>`).join('')}</div><dl class="dt"><dt>Climate</dt><dd>${rm.act.toFixed(1)}° now · set ${rm.set.toFixed(1)}° · ${rm.mode}</dd><dt>Scene</dt><dd>${rm.scene&&T.en.sc[rm.scene]?T.en.sc[rm.scene]:'Custom'}</dd><dt>Guest</dt><dd>${rm.in?esc(rm.guest)+' · '+(rm.occ?'in suite':'out'):'No guest'}</dd></dl><div class="acts">${['welcome','relax','movie','sleep','off'].map(k=>`<button class="rb" data-rsc="${k}" type="button">${T.en.sc[k]}</button>`).join('')}</div></div>`)}
  const seen=renderRec.seen||0;
  $('log').innerHTML=S.log.slice(0,25).map(e=>`<li class="${(e.n||0)>seen?'new':''}"><time>${esc(e.t)}</time><b>${esc(e.r)}</b><span>${esc(e.x)}</span></li>`).join('')||'<li class="empty">No events yet</li>';
  renderRec.seen=Date.now();
  renderActivity();
  $('alerts').innerHTML=H.filter(x=>x.alm).map(x=>`<li><time>${x.no===2808?'Live':'Open'}</time><b>${x.no}</b><span>${esc(x.alm)}</span></li>`).join('')||'<li class="empty">All systems normal</li>';}
-$('v-rec').addEventListener('click',e=>{const t=e.target.closest('[data-fl],[data-no],[data-ra]');if(!t)return;const d=t.dataset;
+$('v-rec').addEventListener('click',e=>{const t=e.target.closest('[data-fl],[data-no],[data-ra],[data-rsc]');if(!t)return;const d=t.dataset;
+ if(d.rsc){const no=S.sel||2808;if(+no===2808)return applyScene(d.rsc);const rm=roomFor(no),s2=SCENES[d.rsc];rm.scene=d.rsc;rm.l={...s2.l};if(s2.cct)rm.cct=s2.cct;if(s2.sheer!=null)rm.sheer=s2.sheer;if(s2.black!=null)rm.black=s2.black;if(s2.shade!=null)rm.shade=s2.shade;rm.tv=s2.tv;rm.music=s2.music;if(s2.set){rm.set=s2.set;S.hotel.find(x=>x.no===+no).set=s2.set}roomFor(no);log(no,`Reception set ${T.en.sc[d.rsc]} scene`);save();return renderAll()}
  if(d.fl){S.floor=+d.fl;S.sel=S.hotel.find(q=>q.f===S.floor).no;return renderRec()}
  if(d.no){S.sel=+d.no;return renderRec()}
  const q=S.hotel.find(x=>x.no===S.sel),r=R(),isL=q.no===2808;
@@ -638,7 +653,7 @@ $('v-rec').addEventListener('click',e=>{const t=e.target.closest('[data-fl],[dat
   if(d.ra==='in'){Object.assign(q,{st:'out',guest:'Mr '+NAMES[q.no%NAMES.length],set:22.5});log(q.no,'PMS check-in · suite prepared')}
   if(d.ra==='outc'){Object.assign(q,{st:'vac',guest:'',dnd:false,mur:true,lights:0,set:26});log(q.no,'PMS check-out · eco mode, housekeeping notified')}
   if(d.ra==='tup'||d.ra==='tdown'){q.set=Math.min(28,Math.max(18,q.set+(d.ra==='tup'?.5:-.5)));log(q.no,`Reception set ${q.set.toFixed(1)}°C`)}
-  if(d.ra==='loff'){q.lights=0;log(q.no,'Reception switched all lights off')}
+  if(d.ra==='loff'){const rm=roomFor(q.no);ZONES.forEach(([k])=>rm.l[k]=0);rm.scene='off';rm.tv=false;q.lights=0;log(q.no,'Reception switched all lights off')}
   if(d.ra==='clean'){q.mur=false;log(q.no,'Housekeeping: suite cleaned')}
   if(d.ra==='ack'){q.alm=null;log(q.no,'Alert acknowledged')}
   save();renderAll()}});
