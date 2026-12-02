@@ -520,6 +520,8 @@ body[data-v=split] .eng,body[data-v=split] .eng2{grid-template-columns:minmax(0,
 .lgb .rb.deny{background:#fff3f5;border-color:#e3405f;color:#b0213e;box-shadow:0 0 0 3px #fde3e8}
 @keyframes lgp{0%{box-shadow:0 0 0 0 rgba(185,245,210,.9)}70%{box-shadow:0 0 0 6px rgba(185,245,210,0)}100%{box-shadow:0 0 0 0 rgba(185,245,210,0)}}
 .lgn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fbf6ec;border:1px solid #efe2c6;font-size:13.5px;line-height:1.45}.lgn b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.lgb .rb.dis{opacity:.55;cursor:not-allowed;background:#f3f4f6;box-shadow:none}.lgb .rb.act.dis{opacity:1;background:#1f8f5a;color:#fff;cursor:default;box-shadow:0 0 0 3px #d8f1e3}.lgn em{font-style:normal;font-weight:700}.lgb .rb.act.dis small{text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}.lgb .rb.dis small{text-transform:none;letter-spacing:0;font-size:11px}
+.lgb .rb.nudge{animation:nudge .35s}@keyframes nudge{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 </style>
 </head>
 <body data-v="suite" style="color-scheme:light">
@@ -1344,19 +1346,19 @@ function fcuTxt(r,no){const m=no&&no!==2808?modeOf(S.hotel.find(x=>x.no===+no)):
  if(r.balcony)return'Off · valve closed, balcony door open';if(r.mode==='off'||m===1||m===6)return'Off'+(m===5?' · restarts at low fan above '+CFG(no).m[5].sp+'°':'');
  const v=Math.max(8,Math.min(100,Math.round((r.act-r.set)*45+35)));return`Running · ${r.fan||'auto'} fan · valve ${v}% · ${e.toFixed(2)} kW`}
 function lockEvent(no,cred,holder,ev,res){S.lockEv=S.lockEv||[];S.lockEv.unshift({ts:Date.now(),t:now(),no,cred,holder,ev,res});S.lockEv=S.lockEv.slice(0,80)}
-function applyMode(m,why){const r=R(),c=CFG(),L=LGS();L.mode=m;L.t0=Date.now();r.zc=null;
+function applyMode(m,why){const r=R(),c=CFG(),L=LGS();L.mode=m;L.t0=Date.now();r.zc=null;if(m!==3){L.asleep=false;L.sleepMem=null}
  if(m===1){Object.assign(r,{in:false,occ:false,guest:'',mode:'off',tv:false,music:false,dnd:false,mur:false,sheer:0,black:0,shade:0,scene:'off',msg:null,sos:false});ZONES.forEach(([k])=>r.l[k]=0);if(c.reset){r.lang='en';r.cct=3000;r.alarm=null;L.mem=null}L.ph='none';L.first=false}
  if(m===2){const sc=welcomeScene(c);Object.assign(r,{in:true,occ:false,guest:r.guest||'Ms Laurent',mode:'cool',set:c.m[2].sp,fan:c.m[2].fan,sheer:100,black:100,shade:100,dnd:false,mur:false,scene:sc});r.l=Object.fromEntries(ZONES.map(([k])=>[k,Math.round((SCENES[sc].l[k]||0)*.7)]));L.ph='precool';L.first=true;L.mem=null}
  if(m===3){r.in=true;r.occ=true;if(r.mode==='off')r.mode='cool';L.ph='occ'}
- if(m===4){r.occ=false;r.mode='cool';r.set=c.m[4].sp;r.fan=c.m[4].fan;ZONES.forEach(([k])=>r.l[k]=Math.min(r.l[k],c.m[4].dim));if(typeof sun==='function'&&sun())r.sheer=0;r.tv=false;L.ph='eco'}
+ if(m===4){r.occ=false;r.mode='cool';r.set=c.m[4].sp;r.fan=c.m[4].fan;ZONES.forEach(([k])=>r.l[k]=Math.min(r.l[k],c.m[4].dim));if(typeof sun==='function'&&sun())r.sheer=0;r.tv=false;r.music=false;L.ph='eco'}
  if(m===5){r.occ=false;ZONES.forEach(([k])=>r.l[k]=0);r.tv=false;r.music=false;r.scene='off';r.black=0;r.sheer=0;r.set=c.m[5].sp;r.fan='low';r.mode=r.act>c.m[5].sp?'cool':'off';L.ph='unocc'}
  if(m===6){Object.assign(r,{in:false,occ:false,guest:'',mode:'off',tv:false,music:false,sheer:0,black:0,shade:0,scene:'off',dnd:false,mur:false});ZONES.forEach(([k])=>r.l[k]=0);L.ph='maint'}
  commit(why)}
 const LGE={
  checkin(){const c=CFG();R().guest='Ms Laurent';applyMode(2,`PMS check-in Ms Laurent · pre-cooling to ${c.m[2].sp}°, ${c.m[2].fan} fan, welcome scene ready, draperies open`)},
  entry(cred){const r=R(),L=LGS(),staff=/Housekeeping|Engineering|Butler/.test(cred),holder=staff?(S.staff||[]).filter(x=>x.role===(/Engineering/.test(cred)?'mt':/Butler/.test(cred)?'bt':'hk'))[0]:null,hn=holder?holder.name:r.guest||'Guest';
-  L.key=cred;L.keyT=now();L.asleep=false;
-  if(L.mode===6){if(staff){lockEvent(2808,cred,hn,'Entry, maintenance override','Granted');L.door='Open';r.l.e_dl=80;r.l.l_dl=80;r.mode='cool';r.set=24;commit(cred+' in maintenance suite · services enabled for maintenance only');return doorShut()}lockEvent(2808,cred,hn,'Entry refused, suite out of service','Denied');return commit('Guest card refused · suite in maintenance')}
+  L.key=cred;L.keyT=now();
+  if(L.mode===6){if(staff){lockEvent(2808,cred,hn,'Entry, maintenance override','Granted');L.door='Open';L.ph='staff';L.t0=Date.now();r.l.e_dl=80;r.l.l_dl=80;r.mode='cool';r.set=24;commit(cred+' in maintenance suite · services enabled for maintenance only');return doorShut()}lockEvent(2808,cred,hn,'Entry refused, suite out of service','Denied');return commit('Guest card refused · suite in maintenance')}
   if(!r.in&&!staff){lockEvent(2808,cred,hn,'Entry refused, suite not sold','Denied');return commit('Guest card refused · suite not sold')}
   if(staff){if(r.in&&r.occ&&L.ph==='occ'&&r.dnd){lockEvent(2808,cred,hn,'Entry refused, guest in suite (DND)','Denied');return commit(cred+' refused · guest in suite, do not disturb')}
    lockEvent(2808,cred,hn,'Entry','Granted');L.door='Open';L.ph='staff';L.t0=Date.now();r.l.e_dl=Math.max(r.l.e_dl,80);r.l.l_dl=Math.max(r.l.l_dl,70);commit(cred+' entry · designated lights on, climate stays in energy saving');return doorShut()}
@@ -1365,8 +1367,12 @@ const LGE={
   else if(L.mem){Object.assign(r,JSON.parse(JSON.stringify(L.mem)));applyMode(3,`${cred} · guest returns · last Sold Occupied state restored (room memory)`)}
   else applyMode(3,`${cred} · door opened and motion detected · Occupied latched`);
   doorShut()},
- leave(){const r=R(),L=LGS();if(!r.in)return;L.asleep=false;if(L.ph==='occ'||L.mode===3)L.mem=snap(r);L.door='Closed';L.ph='check';L.t0=Date.now();r.occ=false;commit(`Door closed, no motion · ${CFG().t.occ} min occupancy check started`)},
- asleep(){const r=R(),L=LGS();if(!r.in||!r.occ)return;L.asleep=!L.asleep;if(!L.asleep){r.l={...SCENES.welcome.l};r.scene='welcome';return commit('Guest awake · motion detected, lights back on')}ZONES.forEach(([k])=>r.l[k]=0);r.scene='sleep';r.tv=false;commit('No motion, door not opened since entry · suite stays Sold occupied (door + motion latch)')},
+ leave(){const r=R(),L=LGS();if(!r.in||!r.occ)return;const wasAsleep=L.asleep&&L.sleepMem;if(L.ph==='occ'||L.mode===3)L.mem=wasAsleep?JSON.parse(JSON.stringify(L.sleepMem)):snap(r);if(wasAsleep)r.dnd=false;L.asleep=false;L.sleepMem=null;L.door='Closed';L.ph='check';L.t0=Date.now();r.occ=false;commit(`Door closed, no motion · ${CFG().t.occ} min occupancy check started`)},
+ asleep(){const r=R(),L=LGS();if(!(r.in&&r.occ&&L.mode===3))return;
+  if(!L.asleep){L.asleep=true;L.sleepMem=snap(r);ZONES.forEach(([k])=>r.l[k]=0);Object.assign(r,{scene:'sleep',tv:false,music:false,sheer:0,black:0,shade:0,dnd:true,mur:false,fan:'low',cct:2700});
+   return commit('Guest asleep · lights, TV and music off, curtains closed, Do Not Disturb on, fan to low · suite stays Sold occupied (door not opened since entry, so no ECO)')}
+  L.asleep=false;const m=L.sleepMem;L.sleepMem=null;if(m)Object.assign(r,JSON.parse(JSON.stringify(m)));else{r.l={...SCENES.relax.l};r.scene='relax'}r.dnd=false;
+  commit('Guest awake · motion detected, room back to the settings before sleep, Do Not Disturb off')},
  ajar(){const L=LGS();L.door='Ajar';commit('Door Ajar alarm · entry door open beyond '+CFG().t.door+' min')},
  closeDoor(){LGS().door='Closed';commit('Entry door closed · Door Ajar cleared')},
  checkout(){const L=LGS();applyMode(1,'PMS check-out · lights and AC off, curtains closed, DND/MUR cleared'+(CFG().reset?', settings reset':''));notify(2808,'request','Check-out clean requested')},
@@ -1386,21 +1392,23 @@ function renderLogic(){const box=$('lgc');if(!box)return;const L=LGS(),r=R(),p=p
  const denied=c=>ev&&ev.cred===c&&ev.res==='Denied'&&Date.now()-(ev.ts||Date.now())<60000;
  const st={checkin:r.in&&L.mode!==1&&L.mode!==6,checkout:L.mode===1,maint:L.mode===6,guest:credOn('Guest card'),mobile:credOn('Mobile key'),hk:credOn('Housekeeping card'),eng:credOn('Engineering card'),ajar:L.door==='Ajar',close:L.door==='Ajar',leave:r.in&&!r.occ,asleep:guestIn&&!!L.asleep,balc:!!r.balcony};
  const dn={guest:denied('Guest card'),mobile:denied('Mobile key'),hk:denied('Housekeeping card'),eng:denied('Engineering card')};
- const B=(a,l,cl)=>`<button type="button" class="rb ${cl||''} ${st[a]?'act':''} ${dn[a]?'deny':''}" aria-pressed="${!!st[a]}" data-lg="${a}">${l}${dn[a]?'<small>Refused</small>':st[a]?'<small>Active</small>':''}</button>`;
+ const off={checkin:st.checkin?'Already checked in':'',checkout:st.checkout?'Already unsold':'',guest:guestIn&&L.key==='Guest card'?'Guest is in the suite':'',mobile:guestIn&&L.key==='Mobile key'?'Guest is in the suite':'',
+  leave:!r.in?'No guest checked in':!r.occ?'Guest already out':'',asleep:guestIn?'':(r.in?'Guest not in the suite':'No guest checked in'),balc:''};
+ const B=(a,l,cl)=>{const why=off[a]||'';return`<button type="button" class="rb ${cl||''} ${st[a]?'act':''} ${dn[a]?'deny':''} ${why?'dis':''}" aria-pressed="${!!st[a]}" ${why?'aria-disabled="true"':''} data-lg="${a}" title="${why}">${l}${dn[a]?'<small>Refused</small>':st[a]?'<small>Active</small>':why?`<small>${why}</small>`:''}</button>`};
  box.innerHTML=`<div class="lgh"><div><h2>Room logic · RWS operating modes</h2><p class="mute">Suite 2808 runs the six modes of RWS Table 1 with the Figure 3 timers. Demo time: 1 second = 1 minute.</p></div></div>
  <ol class="lgm">${[1,2,3,4,5,6].map(m=>`<li class="${m===L.mode?'on':''}" style="--c:${MODES[m][1]}"><b>${m}</b><span>${MODES[m][0]}</span></li>`).join('')}</ol>
- <div class="lgs"><div class="lgp">${p?`<span>${p.label}</span><i><b style="width:${p.pc}%"></b></i><em>${p.left} of ${p.tot} min</em>`:`<span>${L.mode===3?'Guest in suite · occupancy latched until the door opens':L.mode===5?'Unoccupied · FCU off, restarts at low fan above '+c.m[5].sp+'°':L.mode===1?'Unsold · all services off':L.mode===6?'Maintenance · card override only':'—'}</span>`}</div>
+ <div class="lgs"><div class="lgp">${p?`<span>${p.label}</span><i><b style="width:${p.pc}%"></b></i><em>${p.left} of ${p.tot} min</em>`:`<span>${L.mode===3&&L.asleep?'Guest asleep · lights, TV and music off, curtains closed, DND on · still Sold occupied':L.mode===3?'Guest in suite · occupancy latched until the door opens':L.mode===5?'Unoccupied · FCU off, restarts at low fan above '+c.m[5].sp+'°':L.mode===1?'Unsold · all services off':L.mode===6?'Maintenance · card override only':'—'}</span>`}</div>
  <dl class="dt"><dt>PMS</dt><dd>${r.in?'Sold · '+esc(r.guest):'Unsold'}</dd><dt>Door</dt><dd${L.door==='Ajar'?' style="color:var(--alm)"':''}>${L.door}</dd><dt>Occupancy</dt><dd>${r.occ?'Present':'None'}</dd><dt>Last key</dt><dd>${esc(L.key)} · ${esc(L.keyT)}</dd><dt>Setpoint</dt><dd>${r.set.toFixed(1)}° · room ${r.act.toFixed(1)}°</dd><dt>FCU</dt><dd>${fcuTxt(r)}</dd><dt>Lights</dt><dd>${ZONES.filter(([k])=>r.l[k]>0).length} of 9 circuits on</dd><dt>Curtains</dt><dd>Draperies ${r.black||0}% · sheers ${r.sheer||0}% open</dd><dt>TV / music</dt><dd>${r.tv?'TV on':'TV off'} · ${r.music?'music on':'music off'}</dd><dt>Receptacles</dt><dd>${L.mode===6?'Off (card override)':'Powered'}</dd></dl></div>
  <p class="lgn"><b>What happens next</b> ${({1:'The suite is unsold, so everything stays off. Press <i>PMS check-in</i> to sell it.',
  2:`Pre-cooling to ${c.m[2].sp}° with the curtains open and the lights at a soft welcome level. When the guest's card opens the door (<i>Guest card entry</i>), the welcome scene comes on fully with the TV welcome page and music. With no entry in ${c.t.precool} min the suite drops to Sold unoccupied.`,
- 3:`The guest is in and has full control. When they leave (<i>Guest leaves</i>): ${c.t.occ} min occupancy check, then ECO for ${c.t.eco} min (${c.m[4].sp}°, lights dimmed to ${c.m[4].dim}%), then Sold unoccupied (everything off). Coming back restores their last settings.`,
+ 3:L.asleep?`The guest is asleep, so there is no motion. The door has not opened since they came in, so the suite stays Sold occupied and does <em>not</em> go to ECO: the system knows someone is inside. Tap <i>Guest asleep · tap to wake</i> to simulate motion; the room returns to how it was before sleep.`:`The guest is in and has full control. When they leave (<i>Guest leaves</i>): ${c.t.occ} min occupancy check, then ECO for ${c.t.eco} min (${c.m[4].sp}°, lights dimmed to ${c.m[4].dim}%), then Sold unoccupied (everything off). Coming back restores their last settings.`,
  4:`ECO: ${c.m[4].sp}°, ${c.m[4].fan} fan, lights dimmed to ${c.m[4].dim}%, TV off. After ${c.t.eco} min with nobody back the suite goes to Sold unoccupied. A card entry brings back the guest's last settings.`,
  5:`Sold unoccupied: lights, TV and FCU off, blackout closed; the fan restarts at low above ${c.m[5].sp}°. The guest's next card entry restores their last settings. <i>PMS check-out</i> returns the suite to Unsold.`,
  6:'Maintenance: all services off; only an engineering card turns on work lights. Press <i>End maintenance</i> to return the suite to Unsold.'})[L.mode]||''}</p>
  <div class="lgb"><span>Front desk</span>${B('checkin','PMS check-in')}${B('checkout','PMS check-out')}${B('maint',L.mode===6?'End maintenance':'Set maintenance')}
  <span>Door lock</span>${B('guest','Guest card entry')}${B('mobile','Mobile key entry')}${B('hk','Housekeeping card')}${B('eng','Engineering card')}${B(L.door==='Ajar'?'close':'ajar',L.door==='Ajar'?'Door ajar · tap to close':'Leave door ajar')}
- <span>Guest</span>${B('leave',r.in&&!r.occ?'Guest out of suite':'Guest leaves')}${B('asleep','Guest asleep, no motion')}${B('balc',r.balcony?'Balcony open · tap to close':'Open balcony door')}${p?B('skip','Skip to end of timer','ghost'):''}</div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b)return;const a=b.dataset.lg;
+ <span>Guest</span>${B('leave',r.in&&!r.occ?'Guest out of suite':'Guest leaves')}${B('asleep',L.asleep?'Guest asleep · tap to wake':'Guest asleep, no motion')}${B('balc',r.balcony?'Balcony open · tap to close':'Open balcony door')}${p?B('skip','Skip to end of timer','ghost'):''}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b)return;const a=b.dataset.lg;if(b.getAttribute('aria-disabled')==='true'){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');return}
  ({checkin:LGE.checkin,checkout:LGE.checkout,maint:LGE.maint,guest:()=>LGE.entry('Guest card'),mobile:()=>LGE.entry('Mobile key'),hk:()=>LGE.entry('Housekeeping card'),eng:()=>LGE.entry('Engineering card'),ajar:LGE.ajar,close:LGE.closeDoor,leave:LGE.leave,asleep:LGE.asleep,skip:()=>{LGE.skip();renderLogic()},
   balc:()=>{const r=R();r.balcony=!r.balcony;commit(r.balcony?`Balcony door open · valve closed and FCU off after ${CFG().t.door} min delay`:'Balcony door closed · climate resumed')}})[a]()});
 /* systems status, Opera bypass, comms alarms */
