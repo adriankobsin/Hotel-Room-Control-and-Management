@@ -18,6 +18,7 @@ The app represents a Lutron myRoom XC or Crestron Hospitality installation. In t
 - **Live tasks:** guest requests and faults are assigned to the right person on shift, automatically or by hand. Each task moves from Assigned to Accepted, In progress and Completed. Completion clears the make up room or fault on that suite.
 - **Reception staff activity:** live progress of every task (for example "Cleaning in progress" or "Engineer on site, fixing"), labels on the floor ring, and a pop-up when a job is completed.
 - **Live staff board:** who is on shift, available, busy or on break, with current task, progress and jobs done today.
+- **Crestron Cevo Mini remote:** on the guest panel page, a live simulation of the HR-CV-MINI handheld remote on the real product image. The glass display buttons change label by layout (Entertainment, Suite control, Bedside). The mode button switches the rocker and pad between TV volume, lights and curtains. Voice, home, menu, playback and a simulated TV screen are included, with a guided demo. Every press controls suite 2808 on the panel and reception.
 - **Booking channels:** OPERA Cloud PMS, SiteMinder channel manager, Booking.com, Expedia Group, Agoda, Trip.com, Google Hotel Ads, Amadeus and Sabre GDS and the hotel's direct booking engine, with a live reservation feed. Same-day bookings assign a vacant suite as an arrival. Booking sites reach the GRMS through the channel manager and PMS, never directly.
 
 Demo time runs fast, so a task completes in about a minute.
