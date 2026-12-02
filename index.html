@@ -1165,7 +1165,9 @@ async function rPDF(R){let Z=null;const PW=842,PH=595,M=36,pages=[];let c=null,y
  const xs=len;let out='';out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+xref.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xs}\n%%EOF`;
  put(out);return new Blob(chunks,{type:'application/pdf'})}
 const alert2=null;
-function rDownload(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)}
+let rDL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{rDL=d}).catch(()=>{});
+async function rDownload(blob,name){if(rDL){try{await rDL.save({filename:name,data:blob});return}catch(e){if(e&&e.code==='declined')return}}rDownload0(blob,name)}
+function rDownload0(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)}
 /* ---------- UI ---------- */
 function rF(){if(!RPT.f){RPT.f=S.rpt&&S.rpt.secs?{...rDefault(),...S.rpt}:rDefault();const p=rPeriod(RPT.f.period);if(p)[RPT.f.from,RPT.f.to]=p}return RPT.f}
 function rSave(){S.rpt={...RPT.f};save()}
@@ -1229,7 +1231,7 @@ document.addEventListener('click',e=>{const box=$('ap-reports');if(!box||!box.co
  if(d.rtab){RPT.tab=d.rtab;return renderRPreview()}
  if(d.rreset!==undefined){RPT.f=rDefault();return rChanged(true)}
  if(d.rdl){const R=rBuild(F),base=(F.title||'Report').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')+'_'+R.days[0]+(R.days.length>1?'_to_'+R.days[R.days.length-1]:'');t.disabled=true;const lab=t.textContent;t.textContent='Preparing…';
-  setTimeout(async()=>{try{rDownload(d.rdl==='pdf'?await rPDF(R):d.rdl==='xlsx'?await rXLSX(R):rCSV(R),base+'.'+d.rdl)}catch(err){console.error(err);alert2&&alert2('Could not build the file')}finally{t.disabled=false;t.textContent=lab}},30)}});
+  setTimeout(async()=>{try{await rDownload(d.rdl==='pdf'?await rPDF(R):d.rdl==='xlsx'?await rXLSX(R):rCSV(R),base+'.'+d.rdl)}catch(err){console.error(err);alert2&&alert2('Could not build the file')}finally{t.disabled=false;t.textContent=lab}},30)}});
 document.addEventListener('change',e=>{const box=$('ap-reports');if(!box||!box.contains(e.target))return;const F=rF(),t=e.target,id=t.id;
  if(t.dataset.rsec){const k=t.dataset.rsec;F.secs=t.checked?RSEC.map(s=>s[0]).filter(x=>x===k||F.secs.includes(x)):F.secs.filter(x=>x!==k);return rChanged(false)}
  if(t.dataset.rroom){const n=+t.dataset.rroom;F.rooms=t.checked?[...F.rooms,n].sort((a,b)=>a-b):F.rooms.filter(x=>x!==n);rSave();const sm=box.querySelector('.rdd summary');if(sm)sm.textContent=F.rooms.length?F.rooms.slice(0,6).join(', ')+(F.rooms.length>6?'…':''):'Choose suites';return renderRPreview()}
