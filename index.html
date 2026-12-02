@@ -519,6 +519,7 @@ body[data-v=split] .eng,body[data-v=split] .eng2{grid-template-columns:minmax(0,
 .lgb .rb.act::before{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#b9f5d2;box-shadow:0 0 0 0 #b9f5d2;animation:lgp 1.6s infinite}
 .lgb .rb.deny{background:#fff3f5;border-color:#e3405f;color:#b0213e;box-shadow:0 0 0 3px #fde3e8}
 @keyframes lgp{0%{box-shadow:0 0 0 0 rgba(185,245,210,.9)}70%{box-shadow:0 0 0 6px rgba(185,245,210,0)}100%{box-shadow:0 0 0 0 rgba(185,245,210,0)}}
+.lgn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fbf6ec;border:1px solid #efe2c6;font-size:13.5px;line-height:1.45}.lgn b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
 </style>
 </head>
 <body data-v="suite" style="color-scheme:light">
@@ -647,6 +648,27 @@ body[data-v=split] .eng,body[data-v=split] .eng2{grid-template-columns:minmax(0,
   <button class="rb" type="button" data-d="reset">Reset demo</button>
 </div></details>
 
+<script>
+/* Stable re-rendering: periodic renders patch only what changed, so buttons
+   are not replaced under the finger and every tap registers first time. */
+(()=>{const D=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+ function sync(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName)return false;
+  if(a.nodeType===3||a.nodeType===8){if(a.nodeValue!==b.nodeValue&&!a.__tx)a.nodeValue=b.nodeValue;return true}
+  if(a.nodeType!==1)return true;
+  for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+  for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value){a.setAttribute(at.name,at.value);
+   if(at.name==='value'&&'value' in a&&document.activeElement!==a)a.value=at.value;if(at.name==='checked')a.checked=true}
+  if(a.tagName==='INPUT'&&a.type==='checkbox'&&!b.hasAttribute('checked'))a.checked=false;
+  kids(a,b);return true}
+ function kids(a,b){const A=[...a.childNodes],B=[...b.childNodes];
+  for(let i=0;i<B.length;i++){const x=A[i],y=B[i];if(!x){a.appendChild(y);continue}if(!sync(x,y))a.replaceChild(y,x)}
+  for(let i=B.length;i<A.length;i++)A[i].remove()}
+ window.stableHTML=el=>{if(!el||el.__stable)return;el.__stable=true;
+  Object.defineProperty(el,'innerHTML',{configurable:true,get(){return D.get.call(this)},set(v){
+   if(!this.firstChild){D.set.call(this,v);return}
+   const t=this.cloneNode(false);D.set.call(t,v);kids(this,t)}})};
+ ['lgc','syscard','tv','rlay','rhelp','lsrc','lmode','lvup','lvdn','pfb','scenes','ptabs','pane','rcRoot','plan'].forEach(id=>stableHTML(document.getElementById(id)))})();
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1339,7 +1361,7 @@ const LGE={
   if(staff){if(r.in&&r.occ&&L.ph==='occ'&&r.dnd){lockEvent(2808,cred,hn,'Entry refused, guest in suite (DND)','Denied');return commit(cred+' refused · guest in suite, do not disturb')}
    lockEvent(2808,cred,hn,'Entry','Granted');L.door='Open';L.ph='staff';L.t0=Date.now();r.l.e_dl=Math.max(r.l.e_dl,80);r.l.l_dl=Math.max(r.l.l_dl,70);commit(cred+' entry · designated lights on, climate stays in energy saving');return doorShut()}
   lockEvent(2808,cred,hn,'Entry','Granted');L.door='Open';
-  if(L.first){L.first=false;const sc=welcomeScene(CFG());r.l={...SCENES[sc].l};r.scene=sc;r.set=CFG().m[3].sp;r.fan=CFG().fanMode==='continuous'?'medium':'auto';applyMode(3,`${cred} · first entry since check-in · ${T.en.sc[sc]||'welcome'} scene, guest setpoint ${r.set}°`)}
+  if(L.first){L.first=false;const sc=welcomeScene(CFG());r.l={...SCENES[sc].l};r.scene=sc;r.tv=true;r.music=true;r.sheer=100;r.black=100;r.set=CFG().m[3].sp;r.fan=CFG().fanMode==='continuous'?'medium':'auto';applyMode(3,`${cred} · first entry since check-in · ${T.en.sc[sc]||'welcome'} scene on, TV welcome page and music on, curtains open, guest setpoint ${r.set}°`)}
   else if(L.mem){Object.assign(r,JSON.parse(JSON.stringify(L.mem)));applyMode(3,`${cred} · guest returns · last Sold Occupied state restored (room memory)`)}
   else applyMode(3,`${cred} · door opened and motion detected · Occupied latched`);
   doorShut()},
@@ -1368,7 +1390,13 @@ function renderLogic(){const box=$('lgc');if(!box)return;const L=LGS(),r=R(),p=p
  box.innerHTML=`<div class="lgh"><div><h2>Room logic · RWS operating modes</h2><p class="mute">Suite 2808 runs the six modes of RWS Table 1 with the Figure 3 timers. Demo time: 1 second = 1 minute.</p></div></div>
  <ol class="lgm">${[1,2,3,4,5,6].map(m=>`<li class="${m===L.mode?'on':''}" style="--c:${MODES[m][1]}"><b>${m}</b><span>${MODES[m][0]}</span></li>`).join('')}</ol>
  <div class="lgs"><div class="lgp">${p?`<span>${p.label}</span><i><b style="width:${p.pc}%"></b></i><em>${p.left} of ${p.tot} min</em>`:`<span>${L.mode===3?'Guest in suite · occupancy latched until the door opens':L.mode===5?'Unoccupied · FCU off, restarts at low fan above '+c.m[5].sp+'°':L.mode===1?'Unsold · all services off':L.mode===6?'Maintenance · card override only':'—'}</span>`}</div>
- <dl class="dt"><dt>PMS</dt><dd>${r.in?'Sold · '+esc(r.guest):'Unsold'}</dd><dt>Door</dt><dd${L.door==='Ajar'?' style="color:var(--alm)"':''}>${L.door}</dd><dt>Occupancy</dt><dd>${r.occ?'Present':'None'}</dd><dt>Last key</dt><dd>${esc(L.key)} · ${esc(L.keyT)}</dd><dt>Setpoint</dt><dd>${r.set.toFixed(1)}° · room ${r.act.toFixed(1)}°</dd><dt>FCU</dt><dd>${fcuTxt(r)}</dd><dt>Lights</dt><dd>${ZONES.filter(([k])=>r.l[k]>0).length} of 9 circuits on</dd><dt>Receptacles</dt><dd>${L.mode===6?'Off (card override)':'Powered'}</dd></dl></div>
+ <dl class="dt"><dt>PMS</dt><dd>${r.in?'Sold · '+esc(r.guest):'Unsold'}</dd><dt>Door</dt><dd${L.door==='Ajar'?' style="color:var(--alm)"':''}>${L.door}</dd><dt>Occupancy</dt><dd>${r.occ?'Present':'None'}</dd><dt>Last key</dt><dd>${esc(L.key)} · ${esc(L.keyT)}</dd><dt>Setpoint</dt><dd>${r.set.toFixed(1)}° · room ${r.act.toFixed(1)}°</dd><dt>FCU</dt><dd>${fcuTxt(r)}</dd><dt>Lights</dt><dd>${ZONES.filter(([k])=>r.l[k]>0).length} of 9 circuits on</dd><dt>Curtains</dt><dd>Draperies ${r.black||0}% · sheers ${r.sheer||0}% open</dd><dt>TV / music</dt><dd>${r.tv?'TV on':'TV off'} · ${r.music?'music on':'music off'}</dd><dt>Receptacles</dt><dd>${L.mode===6?'Off (card override)':'Powered'}</dd></dl></div>
+ <p class="lgn"><b>What happens next</b> ${({1:'The suite is unsold, so everything stays off. Press <i>PMS check-in</i> to sell it.',
+ 2:`Pre-cooling to ${c.m[2].sp}° with the curtains open and the lights at a soft welcome level. When the guest's card opens the door (<i>Guest card entry</i>), the welcome scene comes on fully with the TV welcome page and music. With no entry in ${c.t.precool} min the suite drops to Sold unoccupied.`,
+ 3:`The guest is in and has full control. When they leave (<i>Guest leaves</i>): ${c.t.occ} min occupancy check, then ECO for ${c.t.eco} min (${c.m[4].sp}°, lights dimmed to ${c.m[4].dim}%), then Sold unoccupied (everything off). Coming back restores their last settings.`,
+ 4:`ECO: ${c.m[4].sp}°, ${c.m[4].fan} fan, lights dimmed to ${c.m[4].dim}%, TV off. After ${c.t.eco} min with nobody back the suite goes to Sold unoccupied. A card entry brings back the guest's last settings.`,
+ 5:`Sold unoccupied: lights, TV and FCU off, blackout closed; the fan restarts at low above ${c.m[5].sp}°. The guest's next card entry restores their last settings. <i>PMS check-out</i> returns the suite to Unsold.`,
+ 6:'Maintenance: all services off; only an engineering card turns on work lights. Press <i>End maintenance</i> to return the suite to Unsold.'})[L.mode]||''}</p>
  <div class="lgb"><span>Front desk</span>${B('checkin','PMS check-in')}${B('checkout','PMS check-out')}${B('maint',L.mode===6?'End maintenance':'Set maintenance')}
  <span>Door lock</span>${B('guest','Guest card entry')}${B('mobile','Mobile key entry')}${B('hk','Housekeeping card')}${B('eng','Engineering card')}${B(L.door==='Ajar'?'close':'ajar',L.door==='Ajar'?'Door ajar · tap to close':'Leave door ajar')}
  <span>Guest</span>${B('leave',r.in&&!r.occ?'Guest out of suite':'Guest leaves')}${B('asleep','Guest asleep, no motion')}${B('balc',r.balcony?'Balcony open · tap to close':'Open balcony door')}${p?B('skip','Skip to end of timer','ghost'):''}</div>`}
