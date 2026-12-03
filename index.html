@@ -2403,8 +2403,8 @@ const nz=(k,a)=>Math.sin(Date.now()/7000+(H(k)%100)/7)*a;
 const f1=v=>v.toFixed(1),f0=v=>Math.round(v).toLocaleString('en-GB');
 function hvCalc(){const h=HV(),now=Date.now(),sy=S().sys||{},hr=new Date().getHours()+new Date().getMinutes()/60;
  const oat=27+5*Math.max(0,Math.sin((hr-7)/12*Math.PI))+nz('oat',.3),rh=Math.round(88-(oat-27)*3.4+nz('rh',1));
- const H2=hotel(),occ=H2.length?H2.filter(q=>q.st==='occ'||q.st==='arr').length/H2.length:.7;
- const load=Math.max(500,880+70*(oat-27)+260*occ+nz('ld',18));
+ const H2=hotel(),occ=H2.length?H2.filter(q=>q.st==='occ'||q.st==='arr').length/H2.length:.7,uns=Math.round(H2.length*(1-occ));
+ const ecoRT=h.eco?uns*2.2:0,load=Math.max(500,880+70*(oat-27)+260*occ+nz('ld',18)-ecoRT);
  const avail=['CH1','CH2','CH3'].filter(k=>!h.trip[k]&&h.man[k]!==0),starting=now-h.tt<9000;
  let run=avail.slice(0,2);if(starting&&h.trip.CH2&&run.includes('CH3'))run=run.filter(k=>k!=='CH3');
  const cap=run.length*800,over=Math.max(0,load-cap),dT=Math.max(3.2,5.6-over/400+nz('dt',.15));
@@ -2413,12 +2413,12 @@ function hvCalc(){const h=HV(),now=Date.now(),sy=S().sys||{},hr=new Date().getHo
  const ctFan=Math.min(100,52+(oat-27)*7+(ct1f?18:0)+nz('ctf',1.5));
  const sec=load*3.517/(4.19*dT),pri=run.length*121,dec=pri-sec;
  const sp=Math.min(100,46+sec/250*45+nz('sp',1));
- const V={oat,rh,load,run,cap,chws,chwr,dT,cws,cwr,ctFan,sec,pri,dec,sp,occ,starting,link:sy.bms!==false};
+ const V={ecoRT,uns,eco:!!h.eco,oat,rh,load,run,cap,chws,chwr,dT,cws,cwr,ctFan,sec,pri,dec,sp,occ,starting,link:sy.bms!==false};
  V.ch={};['CH1','CH2','CH3'].forEach(k=>{const on=run.includes(k);const rt=on?Math.min(800,load/run.length):0;V.ch[k]={on,rt,pct:on?Math.min(100,rt/8):0,kw:on?rt*.555+nz(k,4):0,st:h.trip[k]?'trip':on?'run':starting&&k==='CH3'&&h.trip.CH2?'start':h.man[k]===0?'off':'stby'}});
  V.plantKw=Object.values(V.ch).reduce((s,c)=>s+c.kw,0)+run.length*(37+30)+2*45*Math.pow(sp/100,3)+run.length*18*Math.pow(ctFan/100,3);V.kwrt=V.plantKw/load;
  V.u={};HVU.forEach(([k])=>{if(k==='FCU')return;const pau=/PAU/.test(k),blk=!!h.trip[k],on=h.man[k]!==0;
-  V.u[k]={on,blk,sat:on?h.sp[k]+(chws-h.sp.chw)*.4+nz(k+'s',.12):null,fan:on?(pau?(blk?93:68):k==='AHU1'?74:61)+nz(k+'f',1.2):0,valve:on?Math.min(100,(pau?55:42)+(oat-27)*6+nz(k+'v',2)):0,flow:on?(pau?(blk?15600:18500):k==='AHU1'?21800:14200)+nz(k+'q',150):0,dp:pau?(blk?385:140+nz(k+'d',6)):110+nz(k+'d',5),co2:pau?null:(k==='AHU1'?640:760)+nz(k+'c',25)}});
- const occN=H2.filter(q=>q.st==='occ'||q.st==='arr').length,fr=Math.min(504,Math.round(occN*3.4+(H2.length-occN)*.5));
+  V.u[k]={on,blk,sat:on?h.sp[k]+(chws-h.sp.chw)*.4+nz(k+'s',.12):null,fan:on?(pau?(blk?93:68)-(h.eco?16:0):k==='AHU1'?74:61)+nz(k+'f',1.2):0,valve:on?Math.min(100,(pau?55:42)+(oat-27)*6+nz(k+'v',2)):0,flow:on?(pau?(blk?15600:18500)*(h.eco?.72:1):k==='AHU1'?21800:14200)+nz(k+'q',150):0,dp:pau?(blk?385:140+nz(k+'d',6)):110+nz(k+'d',5),co2:pau?null:(k==='AHU1'?640:760)+nz(k+'c',25)}});
+ const occN=H2.filter(q=>q.st==='occ'||q.st==='arr').length,fr=Math.min(504,Math.round(occN*3.4+(H2.length-occN)*(h.eco?0:.5)));
  const r=A.R(),zc=r.zc||{};V.fcu={run:fr,avg:23.1+nz('fa',.15),r:zc};
  V.ef={EF1:h.man.EF1!==0?68+nz('e1',1):0,EF2:h.man.EF2!==0?(new Date().getHours()>=10&&new Date().getHours()<23?82:35)+nz('e2',1):0};
  return V}
@@ -2454,6 +2454,8 @@ function hvTab(){const h=HV();const V=hvVals();
  <section class="card"><div class="eh"><h2>BMS integration</h2><p class="emut">The GRMS reads the BMS over BACnet/IP. Control from the GRMS is only possible when the BMS owner allows it, and only for the points listed.</p></div>
  <label class="hsw"><input type="checkbox" data-ea="hvw" ${h.w?'checked':''} ${V.link?'':'disabled'}> <span><b>Allow control from the GRMS</b><small>${h.w?'Monitor and control · start, stop and setpoints':'Monitor only · the BMS stays in charge'}</small></span></label>
  <ul class="ece"><li>Read: chillers, towers, pumps, air handling units, exhaust fans, temperatures, flows, alarms</li><li>Write (when allowed): start and stop, chilled water and supply air setpoints</li><li>Suite fan coils stay under the GRMS room processors, with the BMS informed</li></ul>
+ <h3 class="eh3">Energy · unsold floors</h3><p class="emut">Unsold suites already sit at setback. This also tells the BMS which zones are unsold, so fresh air and chilled water to them are cut back and the plant follows.</p>
+ <div class="esr"><button type="button" class="rb ${h.eco?'':'p'}" data-ea="hveco">${h.eco?'Back to normal':'Set unsold floors to deep eco'}</button></div><p class="emut" id="hvecos"></p>
  <h3 class="eh3">Presenter simulations</h3><div class="esr"><button type="button" class="rb" data-ea="hvsim" data-id="ch2">Chiller CH-2 trip</button><button type="button" class="rb" data-ea="hvsim" data-id="ct1">Cooling tower CT-1 fan fault</button><button type="button" class="rb" data-ea="hvsim" data-id="pau1">PAU-1 filter blocked</button><button type="button" class="rb" data-ea="hvsim" data-id="bms">${V.link?'BMS link down':'Reconnect the BMS'}</button><button type="button" class="rb ghost" data-ea="hvsim" data-id="restore">Restore</button></div></section></div>`}
 function hvDetail(V){const h=HV(),k=h.sel,ctl=h.w&&V.link,dis=ctl?'':'disabled';
  const btns=(on)=>`<div class="esr">${on?`<button type="button" class="rb" data-ea="hvoff" data-id="${k}" ${dis}>Stop</button>`:`<button type="button" class="rb" data-ea="hvon" data-id="${k}" ${dis}>Start</button>`}${h.trip[k]?`<button type="button" class="rb" data-ea="hvreset" data-id="${k}" ${V.link?'':'disabled'}>Reset alarm</button>`:''}</div>`;
@@ -2477,11 +2479,12 @@ function hvTick(){const box=$('engBody');if(!box||tab!=='clim'||!box.querySelect
   st('CWP'+i,c.on?'run':'stby');st('CHWP'+i,c.on?'run':'stby');fl('CT'+i,c.on);fl('CH'+i,c.on);const s2=i!==3&&h.man['SCHWP'+i]!==0;st('SCHWP'+i,s2?'run':'stby');fl('S'+i,s2)});
  fl('cw',V.run.length);fl('pri',V.run.length);fl('sec',1);fl('dec',Math.abs(V.dec)>3);fl('link',1);
  set('spd',`${f0(V.sp)}% · ${f0(V.sec)} L/s`);set('dec',`${V.dec>=0?'':'reverse '}${f0(Math.abs(V.dec))} L/s`);set('mode',h.w?'Monitor and control':'Monitor only');
- HVU.forEach(([k])=>{if(k==='FCU'){st('FCU','run');fan('FCU',1,60);fl('UFCU',1);set('FCUt',`${V.fcu.run} of 504 running · rooms avg ${f1(V.fcu.avg)} °C`);return}const u=V.u[k];st(k,u.blk?'flt':u.on?'run':'stby');fan(k,u.on,u.fan);fl('U'+k,u.on);
+ HVU.forEach(([k])=>{if(k==='FCU'){st('FCU','run');fan('FCU',1,60);fl('UFCU',1);set('FCUt',`${V.fcu.run} of 504 running · ${V.eco?V.uns+' unsold suites in deep eco':'rooms avg '+f1(V.fcu.avg)+' °C'}`);return}const u=V.u[k];st(k,u.blk?'flt':u.on?'run':'stby');fan(k,u.on,u.fan);fl('U'+k,u.on);
   set(k+'t',u.on?`Supply ${f1(u.sat)} °C · fan ${f0(u.fan)}% · ${f0(u.flow)} m³/h${u.blk?' · filter blocked':''}`:'Stopped')});
  ['EF1','EF2'].forEach(k=>{const v=V.ef[k];st(k,v?'run':'stby');fan(k,v,v);set(k+'t',v?f0(v)+'%':'Off')});
  q('[data-v="stale"]').forEach(g=>g.style.display=V.link?'none':'');
- const kk=$('hvk');if(kk)kk.innerHTML=[['Outdoor',f1(V.oat)+' °C · '+V.rh+'%'],['Cooling load',f0(V.load)+' RT'],['Chillers running',V.run.length+' of 3'],['Chilled water',f1(V.chws)+' / '+f1(V.chwr)+' °C'],['Plant power',f0(V.plantKw)+' kW'],['Plant efficiency',V.kwrt.toFixed(2)+' kW/RT'],['Guest fan coils running',V.fcu.run+' of 504'],['BMS link',V.link?'Connected':'Down']].map(([l,v])=>`<div class="kpi"><b class="ekv" ${l==='BMS link'&&!V.link||l==='Chillers running'&&V.run.length<2?'style="color:#b0213e"':''}>${v}</b><span>${l}</span></div>`).join('');
+ const es=$('hvecos');if(es)es.innerHTML=V.eco?`<b style="color:#0a7d6f">Saving ${f0(V.ecoRT)} RT · about ${f0(V.ecoRT*V.kwrt)} kW · ≈ S$${f0(V.ecoRT*V.kwrt*24*0.3)} a day</b> (${V.uns} unsold suites, fresh air to their zones cut by 28%, tariff S$0.30/kWh assumed)`:'';
+ const kk=$('hvk');if(kk)kk.innerHTML=[['Outdoor',f1(V.oat)+' °C · '+V.rh+'%'],['Cooling load',f0(V.load)+' RT'],['Chillers running',V.run.length+' of 3'],['Chilled water',f1(V.chws)+' / '+f1(V.chwr)+' °C'],['Plant power',f0(V.plantKw)+' kW'],['Plant efficiency',V.kwrt.toFixed(2)+' kW/RT'],['Guest fan coils running',V.fcu.run+' of 504'],...(V.eco?[['Saved by unsold-floor eco',f0(V.ecoRT)+' RT · '+f0(V.ecoRT*V.kwrt)+' kW']]:[]),['BMS link',V.link?'Connected':'Down']].map(([l,v])=>`<div class="kpi"><b class="ekv" ${l==='BMS link'&&!V.link||l==='Chillers running'&&V.run.length<2?'style="color:#b0213e"':/^Saved/.test(l)?'style="color:#0a7d6f"':''}>${v}</b><span>${l}</span></div>`).join('');
  const d=$('hvd');if(d){const o=hvDetail(V);if(d.dataset.k!==o.shell){d.innerHTML=o.shell;d.dataset.k=o.shell}const r=$('hvrows');if(r)r.innerHTML=o.rows}}
 
 /* ---------- spares and stock ---------- */
@@ -2682,6 +2685,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-et],[dat
  if(a==='mt'){mt=id;render();return}
  if(a==='stv'){stv=id;render(true);return}
  if(a==='hvsuites'){const x=$('suiteclim');if(x)x.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(a==='hveco'){const h=HV();h.eco=!h.eco;done(h.eco?'Unsold floors set to deep eco · BMS told which zones are unsold':'Unsold floors back to normal setback');return}
  if(a==='hvsel'){HV().sel=id;hvTick();return}
  if(a==='hvw'){const h=HV();h.w=b.checked;done(h.w?'BMS control from the GRMS enabled':'BMS set back to monitor only');return}
  if(/^hv(on|off|sp|reset)$/.test(a)){const h=HV();if(a!=='hvreset'&&!h.w){b.checked=false;return say('Monitor only. Turn on “Allow control from the GRMS” first.')}
