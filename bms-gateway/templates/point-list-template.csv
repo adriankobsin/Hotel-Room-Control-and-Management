@@ -1,0 +1,13 @@
+device,address,object_type,object_instance,object_name,description,units,settable,key
+2001,10.20.40.10:47808,AI,1,CH-1 CHWS Temp,Chiller 1 evaporator leaving water,62,no,chiller.1.lwt
+2001,10.20.40.10:47808,AI,2,CH-1 CHWR Temp,Chiller 1 evaporator entering water,62,no,chiller.1.ewt
+2001,10.20.40.10:47808,BI,1,CH-1 Run Status,Chiller 1 running,,no,chiller.1.status
+2001,10.20.40.10:47808,BI,2,CH-1 Trip Alarm,Chiller 1 common alarm,,no,chiller.1.alarm
+2001,10.20.40.10:47808,AI,3,CH-1 kW,Chiller 1 input power,48,no,chiller.1.kw
+2001,10.20.40.10:47808,AI,4,CH-1 Load,Chiller 1 capacity,98,no,chiller.1.load_pct
+2001,10.20.40.10:47808,AI,40,Outside Air Temp,,62,no,plant.oat
+2001,10.20.40.10:47808,AI,41,Common CHW Supply Temp,,62,no,plant.chws
+2001,10.20.40.10:47808,AI,42,Common CHW Return Temp,,62,no,plant.chwr
+2001,10.20.40.10:47808,AI,43,Chiller Plant kW,,48,no,plant.kw
+2001,10.20.40.10:47808,BV,10,GRMS Eco Request,Set by the GRMS: unsold floors in deep eco,,yes,plant.grms_eco
+2001,10.20.40.10:47808,AV,20,GRMS L20 Unsold,Set by the GRMS: % of suites unsold on floor 20,98,yes,zone.20.unsold_pct

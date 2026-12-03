@@ -1,0 +1,33 @@
+{
+  "site": "Crockfords Tower, Resorts World Sentosa",
+  "vendor": "generic",
+  "pointsFile": "points.json",
+  "auditFile": "audit.log",
+  "pollMs": 5000,
+
+  "bacnet": {
+    "interface": "10.20.30.15",
+    "port": 47808,
+    "broadcastAddress": "10.20.30.255",
+    "apduTimeout": 4000,
+    "devices": [
+      { "id": 2001, "address": "10.20.40.10:47808" }
+    ]
+  },
+
+  "write": {
+    "mode": "read-only",
+    "allow": ["zone.*.unsold_pct", "plant.grms_eco"],
+    "priority": 12,
+    "minIntervalMs": 10000,
+    "limits": { "plant.chw_sp": { "min": 6, "max": 8 } }
+  },
+
+  "uplink": {
+    "url": "https://crockfords-grms.vercel.app/api/bms",
+    "token": "PASTE BMS_GATEWAY_TOKEN HERE",
+    "intervalMs": 3000
+  },
+
+  "local": { "port": 8787, "host": "127.0.0.1", "token": "change-me" }
+}

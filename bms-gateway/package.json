@@ -1,0 +1,20 @@
+{
+  "name": "crockfords-bms-gateway",
+  "version": "1.0.0",
+  "description": "On-site BMS gateway for the Crockfords GRMS: BACnet/IP and Modbus TCP to the hotel platform",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "src/cli.js",
+  "bin": { "bms-gateway": "src/cli.js" },
+  "scripts": {
+    "start": "node src/cli.js run",
+    "discover": "node src/cli.js discover",
+    "sim": "node sim/plant-sim.js",
+    "test": "node test/unit.js && bash test/e2e.sh"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "modbus-serial": "^8.0.17",
+    "node-bacnet": "^0.2.4"
+  }
+}
