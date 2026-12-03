@@ -2,7 +2,7 @@
 // dashboards show and control the same suite. Stored in Upstash Redis (Vercel Marketplace).
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const VER = 'crockfords:demo:v', STATE = 'crockfords:demo:state';
+const VER = 'crockfords:demo:v', STATE = 'crockfords:demo:state', LIVE = 'crockfords-demo-live';
 
 // Compare-and-set: a write is accepted when it is based on the latest version, or forced
 // (a person tapped something, so their action wins over automatic timer updates).
@@ -37,6 +37,8 @@ module.exports = async (req, res) => {
       const doc = JSON.stringify({ from: String(b.from || ''), s: b.s });
       if (doc.length > 900000) return res.status(413).json({ error: 'state too large' });
       const [ok, v] = await redis(['EVAL', CAS, '2', VER, STATE, b.base === 'force' ? 'force' : String(Number(b.base) || 0), doc]);
+      // Wake every open screen at once (api/live.js streams the new state to them).
+      if (ok) await redis(['PUBLISH', LIVE, `${v}|${String(b.from || '').slice(0, 40)}`]).catch(() => {});
       return res.status(200).json(ok ? { ok: true, v } : { conflict: true, v });
     }
     res.setHeader('Allow', 'GET, POST');

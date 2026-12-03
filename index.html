@@ -855,7 +855,7 @@ window.SYNC=(()=>{if(!/^https?:$/.test(location.protocol))return null;
  const show=(t,cl)=>{pill.textContent=t;pill.className=cl||''};
  const strip=()=>{const o={...S};delete o.sel;delete o.floor;return o};
  const apply=d=>{S={...d.s,sel:S.sel,floor:S.floor};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}lastLog=S.log&&S.log[0]&&S.log[0].n;renderAll()};
- async function push(){timer=null;if(!on)return;if(busy){timer=setTimeout(push,120);return}busy=true;const force=userWin;userWin=false;
+ async function push(){timer=null;if(!on)return;if(busy){timer=setTimeout(push,25);return}busy=true;const force=userWin;userWin=false;
   try{const r=await fetch('/api/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({base:force?'force':v,from:CID,s:strip()})});const d=await r.json();
    if(d.ok){v=d.v;show('Live sync on','on')}else if(d.conflict){busy=false;return pull()}}catch(e){show('Live sync: reconnecting','bad')}busy=false}
  async function pull(){if(!on||busy||timer)return;busy=true;
@@ -864,10 +864,18 @@ window.SYNC=(()=>{if(!/^https?:$/.test(location.protocol))return null;
    if(d.s&&d.v!==v){v=d.v;if(d.from!==CID)apply(d)}else if(d.v!==undefined)v=d.v;
    if(v===0){busy=false;userWin=true;return push()}
    show('Live sync on','on')}catch(e){show('Live sync: reconnecting','bad')}busy=false}
- setInterval(()=>{if(document.visibilityState==='visible')pull()},1000);
- setTimeout(()=>{on=true;pull()},300);
+ // Instant updates: the server pushes each new state the moment any screen saves it (api/live.js).
+ // Polling stays as a safety net: every second while the push link is down, every 10 s while it is up.
+ let es=null,esUp=false,lastPull=0;
+ function live(){if(!window.EventSource||es)return;es=new EventSource('/api/live');
+  es.addEventListener('hello',e=>{esUp=true;show('Live sync on','on');if(Number(e.data)!==v)pull()});
+  es.addEventListener('state',e=>{esUp=true;let d;try{d=JSON.parse(e.data)}catch(_){return}if(!(d.v>v))return;if(busy||timer){return}v=d.v;if(d.from!==CID)apply(d)});
+  es.onerror=()=>{esUp=false;if(es&&es.readyState===2){es=null;setTimeout(live,1500)}}}
+ setInterval(()=>{if(document.visibilityState!=='visible')return;const gap=esUp?10000:1000;if(Date.now()-lastPull>=gap-50){lastPull=Date.now();pull()}},250);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull();if(!es)live()}});
+ setTimeout(()=>{on=true;pull();live()},300);
  return{changed(){if(!on)return;const head=S.log&&S.log[0]&&S.log[0].n;const user=Date.now()-userAt<2500;
-   if(!user&&head===lastLog)return;lastLog=head;if(user)userWin=true;if(!timer)timer=setTimeout(push,150)}}})();
+   if(!user&&head===lastLog)return;lastLog=head;if(user)userWin=true;if(!timer)timer=setTimeout(push,user?0:150)}}})();
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const v=JSON.parse(e.newValue);S={...v,sel:S.sel,floor:S.floor};renderAll()}catch(x){}}});
 function log(r,x){S.log.unshift({t:now(),r:String(r),x,n:Date.now()});S.log=S.log.slice(0,40)}
 const R=()=>S.room;
