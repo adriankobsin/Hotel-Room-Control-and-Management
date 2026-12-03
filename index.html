@@ -550,6 +550,44 @@ body[data-v=ipad] #rcRoot .rc-sim,body[data-v=ipad] #rcRoot .rc-note{display:non
 .rc-msgb{margin-top:24px;border:0;border-radius:999px;background:linear-gradient(180deg,#f0c873,#c99a3a);color:#1a1408;font:600 18px/1 inherit;padding:16px 34px;cursor:pointer}
 @keyframes rcmsg{from{opacity:0}to{opacity:1}}
 .msgst{font-size:12.5px;margin-left:8px;align-self:center}.msgst.wait{color:#a46a00}.msgst.ok{color:#1f8f5a;font-weight:600}
+body[data-v=engineering] #v-eng{display:block}
+#v-eng .card{margin-bottom:16px}
+#etabs button em{font-style:normal;background:#e3405f;color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-left:4px}
+.ed{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:1px;margin-right:2px}
+.ed-ok{background:#22a35a}.ed-warn{background:#e0a100}.ed-off{background:#e3405f}.ed-busy{background:#3b8cff}
+.eh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;margin-bottom:8px}.eh h2{margin:0}.eh .emut{margin:0;flex-basis:100%}
+.emut{color:var(--mute);font-size:13px}.eh3{font:600 18px/1.2 "Cormorant Garamond",Georgia,serif;margin:16px 0 6px}
+.etiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.etile{display:grid;gap:5px;text-align:left;border:1px solid #d9dee4;border-radius:16px;padding:12px 14px;background:linear-gradient(180deg,#fff,#f4f6f8);box-shadow:0 12px 26px -22px rgba(30,40,55,.5);position:relative;overflow:hidden}
+.etile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#22a35a}.etile.et-warn::before{background:#e0a100}.etile.et-off::before{background:#e3405f}
+.etile .etn{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.etile b{font:600 21px/1.1 "Cormorant Garamond",Georgia,serif}.et-off b{color:#b0213e}.et-warn b{color:#8a5a00}
+.etbar{height:5px;border-radius:5px;background:#e8ebef;overflow:hidden}.etbar i{display:block;height:100%;background:#22a35a}.et-warn .etbar i{background:#e0a100}.et-off .etbar i{background:#e3405f}
+.etc{font-size:12.5px;color:var(--mute)}.etc em{font-style:normal}
+.eg2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.eg2>.card{margin-bottom:16px}
+.etw{overflow-x:auto}.etb td,.etb th{font-size:13px}.etb td small{display:block;color:var(--mute);font-size:11.5px}.etb .emono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap;color:var(--ink);text-align:left}.etb .emono small{font-family:inherit}
+.etb .ewhat{min-width:180px}.nowrap{white-space:nowrap}.eold{color:#a33a00;font-weight:600}
+.etb tr.es-off td{background:#fff6f7}.etb tr.es-warn td{background:#fffaf0}
+.eact{white-space:nowrap}.eact button,.elink{border:1px solid #d3d8de;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px 3px 2px 0}.elink{font-weight:600}
+.esev{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}.ems{font-size:12px;color:var(--mute)}.ems.on{color:#0a7d6f;font-weight:600}.ems.bad{color:#b0213e;font-weight:600}
+.esim .esr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}.esr span{font-size:13px;color:var(--mute)}.esr select{font:inherit;font-size:14px;border:1px solid #d3d8de;border-radius:8px;padding:6px 8px;min-height:38px;background:#fff}
+.esr .rb{min-height:38px}.efb{background:#b0213e!important;color:#fff!important;border-color:#b0213e!important}.esr.efire{padding-top:8px;border-top:1px solid #eceff2}
+.etower{display:grid;gap:4px}.efl{display:flex;align-items:center;gap:4px}.efl>span{width:26px;font-size:12px;color:var(--mute);text-align:right;margin-right:4px}
+.esu{flex:1;min-width:0;border:1px solid transparent;border-radius:8px;padding:5px 2px;font-size:12px;line-height:1.1;position:relative;background:#dff3e7;color:#0f5132}
+.esu b{font-weight:600}.esu small{position:absolute;top:-5px;right:-4px;background:#14181d;color:#fff;border-radius:999px;font-size:10px;padding:0 5px;line-height:15px}
+.esu.es-warn{background:#fdebc2;color:#6b4700}.esu.es-off{background:#f9c9d2;color:#7a1124}.esu.sel{border-color:#14181d;box-shadow:0 0 0 2px #14181d}
+.eswd{font-style:normal;font-size:11px;color:#b0213e;white-space:nowrap;margin-left:4px}.elg{font-size:12.5px;color:var(--mute);margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.ekp2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:16px}.ekp2 .ekv{font-size:20px}
+.ebat{display:inline-block;width:46px;height:8px;border-radius:4px;background:#e8ebef;overflow:hidden;vertical-align:1px}.ebat i{display:block;height:100%}
+.efire-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#b0213e;color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:16px;animation:efp 1.2s infinite alternate}
+.efire-b b{letter-spacing:.06em}.efire-b span{flex:1;font-size:13.5px}.efire-b .rb{background:#fff;color:#b0213e;border-color:#fff}@keyframes efp{to{background:#7d1226}}
+.ece{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6}
+.emsg{background:#eef6ff;border:1px solid #bcd6ff;color:#0d3f8a;border-radius:12px;padding:9px 14px;margin-bottom:12px;font-size:14px}
+@media(max-width:1100px){.etiles{grid-template-columns:repeat(2,minmax(0,1fr))}.eg2{grid-template-columns:minmax(0,1fr)}}
+.ealist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.eal{border:1px solid #e2e6eb;border-left:4px solid var(--sv);border-radius:12px;padding:9px 12px;background:#fff;display:grid;gap:4px}
+.ealt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ealt b{font-weight:600;font-size:14px}.ealm{font-size:12.5px;color:var(--mute)}.ealm .elink{padding:1px 8px;margin:0}
+.eal .eact{white-space:normal}.etb .eact{white-space:normal;min-width:120px}.etb td small{margin-top:1px}
+.emap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 </style>
 </head>
 <body data-v="suite" style="color-scheme:light">
@@ -560,6 +598,7 @@ body[data-v=ipad] #rcRoot .rc-sim,body[data-v=ipad] #rcRoot .rc-note{display:non
     <a href="#reception" data-v="reception">Reception platform</a>
     <a href="#split" data-v="split">Side by side</a>
     <a href="#admin" data-v="admin">Admin</a>
+    <a href="#engineering" data-v="engineering">Engineering</a>
   </nav>
 </header>
 <main>
@@ -662,6 +701,11 @@ body[data-v=ipad] #rcRoot .rc-sim,body[data-v=ipad] #rcRoot .rc-note{display:non
     </div>
     <div class="card" style="margin-top:16px"><h2>Channels and integrations</h2><div class="chg" id="chg"></div></div>
   </div>
+</section>
+<section class="view" id="v-eng" aria-label="Engineering">
+  <div class="rhead"><div><h1>Engineering · monitoring and maintenance</h1><p>Every device in the tower, live · network, control, lighting, climate, sensors, locks, TV and entertainment, PA, fire alarm and servers · sample data</p></div><div class="kpis" id="ekpi"></div></div>
+  <nav class="atabs" id="etabs" aria-label="Engineering sections"></nav>
+  <div id="engBody"></div>
 </section>
 </main>
 <div class="ntoasts" id="ntoasts" aria-live="polite"></div>
@@ -1603,7 +1647,7 @@ function renderBell(){const N=S.notes,un=N.filter(n=>!n.read).length,sos=N.some(
  $('npanel').hidden=!nOpen;
  if(nOpen)$('npanel').innerHTML=`<div class="nh"><b>Notifications</b><button class="ack" data-n="readall" type="button">Mark all read</button></div>
   <div class="nf">${[['all','All'],['emergency','Emergencies'],['request','Requests'],['fault','Faults'],['done','Completed'],['info','Updates']].map(([k,l])=>`<button class="${nF===k?'on':''}" data-nf="${k}" type="button">${l} ${cnt(k)}</button>`).join('')}</div>
-  <ul class="nl">${list.map(n=>`<li class="ni ${n.type} ${n.read?'':'unread'} ${n.ack?'':'unack'}"><i style="background:${NT[n.type][1]}"></i><div><span class="ty" style="color:${n.type==='emergency'?'#b0213e':'#14181d'}">${NT[n.type][0]}</span> · Suite ${esc(n.r)}<small>${esc(n.t)} · ${esc(n.x)}</small>${!n.ack&&n.type!=='info'&&n.type!=='done'&&S.staff?(()=>{const w=pickStaff(n);return w?`<small>Routes to ${esc(w.name)}, ${ROLES[w.role][0]}${onShift(w)?'':' (off shift)'}</small>`:''})():''}${n.gsms?`<small class="gsms">GSMS ticket ${n.gsms} · ${esc(n.gsmsSt)}</small>`:n.type==='info'||n.type==='done'?'':`<button class="gsb" data-gsms="${n.id}" type="button">Send to GSMS</button>`}</div>${n.type==='info'||n.type==='done'?'':n.ack?`<span class="ack done">${n.to?'Sent · '+esc(n.to.split(' ')[0]):'Handled'}</span>`:`<button class="ack" data-n="${n.id}" type="button">${n.type==='emergency'?'Respond':n.type==='fault'?'Send engineer':'Assign'}</button>`}</li>`).join('')||'<li class="empty" style="padding:10px 4px">Nothing here</li>'}</ul>`;
+  <ul class="nl">${list.map(n=>`<li class="ni ${n.type} ${n.read?'':'unread'} ${n.ack?'':'unack'}"><i style="background:${NT[n.type][1]}"></i><div><span class="ty" style="color:${n.type==='emergency'?'#b0213e':'#14181d'}">${NT[n.type][0]}</span> · ${/^\d+$/.test(n.r)?'Suite '+esc(n.r):n.r==='ENG'?'Engineering':/^F\d+$/.test(n.r)?'Floor '+esc(n.r.slice(1)):esc(n.r)}<small>${esc(n.t)} · ${esc(n.x)}</small>${!n.ack&&n.type!=='info'&&n.type!=='done'&&S.staff?(()=>{const w=pickStaff(n);return w?`<small>Routes to ${esc(w.name)}, ${ROLES[w.role][0]}${onShift(w)?'':' (off shift)'}</small>`:''})():''}${n.gsms?`<small class="gsms">GSMS ticket ${n.gsms} · ${esc(n.gsmsSt)}</small>`:n.type==='info'||n.type==='done'?'':`<button class="gsb" data-gsms="${n.id}" type="button">Send to GSMS</button>`}</div>${n.type==='info'||n.type==='done'?'':n.ack?`<span class="ack done">${n.to?'Sent · '+esc(n.to.split(' ')[0]):'Handled'}</span>`:`<button class="ack" data-n="${n.id}" type="button">${n.type==='emergency'?'Respond':n.type==='fault'?'Send engineer':'Assign'}</button>`}</li>`).join('')||'<li class="empty" style="padding:10px 4px">Nothing here</li>'}</ul>`;
  const fresh=N.filter(n=>n.id>lastToast&&n.type!=='info');
  if(fresh.length){lastToast=Math.max(...N.map(n=>n.id));fresh.slice(0,3).reverse().forEach(n=>toastN(n))}}
 function toastN(n){const el=document.createElement('div');el.className='nt '+n.type;
@@ -1804,14 +1848,15 @@ function renderRemote(){if(!$('remote'))return;const r=R(),L=RL[rui.layout],t=Da
  setInterval(()=>{const r=R();if(r.tv&&r.playing&&rui.view==='play')r.pos=((r.pos||20)+.4)%100;if($('v-suite').offsetParent)renderRemote()},700)}
 
 /* ---------- views & loop ---------- */
-function setView(){const v=['suite','reception','split','admin','ipad'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content=v==='ipad'?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover':'width=device-width,initial-scale=1';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
+function setView(){const v=['suite','reception','split','admin','ipad','engineering'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content=v==='ipad'?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover':'width=device-width,initial-scale=1';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
 window.addEventListener('hashchange',setView);
-function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin();renderOps();if(typeof renderRemote==='function')renderRemote();if(window.APP&&window.APP.renderRC)window.APP.renderRC();if(typeof renderEnergy==='function')renderEnergy();renderLogic();renderSys()}
+function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin();renderOps();if(typeof renderRemote==='function')renderRemote();if(window.APP&&window.APP.renderRC)window.APP.renderRC();if(typeof renderEnergy==='function')renderEnergy();renderLogic();renderSys();if(window.renderEng)window.renderEng()}
 window.APP={T,$,esc,S:()=>S,R,commit,applyScene,ZONES,SCENES,planSVG,renderAll};
 setInterval(()=>{const r=R();$('clock').textContent=now();
  if(r.mode!=='off'&&!r.balcony&&r.in){const d=r.set-r.act;if(Math.abs(d)>.05){r.act=+(r.act+Math.sign(d)*.1).toFixed(1);if(document.activeElement?.type!=='range'){$('plan').innerHTML=planSVG('p');$('pfb').innerHTML=feedbackHTML();if(r.tab===1)$('pane').innerHTML=paneHTML()}}}
  else if(r.balcony&&r.act<29){r.act=+(r.act+.1).toFixed(1)}
  else if(r.mode==='off'&&r.act<30.5){r.act=+(r.act+.1).toFixed(1)}},2000);
+Object.assign(window.APP,{log,notify,save,roomFor,LGS,onShift,now});
 setView();renderAll();$('clock').textContent=now();
 }
 </script>
@@ -1940,6 +1985,250 @@ A.renderRC=render;A.fitRC=fit;
 })();
 
 
+
+</script>
+<script>
+/* ---------- Engineering dashboard: monitoring and maintenance ---------- */
+(()=>{const A=window.APP;if(!A)return;const $=id=>document.getElementById(id),esc=A.esc,S=()=>A.S();
+const H=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rr=(s,n)=>H(s)%n;
+const hm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+' h '+(m%60)+' min ago':Math.floor(m/1440)+' d ago'};
+const day=d=>new Date(Date.now()+d*864e5).toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+
+/* model: label, model name, link, category, addressing */
+const M={
+ proc:['Room processor','Crestron DIN-AP4','Ethernet','ctl','ip'],procv:['Room processor','Crestron CP4N','Ethernet','ctl','ip'],
+ kp:['Keypad','Crestron Horizon HZ2','Cresnet','ctl','bus'],tp:['Wall touch panel','Crestron TSW-1070','PoE','ctl','ip'],ipad:['Bedside iPad','iPad · Room Control','Wi-Fi','ctl','ip'],
+ tstat:['Thermostat','Crestron CHV-TSTAT-FCU-PIR','Cresnet','clim','bus'],fcu:['Fan coil unit','EC fan coil, 0–10 V valve','Analogue','clim','bus'],
+ sens:['Occupancy sensor','Crestron GLS-ODT-C-CN','Cresnet','sens','bus'],
+ dgw:['DALI gateway','Crestron DIN-DALI-2','Cresnet','light','bus'],drv:['DALI driver','DALI-2 LED driver','DALI-2','light','dali'],shade:['Shade motor','Crestron shade motor','Cresnet','light','bus'],
+ lock:['Door lock','Online RFID / BLE lock','Lock gateway','lock','ip'],
+ tv:['TV','Hospitality TV','IPTV','av','ip'],iptv:['IPTV player','IPTV set-top box','IPTV','av','ip'],cast:['Casting player','Screen casting player','Wi-Fi','av','ip'],amp:['In-room audio','Crestron NAX amplifier','Dante / PoE','av','ip'],
+ ap:['Wi-Fi access point','In-suite access point','PoE','net','ip']};
+const FW={'Crestron DIN-AP4':['2.8001.00115','2.8001.00121'],'Crestron CP4N':['2.8001.00115','2.8001.00121'],'Crestron TSW-1070':['3.002.1061','3.002.1061'],'Crestron Horizon HZ2':['1.4.2','1.4.2'],'Crestron CHV-TSTAT-FCU-PIR':['2.1.0','2.2.0'],'Crestron GLS-ODT-C-CN':['1.0.6','1.0.6'],'Crestron DIN-DALI-2':['1.3.8','1.3.9'],'Hospitality TV':['T-HKMLAKUC 1460','T-HKMLAKUC 1472'],'IPTV set-top box':['5.4.2','5.4.2'],'Crestron NAX amplifier':['1.6.0012','1.6.0012'],'In-suite access point':['7.2.1','7.2.1'],'Online RFID / BLE lock':['4.18','4.18'],'iPad · Room Control':['iPadOS 26.1','iPadOS 26.1'],'Screen casting player':['2.9','2.9']};
+const CATS=[['net','Network'],['ctl','Control & touch'],['light','Lighting & shades'],['clim','Climate'],['sens','Occupancy sensors'],['lock','Door locks'],['av','TV & entertainment'],['pa','PA system'],['fire','Fire alarm'],['srv','Servers & integrations']];
+const TABS=[['ov','Overview'],['map','Tower map'],['net','Network'],['light','Lighting'],['clim','Climate'],['sl','Sensors & locks'],['av','TV & entertainment'],['pf','PA & fire alarm'],['srv','Servers'],['alm','Alarms'],['mnt','Maintenance']];
+let tab='ov',selNo=2808,msg='',simF=31,simNo=2603,fireF=28;
+
+function seed(){const t=m=>Date.now()-m*6e4,F={};
+ const f=(id,s,why,m)=>F[id]={s,why,t:t(m)};
+ f('3102:tstat1','off','Thermostat not responding on Cresnet',95);f('2607:tstat2','warn','Humidity 72% · dehumidify cycle running',40);
+ f('2406:tv2','off','TV not responding to network ping',130);f('3305:tv1','off','TV powered off at the wall (no network link)',260);
+ f('2203:sens1','warn','No motion for 52 h while the suite is occupied · walk-test the sensor',180);f('3501:lock','warn','Lock battery 12% · replace within 14 days',600);
+ f('2902:dali5','warn','DALI driver reports lamp failure',75);f('2105:ipad','off','iPad offline · battery 0%',50);f('3606:ap','off','Access point not responding',35);
+ f('3007:fcu2','warn','Filter 2,140 h · due for cleaning',900);f('2704:iptv1','warn','IPTV player firmware out of date',1440);
+ f('PA:amp3','warn','Amplifier 3, channel 2 · speaker line impedance out of range',220);
+ return F}
+function E(){const s=S();if(!s.eng)s.eng={f:seed(),sw:{},proc:{},fire:null,swaps:[],am:{},act:{},fw:null,fwWin:null,stock:null};const e=s.eng;
+ if(!e.stock)e.stock={};return e}
+
+/* ---------- inventory ---------- */
+const ZN9=A.ZONES;
+function suiteDevs(q){const v=q.f===37,no=q.no,L=[];const add=(k,m,loc)=>L.push({id:`${no}:${k}`,no,f:q.f,m,loc,name:M[m][0]});
+ add('proc',v?'procv':'proc','Corridor riser');
+ ['Entrance','Living','Bedroom'].concat(v?['Dining','Bathroom']:[]).forEach((l,i)=>add('kp'+(i+1),'kp',l));
+ add('tp','tp','Living');add('ipad','ipad','Bedside');
+ add('tstat1','tstat','Living');add('tstat2','tstat','Bedroom');add('fcu1','fcu','Living');add('fcu2','fcu','Bedroom');
+ add('sens1','sens','Living');add('sens2','sens','Bedroom');if(v)add('sens3','sens','Dining');
+ add('dgw','dgw','Corridor riser');ZN9.forEach(([k,n,g],i)=>add('dali'+(i+1),'drv',(g==='Living room'?'Living':g)+' · '+n.toLowerCase()));
+ add('sh1','shade','Living sheer');add('sh2','shade','Bedroom blackout');add('sh3','shade','Bathroom shade');
+ add('lock','lock','Entry door');
+ add('tv1','tv','Living · 65 in');add('tv2','tv','Bedroom · 55 in');add('iptv1','iptv','Living');add('iptv2','iptv','Bedroom');add('cast','cast','Living');
+ add('amp','amp','Living');add('ap','ap','Ceiling');
+ return L}
+function bldDevs(){const L=[],add=(id,name,model,cat,loc,f)=>L.push({id,name,model,cat,loc,f,b:1});
+ add('NET:fw1','Firewall · primary','Next-generation firewall','net','IT room');add('NET:fw2','Firewall · standby','Next-generation firewall','net','IT room');
+ add('NET:core1','Core switch 1','10G core switch','net','IT room');add('NET:core2','Core switch 2','10G core switch','net','IT room');
+ for(let f=20;f<=37;f++){add('NET:F'+f,'Floor switch F'+f,'2 × 48-port PoE+ stack','net','Floor '+f+' riser',f);add('NET:CAP'+f,'Corridor access point F'+f,'Corridor access point','net','Floor '+f+' corridor',f)}
+ add('SRV:head','Head-end server','Physical server · RAID 1','srv','IT room');add('SRV:nas','Backup NAS','Network storage · RAID 6','srv','IT room');
+ add('SRV:pc1','Operator PC · front desk 1','Operator workstation','srv','Reception');add('SRV:pc2','Operator PC · front desk 2','Operator workstation','srv','Reception');add('SRV:pc3','Operator PC · engineering','Operator workstation','srv','Engineering office');add('SRV:ntp','Time server (NTP)','GPS time server','srv','IT room');
+ [['opera','Opera Cloud · OHIP'],['lock','Door lock server'],['bms','BMS · BACnet/IP'],['ioc','IOC'],['gsms','GSMS']].forEach(([k,n])=>add('INT:'+k,n,'Interface','srv','Integration'));
+ add('AV:iptv','IPTV headend','IPTV server · 86 channels','av','IT room');add('AV:cast','Casting gateway','Screen casting controller','av','IT room');add('AV:dsg','Digital signage server','Signage player server','av','IT room');
+ add('PA:ctl','PA / VA controller','Voice alarm controller (EN 54-16)','pa','Fire control room');
+ for(let i=1;i<=6;i++)add('PA:amp'+i,'PA amplifier '+i,'4-channel 500 W amplifier','pa','Fire control room');
+ add('PA:ps1','Paging station · front desk','Paging microphone','pa','Reception');add('PA:ps2','Paging station · security','Paging microphone','pa','Security room');add('PA:bgm','Background music source','Music streamer','pa','IT room');
+ add('FIRE:panel','Fire alarm panel (FACP)','Addressable panel · 6 loops','fire','Fire control room');add('FIRE:rep','Repeater panel · front desk','Repeater','fire','Reception');add('FIRE:if','GRMS fire interface','High-level interface, monitoring only','fire','Fire control room');
+ for(let l=1;l<=6;l++)add('FIRE:L'+l,'Detection loop '+l,'Addressable loop · floors '+(20+(l-1)*3)+'–'+(22+(l-1)*3),'fire','Fire control room');
+ return L}
+const PAZ=[['Lobby','BGM'],['Crockfords lounge','BGM'],['Restaurant','BGM'],['Pool deck','BGM'],['Spa & gym','BGM'],['Back of house','Paging'],['Car park','Paging']].concat(Array.from({length:18},(_,i)=>['Corridors F'+(20+i),'Paging']));
+
+function cat(d){return d.b?d.cat:M[d.m][3]}
+function stat(d){const e=E(),now=Date.now();
+ if(e.act[d.id]&&e.act[d.id]>now)return{s:'busy',why:'Restarting…'};
+ if(d.b){const f=e.f[d.id];
+  if(d.id.startsWith('NET:F')&&e.sw[d.f])return{s:'off',why:'Switch down · no response on uplink',t:e.sw[d.f]};
+  if(d.id.startsWith('NET:CAP')&&e.sw[d.f])return{s:'off',why:'Unreachable · floor switch F'+d.f+' down',c:1};
+  if(d.id.startsWith('INT:')){const k=d.id.slice(4),sy=S().sys||{};return sy[k]===false?{s:'off',why:'Link down · reconnecting'}:{s:'ok',why:'Connected'}}
+  if(d.id==='FIRE:panel'&&e.fire)return{s:'off',why:'FIRE · floor '+e.fire.f+' · evacuation in progress',t:e.fire.t,fire:1};
+  if(d.id==='PA:ctl'&&e.fire)return{s:'busy',why:'Evacuation message on floor '+e.fire.f+', alert on '+(e.fire.f-1)+' and '+(e.fire.f+1)};
+  if(f)return f;return{s:'ok',why:''}}
+ if(e.sw[d.f])return{s:'off',why:'Unreachable · floor switch F'+d.f+' down',c:1};
+ const isP=d.m==='proc'||d.m==='procv';
+ if(e.proc[d.no]){if(isP)return{s:'off',why:'No heartbeat from the processor',t:e.proc[d.no]};if(M[d.m][4]!=='ip')return{s:'off',why:'Unreachable · room processor offline',c:1}}
+ const f=e.f[d.id];if(f)return f;
+ if(e.fire&&e.fire.f===d.f&&d.m==='tv')return{s:'ok',why:'Showing the evacuation message'};
+ if(d.no===2808){const r=A.R();if(d.m==='tv')return{s:'ok',why:r.tv?'On · '+(r.src||'Hotel TV'):'Standby'};if(d.m==='amp')return{s:'ok',why:r.music?'Playing':'Idle'};
+  if(d.m==='drv'){const k=ZN9[+d.id.split('dali')[1]-1][0];return{s:'ok',why:'Level '+r.l[k]+'%'}}if(d.m==='lock'){const L=A.LGS?A.LGS():{};return{s:L.door==='Ajar'?'warn':'ok',why:L.door==='Ajar'?'Door Ajar':'Locked · online'}}
+  if(d.m==='fcu'){return{s:'ok',why:r.mode==='off'?'Off':'Running · '+(r.fan||'auto')+' fan'}}}
+ if(d.m==='tv'){const q=hotel().find(x=>x.no===d.no);return{s:'ok',why:q&&q.st==='occ'&&rr(d.id,3)===0?'On · Hotel TV':'Standby'}}
+ return{s:'ok',why:''}}
+const hotel=()=>S().hotel||[];
+let CACHE=null;
+function all(){const L=[];hotel().forEach(q=>suiteDevs(q).forEach(d=>L.push(d)));bldDevs().forEach(d=>L.push(d));return L}
+function snapshot(){const L=all().map(d=>({d,st:stat(d)}));const by={};CATS.forEach(([k])=>by[k]={ok:0,warn:0,off:0,n:0});
+ L.forEach(({d,st})=>{const b=by[cat(d)];b.n++;b[st.s==='busy'?'warn':st.s]++});return{L,by}}
+const addr=d=>{if(d.b)return d.id.startsWith('INT:')?'API':'10.100.'+(d.f||0)+'.'+(rr(d.id,200)+10);const t=M[d.m][4];if(t==='ip')return`10.${110+['ctl','clim','sens','light','lock','av','net'].indexOf(M[d.m][3])}.${d.f}.${(d.no%100)*20+rr(d.id,18)+1}`;if(t==='dali')return'DALI '+(rr(d.id,60)+1);return'Cresnet '+(rr(d.id,200)+16).toString(16).toUpperCase()};
+const mac=d=>{const h=H(d.id).toString(16).padStart(8,'0');return'00:10:7F:'+h.slice(0,2)+':'+h.slice(2,4)+':'+h.slice(4,6)};
+const model=d=>d.b?d.model:M[d.m][1];
+const fwOf=d=>{const v=FW[model(d)];if(!v)return'—';const e=E();return!e.fw&&v[0]!==v[1]&&rr(d.id,6)===0?v[0]:v[1]};
+const fwOld=d=>{const v=FW[model(d)];return v&&fwOf(d)!==v[1]};
+const dot=s=>`<i class="ed ed-${s}"></i>`;
+const SL={ok:'Online',warn:'Warning',off:'Offline',busy:'Working'};
+
+/* ---------- alarms ---------- */
+function alarms(snap){const e=E(),A2=[],H2=hotel();
+ if(e.fire)A2.push({id:'FIRE',sev:'crit',sys:'Fire alarm',where:'Floor '+e.fire.f,what:'Fire alarm activated · cause and effect running',t:e.fire.t});
+ Object.keys(e.sw).forEach(f=>{const n=snap.L.filter(x=>x.d.f===+f&&!x.d.b).length;A2.push({id:'SW:'+f,sev:'crit',sys:'Network',where:'Floor '+f+' riser',what:`Floor switch F${f} down · ${n} suite devices unreachable`,t:e.sw[f]})});
+ Object.keys(e.proc).forEach(no=>{A2.push({id:'PROC:'+no,sev:'crit',sys:'Control',where:'Suite '+no,what:'Room processor offline · keypads, thermostats, sensors and lighting unreachable',t:e.proc[no],no:+no})});
+ const sy=S().sys||{};[['opera','Opera Cloud link down'],['lock','Door lock server link down'],['bms','BMS link down'],['ioc','IOC link down'],['gsms','GSMS link down'],['rcu','Room processors offline']].forEach(([k,w])=>{if(sy[k]===false)A2.push({id:'INT:'+k,sev:'crit',sys:'Integrations',where:'Head-end',what:w,t:sy.last||Date.now()})});
+ snap.L.forEach(({d,st})=>{const f=e.f[d.id];if(!f||st.c)return;const c=cat(d);A2.push({id:d.id,sev:f.s==='off'?'maj':'min',sys:(CATS.find(x=>x[0]===c)||[0,''])[1],where:d.b?d.loc:'Suite '+d.no+' · '+d.loc,what:d.name+' · '+f.why,t:f.t,no:d.no,dev:d.id})});
+ const o={crit:0,maj:1,min:2};return A2.sort((a,b)=>o[a.sev]-o[b.sev]||b.t-a.t)}
+const SEV={crit:['Critical','#b0213e','#fde3e8'],maj:['Major','#a33a00','#ffe7d6'],min:['Minor','#7a5200','#fdebc2']};
+function amState(id){const m=E().am[id]||{};return m.g?`GSMS ${m.g}${m.who?' · '+esc(m.who):''}`:m.who?'Assigned · '+esc(m.who):m.ack?'Acknowledged':'Open'}
+function almRows(list,max){return list.slice(0,max||999).map(a=>{const sv=SEV[a.sev],m=E().am[a.id]||{};return`<li class="eal" style="--sv:${sv[1]}"><div class="ealt"><span class="esev" style="color:${sv[1]};background:${sv[2]}">${sv[0]}</span><b>${esc(a.what)}</b></div>
+ <div class="ealm">${esc(a.sys)} · ${a.no?`<button type="button" class="elink" data-ea="open" data-no="${a.no}">${esc(a.where)}</button>`:esc(a.where)} · ${ago(a.t)} · <span class="ems ${m.g||m.who||m.ack?'on':''}">${amState(a.id)}</span></div>
+ <div class="eact">${m.ack?'':`<button type="button" data-ea="ack" data-id="${a.id}">Acknowledge</button>`}${m.who?'':`<button type="button" data-ea="assign" data-id="${a.id}">Assign engineer</button>`}${m.g?'':`<button type="button" data-ea="gsms" data-id="${a.id}">Send to GSMS</button>`}</div></li>`}).join('')}
+const almTable=(l,max)=>l.length?`<ul class="ealist">${almRows(l,max)}</ul>`:'<p class="emut">No active alarms.</p>';
+
+/* ---------- device table ---------- */
+function devTable(rows,opts){opts=opts||{};if(!rows.length)return'<p class="emut">Nothing to show.</p>';
+ return`<div class="etw"><table class="tbl etb"><thead><tr><th>Device</th><th>Status</th><th>Address · firmware</th><th></th></tr></thead><tbody>${rows.map(({d,st})=>{const ip=d.b?!d.id.startsWith('INT:'):M[d.m][4]==='ip',isP=d.m==='proc'||d.m==='procv',fault=E().f[d.id]||isP&&E().proc[d.no];
+ return`<tr class="es-${st.s}"><td><b>${esc(d.name)}</b><small>${d.b?esc(d.loc):(opts.suite?'':`<button type="button" class="elink" data-ea="open" data-no="${d.no}">Suite ${d.no}</button> · `)+esc(d.loc)} · ${esc(model(d))}</small></td>
+ <td><span class="nowrap">${dot(st.s)} ${SL[st.s]}</span>${st.why?`<small>${esc(st.why)}${st.t?' · '+ago(st.t):''}</small>`:''}</td>
+ <td class="emono">${esc(addr(d))}${ip&&!d.id.startsWith('INT:')?`<small>${mac(d)}</small>`:''}<small class="${fwOld(d)?'eold':''}">${esc(fwOf(d))}${fwOld(d)?' · update available':''}</small></td>
+ <td class="eact"><button type="button" data-ea="ping" data-id="${d.id}">Ping</button>${ip||isP?`<button type="button" data-ea="reboot" data-id="${d.id}">${isP?'Reboot':'Restart'}</button>`:''}${isP?`<button type="button" data-ea="reload" data-id="${d.id}">Reload program</button>`:''}${fault&&!d.b&&['proc','procv','tp','kp','tstat','sens','lock','dgw','ipad','tv','iptv','ap'].includes(d.m)?`<button type="button" data-ea="swap" data-id="${d.id}">Swap in spare</button>`:''}${E().f[d.id]?`<button type="button" data-ea="resolve" data-id="${d.id}">Mark fixed</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`}
+const issues=(snap,fn)=>snap.L.filter(x=>fn(x.d)&&x.st.s!=='ok');
+
+/* ---------- sections ---------- */
+function kpis(snap,al){const n=snap.L.length,ok=snap.L.filter(x=>x.st.s==='ok').length,off=snap.L.filter(x=>x.st.s==='off').length,w=n-ok-off,sw=E().swaps.filter(x=>!x.done).length;
+ return[['Health',(ok/n*100).toFixed(1)+'%',ok/n>.99?'#1f8f5a':ok/n>.97?'#a46a00':'#b0213e'],['Devices online',ok+' / '+n,'#0a7d6f'],['Offline',off,'#e3405f'],['Warnings',w,'#e0a100'],['Open alarms',al.length,'#b0213e'],['Spare swaps due',sw,'#3b8cff']].map(([l,v,c])=>`<div class="kpi"><b style="color:${c}">${v}</b><span>${l}</span></div>`).join('')}
+function tiles(snap){const go={net:'net',ctl:'map',light:'light',clim:'clim',sens:'sl',lock:'sl',av:'av',pa:'pf',fire:'pf',srv:'srv'};
+ return`<div class="etiles">${CATS.map(([k,n])=>{const b=snap.by[k],p=b.n?b.ok/b.n*100:100,st=b.off?'off':b.warn?'warn':'ok';return`<button type="button" class="etile et-${st}" data-et="${go[k]}"><span class="etn">${n}</span><b>${b.off?b.off+' offline':b.warn?b.warn+' warning':'All online'}</b><span class="etbar"><i style="width:${p.toFixed(1)}%"></i></span><span class="etc">${dot('ok')}${b.ok}${b.warn?` ${dot('warn')}${b.warn}`:''}${b.off?` ${dot('off')}${b.off}`:''} <em>of ${b.n}</em></span></button>`}).join('')}</div>`}
+function simCard(){const H2=hotel(),fl=Array.from({length:18},(_,i)=>20+i),e=E();
+ const sel=(id,v,arr,lab)=>`<select id="${id}" aria-label="${lab}">${arr.map(x=>`<option value="${x}" ${+x===+v?'selected':''}>${x}</option>`).join('')}</select>`;
+ return`<section class="card esim"><div class="eh"><h2>Presenter simulations</h2><p class="emut">Trigger a fault, then fix it live from this page. Everything also reaches reception.</p></div>
+ <div class="esr"><span>Floor</span>${sel('esF',simF,fl,'Floor')}<button type="button" class="rb" data-es="sw">${e.sw[simF]?'Restore floor switch':'Floor switch down'}</button></div>
+ <div class="esr"><span>Suite</span>${sel('esN',simNo,H2.map(q=>q.no),'Suite')}<button type="button" class="rb" data-es="proc">${e.proc[simNo]?'Processor back online':'Processor offline'}</button><button type="button" class="rb" data-es="tv">TV offline</button><button type="button" class="rb" data-es="sens">Sensor failure</button><button type="button" class="rb" data-es="lock">Lock battery low</button></div>
+ <div class="esr"><button type="button" class="rb" data-es="pa">PA amplifier fault</button><button type="button" class="rb" data-es="fw">Firmware update pending</button></div>
+ <div class="esr efire"><span>Fire floor</span>${sel('esFire',fireF,fl,'Fire floor')}<button type="button" class="rb ${e.fire?'':'efb'}" data-es="fire">${e.fire?'Reset fire alarm':'Fire alarm activation'}</button></div>
+ <div class="esr"><button type="button" class="rb ghost" data-es="restore">Restore everything</button></div></section>`}
+function ov(snap,al){return`${tiles(snap)}<div class="eg2"><section class="card"><div class="eh"><h2>Active alarms</h2><button type="button" class="rb" data-et="alm">All ${al.length} alarms</button></div>${almTable(al,7)}</section>${simCard()}</div>`}
+function mapTab(snap){const H2=hotel(),fl=[...new Set(H2.map(q=>q.f))].sort((a,b)=>b-a),worst=no=>{const l=snap.L.filter(x=>x.d.no===no);return l.some(x=>x.st.s==='off')?'off':l.some(x=>x.st.s!=='ok')?'warn':'ok'},cnt=no=>snap.L.filter(x=>x.d.no===no&&x.st.s!=='ok').length;
+ const sd=snap.L.filter(x=>x.d.no===selNo);const q=H2.find(x=>x.no===selNo)||{};
+ return`<div class="eg2 emap"><section class="card"><div class="eh"><h2>Tower map</h2><p class="emut">Each suite coloured by its worst device · tap a suite</p></div><div class="elg">${dot('ok')}All online ${dot('warn')}Warning ${dot('off')}Offline</div>
+ <div class="etower">${fl.map(f=>`<div class="efl"><span>${f}</span>${H2.filter(x=>x.f===f).map(x=>{const w=worst(x.no),c=cnt(x.no);return`<button type="button" class="esu es-${w} ${x.no===selNo?'sel':''}" data-ea="open" data-no="${x.no}"><b>${x.no}</b>${c?`<small>${c}</small>`:''}</button>`}).join('')}${E().sw[f]?'<em class="eswd">switch down</em>':''}</div>`).join('')}</div></section>
+ <section class="card"><div class="eh"><h2>Suite ${selNo} · ${sd.length} devices</h2><p class="emut">${esc(q.type||'')}${q.guest?' · '+esc(q.guest):''} · ${sd.filter(x=>x.st.s==='ok').length} online${selNo===2808?' · live demo suite':''}</p></div>${devTable(sd,{suite:1})}</section></div>`}
+function netTab(snap){const e=E(),rows=snap.L.filter(x=>x.d.id.startsWith('NET:'));
+ const sw=rows.filter(x=>/NET:(core|fw|F)/.test(x.d.id)).map(({d,st})=>{const f=d.f,n=f?snap.L.filter(x=>x.d.f===f&&!x.d.b&&M[x.d.m][4]==='ip').length+2:0,off=st.s==='off';
+  return`<tr class="es-${st.s}"><td><b>${esc(d.name)}</b><small>${esc(d.loc)}</small></td><td class="nowrap">${dot(st.s)} ${SL[st.s]}</td><td>${f?'2 × 10G to core (LACP)':d.id.includes('core')?'4 × 40G stack':'10G to core'}</td><td>${f?(off?'—':n+' / 96'):'—'}</td><td>${f?(off?'—':Math.round(n*9.5+rr(d.id,40))+' / 1,480 W'):'—'}</td><td>${off?'—':(1+rr(d.id,3))+' ms'}</td><td>${off?'100%':'0.0'+rr(d.id,3)+'%'}</td><td class="eact"><button type="button" data-ea="ping" data-id="${d.id}">Ping</button><button type="button" data-ea="reboot" data-id="${d.id}">Restart</button></td></tr>`}).join('');
+ const V=[[100,'Corporate','Back-office PCs, operator workstations'],[110,'GRMS','Room processors, touch panels, iPads, locks · private, no public IP'],[120,'BMS','FCU controllers, BACnet/IP to the BMS'],[130,'IPTV','TVs, IPTV players, casting'],[140,'Guest Wi-Fi','Guest devices · isolated'],[150,'PA / Dante','PA, in-room audio'],[160,'Security','Fire interface, door lock gateways']];
+ const aps=snap.L.filter(x=>x.d.m==='ap'||x.d.id.startsWith('NET:CAP')),apOff=aps.filter(x=>x.st.s==='off').length;
+ return`<section class="card"><div class="eh"><h2>Switches and firewalls</h2><p class="emut">Private GRMS network · on-site head-end · monitored by SNMP every 30 s</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Device</th><th>Status</th><th>Uplink</th><th>Ports used</th><th>PoE</th><th>Latency</th><th>Packet loss</th><th></th></tr></thead><tbody>${sw}</tbody></table></div></section>
+ <div class="eg2"><section class="card"><div class="eh"><h2>VLANs</h2></div><div class="etw"><table class="tbl etb"><thead><tr><th>VLAN</th><th>Name</th><th>Carries</th><th>Status</th></tr></thead><tbody>${V.map(([i,n,c])=>`<tr><td class="emono">${i}</td><td><b>${n}</b></td><td>${c}</td><td class="nowrap">${dot(Object.keys(e.sw).length?'warn':'ok')} ${Object.keys(e.sw).length?'Degraded':'Healthy'}</td></tr>`).join('')}</tbody></table></div></section>
+ <section class="card"><div class="eh"><h2>Wi-Fi</h2><p class="emut">${aps.length-apOff} of ${aps.length} access points online · ${(hotel().filter(q=>q.st==='occ').length*2.4+aps.length*1.1).toFixed(0)} clients</p></div>${devTable(issues(snap,d=>d.m==='ap'||d.id.startsWith('NET:CAP')))}</section></div>`}
+function lightTab(snap){const fl=[...new Set(hotel().map(q=>q.f))].sort((a,b)=>b-a);
+ const row=f=>{const L=snap.L.filter(x=>x.d.f===f&&!x.d.b),g=L.filter(x=>x.d.m==='dgw'),dr=L.filter(x=>x.d.m==='drv'),sh=L.filter(x=>x.d.m==='shade'),ok=l=>l.filter(x=>x.st.s==='ok').length,lf=dr.filter(x=>x.st.s==='warn').length;
+  return`<tr><td><b>Floor ${f}</b></td><td>${ok(g)} / ${g.length}</td><td>${ok(dr)} / ${dr.length}</td><td>${lf?`<span class="eold">${lf}</span>`:'0'}</td><td>${ok(sh)} / ${sh.length}</td><td>${(5200+rr('bh'+f,3600)).toLocaleString()} h</td></tr>`};
+ return`<div class="eg2"><section class="card"><div class="eh"><h2>Lighting and shades by floor</h2><p class="emut">DALI-2 gateways and drivers report lamp and driver failures automatically</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Floor</th><th>DALI gateways</th><th>Drivers</th><th>Lamp failures</th><th>Shades</th><th>Average burn hours</th></tr></thead><tbody>${fl.map(row).join('')}</tbody></table></div></section>
+ <section class="card"><div class="eh"><h2>Lighting faults</h2></div>${devTable(issues(snap,d=>!d.b&&M[d.m][3]==='light'))}</section></div>`}
+function climTab(snap){const H2=hotel(),dev=H2.map(q=>{const r=A.roomFor?A.roomFor(q.no):null;return{q,act:r?r.act:q.set,d:r?+(r.act-q.set).toFixed(1):0}}).filter(x=>x.q.st==='occ'&&Math.abs(x.d)>1).slice(0,12);
+ const fc=snap.L.filter(x=>x.d.m==='fcu'),run=fc.filter(x=>x.st.s==='ok').length;
+ return`<div class="ekp2"><div class="kpi"><b>${run} / ${fc.length}</b><span>Fan coils online</span></div><div class="kpi"><b>${snap.L.filter(x=>x.d.m==='tstat'&&x.st.s==='ok').length} / ${snap.L.filter(x=>x.d.m==='tstat').length}</b><span>Thermostats online</span></div><div class="kpi"><b>${dev.length}</b><span>Rooms more than 1 °C off setpoint</span></div><div class="kpi"><b>${Object.values(E().f).filter(f=>/Filter/.test(f.why)).length}</b><span>Filters due</span></div></div>
+ <div class="eg2"><section class="card"><div class="eh"><h2>Climate faults</h2></div>${devTable(issues(snap,d=>!d.b&&M[d.m][3]==='clim'))}</section>
+ <section class="card"><div class="eh"><h2>Temperature deviation</h2><p class="emut">Occupied suites more than 1 °C from setpoint (RWS ±1 °C test)</p></div>${dev.length?`<div class="etw"><table class="tbl etb"><thead><tr><th>Suite</th><th>Setpoint</th><th>Room</th><th>Deviation</th></tr></thead><tbody>${dev.map(x=>`<tr><td><button type="button" class="elink" data-ea="open" data-no="${x.q.no}">Suite ${x.q.no}</button></td><td>${x.q.set.toFixed(1)}°</td><td>${x.act.toFixed(1)}°</td><td class="eold">${x.d>0?'+':''}${x.d}°</td></tr>`).join('')}</tbody></table></div>`:'<p class="emut">All occupied suites within 1 °C.</p>'}</section></div>`}
+function slTab(snap){const locks=snap.L.filter(x=>x.d.m==='lock').map(x=>{const f=E().f[x.d.id],b=f&&/battery/i.test(f.why)?+(f.why.match(/(\d+)%/)||[0,9])[1]:45+rr(x.d.id,55);return{...x,b}}).sort((a,b)=>a.b-b.b).slice(0,10);
+ return`<div class="eg2"><section class="card"><div class="eh"><h2>Occupancy sensors</h2><p class="emut">${snap.L.filter(x=>x.d.m==='sens'&&x.st.s==='ok').length} of ${snap.L.filter(x=>x.d.m==='sens').length} online · a sensor with no motion for 48 h in an occupied suite is flagged for a walk test</p></div>${devTable(issues(snap,d=>d.m==='sens'))}</section>
+ <section class="card"><div class="eh"><h2>Door locks</h2><p class="emut">Lock faults come from the door lock server and are kept separate from GRMS faults</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Suite</th><th>Status</th><th>Battery</th><th>Detail</th></tr></thead><tbody>${locks.map(x=>`<tr class="es-${x.st.s}"><td><button type="button" class="elink" data-ea="open" data-no="${x.d.no}">Suite ${x.d.no}</button></td><td class="nowrap">${dot(x.st.s)} ${SL[x.st.s]}</td><td><span class="ebat"><i style="width:${x.b}%;background:${x.b<20?'#e3405f':x.b<35?'#e0a100':'#22a35a'}"></i></span> ${x.b}%</td><td class="ewhat">${esc(x.st.why||'')}</td></tr>`).join('')}</tbody></table></div><p class="emut">Lowest 10 batteries shown.</p></section></div>`}
+function avTab(snap){const k=m=>snap.L.filter(x=>x.d.m===m),on=k('tv').filter(x=>/^On|evacuation/.test(x.st.why)).length;
+ const head=snap.L.filter(x=>x.d.id.startsWith('AV:'));
+ return`<div class="ekp2">${[['TVs on now',on+' / '+k('tv').length],['TVs offline',k('tv').filter(x=>x.st.s==='off').length],['IPTV players online',k('iptv').filter(x=>x.st.s==='ok').length+' / '+k('iptv').length],['Casting players',k('cast').filter(x=>x.st.s==='ok').length+' / '+k('cast').length],['In-room audio',k('amp').filter(x=>x.st.s==='ok').length+' / '+k('amp').length]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="eg2"><section class="card"><div class="eh"><h2>TV and entertainment faults</h2><button type="button" class="rb" data-ea="tvall">Restart all offline TVs</button></div>${devTable(issues(snap,d=>!d.b&&M[d.m][3]==='av'))}</section>
+ <section class="card"><div class="eh"><h2>Head-end</h2></div>${devTable(head)}</section></div>`}
+function pfTab(snap){const e=E(),amps=snap.L.filter(x=>/PA:amp/.test(x.d.id)),fx=snap.L.filter(x=>x.d.id.startsWith('FIRE:')),pa=snap.L.filter(x=>/PA:(ctl|ps|bgm)/.test(x.d.id));
+ const zst=z=>{if(e.fire){const m=z.match(/F(\d+)/),f=m?+m[1]:0;if(f===e.fire.f)return['busy','Evacuation message'];if(Math.abs(f-e.fire.f)===1)return['warn','Alert message'];if(!m)return['warn','Alert message']}return['ok',z.includes('Corridors')?'Idle · paging ready':'Background music']};
+ return`${e.fire?`<div class="efire-b"><b>FIRE ALARM · FLOOR ${e.fire.f}</b><span>Activated ${hm(e.fire.t)} · the fire alarm panel remains the life-safety system; GRMS and PA are following its signals</span><button type="button" class="rb" data-es="fire">Reset fire alarm</button></div>`:''}
+ <div class="eg2"><section class="card"><div class="eh"><h2>Fire alarm monitoring</h2><p class="emut">High-level interface to the fire alarm panel · monitoring and cause and effect only</p></div>${devTable(fx)}
+ <h3 class="eh3">Cause and effect on activation</h3><ul class="ece"><li>Floor lighting to 100% in every suite on the floor</li><li>Curtains and blackouts open</li><li>TVs and bedside iPads show the evacuation message</li><li>Music and TV audio muted</li><li>PA plays the evacuation message on the floor, alert message on the floors above and below</li><li>Door locks released per the hotel fire strategy (door lock system)</li><li>Reception, security and IOC alerted</li></ul></section>
+ <section class="card"><div class="eh"><h2>PA / voice alarm</h2><p class="emut">${amps.filter(x=>x.st.s==='ok').length} of ${amps.length} amplifiers healthy · ${PAZ.length} zones</p></div>${devTable(amps.concat(pa))}
+ <h3 class="eh3">Zones</h3><div class="etw"><table class="tbl etb"><thead><tr><th>Zone</th><th>Status</th><th>Now playing</th></tr></thead><tbody>${PAZ.map(([z])=>{const[s,t]=zst(z);return`<tr class="es-${s}"><td>${esc(z)}</td><td class="nowrap">${dot(s)} ${s==='busy'?'Live':SL[s]==='Warning'?'Alert':'Normal'}</td><td>${t}</td></tr>`}).join('')}</tbody></table></div></section></div>`}
+function srvTab(snap){const e=E(),busy=e.fire||Object.keys(e.sw).length?1:0;
+ const M2=[['CPU',(14+rr('c'+Math.floor(Date.now()/6e4),9)+busy*11)+'%'],['Memory','41%'],['Disk','37% of 3.8 TB'],['Uptime','63 days'],['RAID','Healthy · 2 of 2 disks'],['UPS','On mains · 100% battery'],['Last config backup','Today 03:00'],['NTP','Synchronised']];
+ return`<div class="ekp2">${M2.map(([l,v])=>`<div class="kpi"><b class="ekv">${v}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="eg2"><section class="card"><div class="eh"><h2>Servers and operator PCs</h2><p class="emut">Physical head-end server on site · not a virtual machine</p></div>${devTable(snap.L.filter(x=>x.d.id.startsWith('SRV:')))}</section>
+ <section class="card"><div class="eh"><h2>Integrations</h2><p class="emut">Also on the reception Systems card, with the Opera bypass</p></div>${devTable(snap.L.filter(x=>x.d.id.startsWith('INT:')))}</section></div>`}
+function mntTab(snap){const e=E();
+ const PM=[['Fan coil filters, floors 20–25','Climate','Monthly',-2,'Overdue'],['Fan coil filters, floors 26–31','Climate','Monthly',5,'Scheduled'],['Lock batteries below 30%','Door locks','Monthly',3,'Scheduled'],['Occupancy sensor walk test, 10% sample','Sensors','Quarterly',12,'Scheduled'],['Processor and panel firmware review','Control','Quarterly',18,'Scheduled'],['PA amplifier and speaker line test','PA','Quarterly',9,'Scheduled'],['Fire cause and effect test with fire contractor','Fire alarm','Annual',41,'Scheduled'],['Head-end backup restore test','Servers','Quarterly',26,'Scheduled'],['DALI emergency and lamp audit','Lighting','Half-yearly',33,'Scheduled']];
+ const cnt={};snap.L.forEach(({d})=>{if(d.b)return;const m=model(d);cnt[m]=(cnt[m]||0)+1});
+ const SP=Object.entries(cnt).filter(([m])=>!/DALI-2 LED|fan coil|iPad/.test(m)).map(([m,n])=>{const need=Math.ceil(n*.05),have=e.stock[m]!=null?e.stock[m]:need+(rr(m,3)===0?-1:rr(m,3));return{m,n,need,have}});
+ const outd=snap.L.filter(x=>fwOld(x.d)).length;
+ return`<div class="eg2"><section class="card"><div class="eh"><h2>Preventive maintenance</h2></div><div class="etw"><table class="tbl etb"><thead><tr><th>Task</th><th>System</th><th>Frequency</th><th>Due</th><th>Status</th></tr></thead><tbody>${PM.map(([t,s,f,d,st])=>`<tr><td>${t}</td><td>${s}</td><td>${f}</td><td>${day(d)}</td><td><span class="ems ${st==='Overdue'?'bad':'on'}">${st}</span></td></tr>`).join('')}</tbody></table></div></section>
+ <section class="card"><div class="eh"><h2>24-hour controller swaps</h2><p class="emut">RWS requires a faulty controller to be replaced within 24 hours from site spares</p></div>${e.swaps.length?`<div class="etw"><table class="tbl etb"><thead><tr><th>Suite</th><th>Device</th><th>Raised</th><th>Status</th></tr></thead><tbody>${e.swaps.slice().reverse().map(w=>{const left=w.start+864e5-Date.now();return`<tr><td>Suite ${w.no}</td><td>${esc(w.name)}</td><td>${hm(w.start)}</td><td>${w.done?`<span class="ems on">Swapped at ${hm(w.done)} · ${Math.max(1,Math.round((w.done-w.start)/6e4))} min</span>`:`<span class="ems bad">Open · ${Math.floor(left/36e5)} h ${Math.floor(left%36e5/6e4)} min left</span>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="emut">No swaps this week.</p>'}</section></div>
+ <div class="eg2"><section class="card"><div class="eh"><h2>Spares on site</h2><p class="emut">5% spare controllers and 5% of every other field device, pre-programmed by room type</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Model</th><th>Installed</th><th>Required (5%)</th><th>In stock</th><th>Status</th></tr></thead><tbody>${SP.map(x=>`<tr><td>${esc(x.m)}</td><td>${x.n}</td><td>${x.need}</td><td>${x.have}</td><td><span class="ems ${x.have>=x.need?'on':'bad'}">${x.have>=x.need?'OK':'Reorder '+(x.need-x.have)}</span></td></tr>`).join('')}</tbody></table></div></section>
+ <section class="card"><div class="eh"><h2>Firmware</h2><p class="emut">${outd?outd+' devices have an update available':'All devices on the approved version'}${e.fwWin&&outd?' · update scheduled '+e.fwWin:''}</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Model</th><th>Installed</th><th>Approved</th><th>Behind</th></tr></thead><tbody>${Object.entries(FW).map(([m,v])=>{const b=snap.L.filter(x=>model(x.d)===m&&fwOld(x.d)).length;return`<tr><td>${esc(m)}</td><td class="emono">${b?v[0]+' / '+v[1]:v[1]}</td><td class="emono">${v[1]}</td><td>${b?`<span class="eold">${b}</span>`:'0'}</td></tr>`}).join('')}</tbody></table></div>
+ ${outd?`<div class="esr"><button type="button" class="rb" data-ea="fwwin">Schedule tonight 02:00–04:00</button><button type="button" class="rb" data-ea="fwnow">${e.fwRun&&e.fwRun>Date.now()?'Updating…':'Update now'}</button></div>`:''}</section></div>`}
+
+/* ---------- render ---------- */
+function render(){const box=$('engBody');if(!box||document.body.dataset.v!=='engineering')return;const ae=document.activeElement;if(ae&&ae.tagName==='SELECT'&&box.contains(ae))return;
+ const snap=snapshot(),al=alarms(snap);
+ $('ekpi').innerHTML=kpis(snap,al);
+ $('etabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-et="${k}" class="${tab===k?'on':''}">${n}${k==='alm'&&al.length?` <em>${al.length}</em>`:''}</button>`).join('');
+ const fire=E().fire;
+ box.innerHTML=`${msg?`<div class="emsg">${esc(msg)}</div>`:''}${fire&&tab!=='pf'?`<div class="efire-b"><b>FIRE ALARM · FLOOR ${fire.f}</b><span>Activated ${hm(fire.t)} · cause and effect running</span><button type="button" class="rb" data-et="pf">Open fire alarm</button></div>`:''}`+
+  ({ov:()=>ov(snap,al),map:()=>mapTab(snap),net:()=>netTab(snap),light:()=>lightTab(snap),clim:()=>climTab(snap),sl:()=>slTab(snap),av:()=>avTab(snap),pf:()=>pfTab(snap),srv:()=>srvTab(snap),alm:()=>`<section class="card"><div class="eh"><h2>All alarms</h2><p class="emut">Critical first · acknowledge, assign an engineer or raise a GSMS ticket</p></div>${almTable(al)}</section>`,mnt:()=>mntTab(snap)}[tab])()}
+window.renderEng=render;
+
+/* ---------- actions ---------- */
+const findDev=id=>{for(const q of hotel())if(id.startsWith(q.no+':'))return suiteDevs(q).find(d=>d.id===id);return bldDevs().find(d=>d.id===id)};
+const done=(t,room)=>{if(t)A.log(room||'ENG',t);A.save();A.renderAll()};
+const say=t=>{msg=t;render();clearTimeout(say.k);say.k=setTimeout(()=>{msg='';render()},6000)};
+function engineer(){const st=(S().staff||[]).filter(x=>x.role==='mt');const on=st.find(x=>A.onShift&&A.onShift(x))||st[rr(Date.now(),Math.max(1,st.length))];return on?on.name:'Duty engineer'}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='esF')simF=+t.value;if(t.id==='esN')simNo=+t.value;if(t.id==='esFire')fireF=+t.value;if(/^es(F|N|Fire)$/.test(t.id))render()});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-et],[data-ea],[data-es]');if(!b||!b.closest('#v-eng'))return;const e=E();
+ if(b.dataset.et){tab=b.dataset.et;msg='';render();window.scrollTo({top:0,behavior:'smooth'});return}
+ const a=b.dataset.ea,id=b.dataset.id;
+ if(a==='open'){selNo=+b.dataset.no;tab='map';msg='';render();return}
+ if(a==='ping'){const d=findDev(id),st=stat(d);return say(st.s==='off'?`Ping ${d.name}${d.no?' · suite '+d.no:''}: request timed out (4 of 4 lost)`:`Ping ${d.name}${d.no?' · suite '+d.no:''}: reply from ${addr(d)} in ${1+rr(id+Date.now(),4)} ms`)}
+ if(a==='reboot'||a==='reload'){const d=findDev(id),isP=d.m==='proc'||d.m==='procv';e.act[id]=Date.now()+4000;A.save();render();say(`${a==='reload'?'Reloading the program on':'Restarting'} ${d.name}${d.no?' · suite '+d.no:''}…`);
+  setTimeout(()=>{const E2=E();delete E2.act[id];const was=E2.f[id]&&E2.f[id].s==='off'||isP&&E2.proc[d.no];if(E2.f[id]&&E2.f[id].s==='off')delete E2.f[id];if(isP&&E2.proc[d.no]){delete E2.proc[d.no];const w=E2.swaps.find(x=>x.no===d.no&&!x.done);if(w)w.done=Date.now()}
+   if(d.id.startsWith('NET:F')&&E2.sw[d.f])delete E2.sw[d.f];
+   done(`Engineering ${a==='reload'?'reloaded the program on':'restarted'} ${d.name}${was?' · back online':''}`,d.no||'ENG');say(`${d.name}${d.no?' · suite '+d.no:''} ${was?'is back online':'restarted, online'}.`)},4000);return}
+ if(a==='swap'){const d=findDev(id),m=model(d);const cnt=all().filter(x=>!x.b&&model(x)===m).length,need=Math.ceil(cnt*.05);e.stock[m]=(e.stock[m]!=null?e.stock[m]:need)-1;delete e.f[id];
+  let w=e.swaps.find(x=>x.no===d.no&&!x.done);if(!w){w={no:d.no,name:d.name,start:Date.now()-6e4*(15+rr(id,40))};e.swaps.push(w)}w.done=Date.now();w.name=d.name;if((d.m==='proc'||d.m==='procv'))delete e.proc[d.no];
+  done(`Engineering swapped in a pre-programmed spare ${d.name} · suite ${d.no} restored from the head-end`,d.no);return say(`Spare ${d.name} installed in suite ${d.no}; program and settings restored from the head-end.`)}
+ if(a==='resolve'){const d=findDev(id);delete e.f[id];done(`Engineering fixed: ${d.name}${d.no?' · suite '+d.no:''}`,d.no||'ENG');return}
+ if(a==='ack'){(e.am[id]=e.am[id]||{}).ack=true;done('Engineering acknowledged alarm '+id);return}
+ if(a==='assign'){const m=e.am[id]=e.am[id]||{};m.ack=true;m.who=engineer();done(`Alarm ${id} assigned to ${m.who}`);return}
+ if(a==='gsms'){const m=e.am[id]=e.am[id]||{};m.ack=true;S().gsmsN=(S().gsmsN||48210)+1;m.g=S().gsmsN;done(`GSMS ticket ${m.g} raised from engineering: ${id}`);return}
+ if(a==='tvall'){const ids=Object.keys(e.f).filter(k=>/:tv\d$/.test(k)&&e.f[k].s==='off');ids.forEach(k=>e.act[k]=Date.now()+4000);A.save();render();say(`Restarting ${ids.length} offline TVs…`);setTimeout(()=>{const E2=E();ids.forEach(k=>{delete E2.act[k];delete E2.f[k]});done(`Engineering restarted ${ids.length} TVs · back online`);say(`${ids.length} TVs back online.`)},4000);return}
+ if(a==='fwwin'){e.fwWin='tonight 02:00–04:00';done('Firmware update scheduled tonight 02:00–04:00');return}
+ if(a==='fwnow'){e.fwRun=Date.now()+6000;A.save();render();say('Updating firmware in batches of 10 rooms…');setTimeout(()=>{const E2=E();E2.fw=true;E2.fwWin=null;E2.fwRun=0;Object.keys(E2.f).forEach(k=>{if(/firmware/i.test(E2.f[k].why))delete E2.f[k]});done('Firmware updated on all devices');say('Firmware updated on every device.')},6000);return}
+ const s=b.dataset.es;if(!s)return;const now=Date.now(),R=A.R();
+ if(s==='sw'){if(e.sw[simF]){delete e.sw[simF];done(`Floor switch F${simF} restored · floor ${simF} back online`,'F'+simF)}else{e.sw[simF]=now;A.notify('F'+simF,'fault',`Floor switch F${simF} down · suites on floor ${simF} unreachable`);done(`Floor switch F${simF} down`,'F'+simF)}return}
+ if(s==='proc'){if(e.proc[simNo]){delete e.proc[simNo];const w=e.swaps.find(x=>x.no===simNo&&!x.done);if(w)w.done=now;done(`Room processor back online · suite ${simNo}`,simNo)}else{e.proc[simNo]=now;e.swaps.push({no:simNo,name:'Room processor',start:now});A.notify(simNo,'fault','Room processor offline · 24-hour swap started');done('Room processor offline',simNo)}return}
+ if(s==='tv'){e.f[simNo+':tv1']={s:'off',why:'TV not responding to network ping',t:now};A.notify(simNo,'fault','Living room TV offline');done('Living room TV offline',simNo);return}
+ if(s==='sens'){e.f[simNo+':sens2']={s:'off',why:'Occupancy sensor not responding · room held as occupied',t:now};A.notify(simNo,'fault','Bedroom occupancy sensor failure');done('Bedroom occupancy sensor failure',simNo);return}
+ if(s==='lock'){e.f[simNo+':lock']={s:'warn',why:'Lock battery 8% · replace within 7 days',t:now};A.notify(simNo,'fault','Door lock battery 8%');done('Door lock battery 8%',simNo);return}
+ if(s==='pa'){e.f['PA:amp2']={s:'off',why:'Amplifier 2 offline · corridor zones moved to the standby amplifier',t:now};A.notify('PA','fault','PA amplifier 2 offline');done('PA amplifier 2 offline','PA');return}
+ if(s==='fw'){e.fw=null;done('Firmware updates available');tab='mnt';render();return}
+ if(s==='fire'){if(e.fire){const f=e.fire.f;e.fire=null;if(f===28&&R.msg&&/Fire alarm/.test(R.msg))R.msg=null;A.notify('F'+f,'info',`Fire alarm on floor ${f} reset at the panel`);done(`Fire alarm reset · floor ${f}`,'F'+f)}
+  else{e.fire={f:fireF,t:now};A.notify('F'+fireF,'emergency',`FIRE ALARM floor ${fireF} · evacuation message on the floor`);
+   if(fireF===28){A.ZONES.forEach(([k])=>R.l[k]=100);R.scene='custom';R.sheer=100;R.black=100;R.shade=100;R.music=false;R.tv=true;R.msg='Fire alarm on this floor. Please leave the suite now by the nearest staircase. Do not use the lifts.';R.msgAt=A.now?A.now():'';R.msgRead=null}
+   done(`FIRE ALARM floor ${fireF} · lights 100%, curtains open, evacuation message on TVs and iPads, PA evacuation`,'F'+fireF);tab='pf'}render();return}
+ if(s==='restore'){Object.assign(e,{f:seed(),sw:{},proc:{},fire:null,am:{},act:{},fw:null,fwWin:null,stock:{}});e.swaps.forEach(w=>{if(!w.done)w.done=now});if(R.msg&&/Fire alarm/.test(R.msg))R.msg=null;done('Engineering simulations cleared');say('Everything restored to normal.');return}});
+setInterval(()=>{if(document.body.dataset.v==='engineering'&&document.visibilityState==='visible')render()},5000);
+window.addEventListener('hashchange',()=>setTimeout(render,0));render();
+})();
 
 </script>
 </body>
