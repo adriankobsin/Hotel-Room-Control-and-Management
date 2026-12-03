@@ -608,6 +608,26 @@ body[data-v=engineering] #v-eng{display:block}
 .erpg{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:16px;align-items:start}.erb{position:sticky;top:12px}.erb h2{margin:0 0 4px}.erb .esr{margin:6px 0 0}.erbtn{display:grid!important;gap:8px}.erbtn .rb{width:100%}
 .ecnt{font-style:normal;font-size:11.5px;opacity:.7;margin-left:2px}
 @media(max-width:900px){.erpg{grid-template-columns:minmax(0,1fr)}.erb{position:static}.er3{grid-template-columns:1fr 1fr}.einp{min-width:0}}
+.hwrap{overflow-x:auto}.hsvg{display:block;width:100%;min-width:900px;height:auto;font-family:inherit}
+.hband{fill:#f3f6f9}.hband.b2{fill:#eef2f6}.hband.b3{fill:#f6f4ef}.hzl{font-size:11px;letter-spacing:.12em;fill:#8a929c;font-weight:600}
+.hp{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.hp.chs{stroke:#2f7de1}.hp.chr{stroke:#e0734a}.hp.cws{stroke:#18a39a}.hp.cwr{stroke:#d99a1e}.hp.dec{stroke-dasharray:3 4;stroke-width:5}
+.hf{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 12;opacity:0;stroke-linecap:round}.hf.on{opacity:.85;animation:hvf 1.1s linear infinite}@keyframes hvf{to{stroke-dashoffset:-18}}
+.hlink{stroke:#9aa5b1;stroke-width:3;stroke-dasharray:4 8;fill:none}.hlink.on{stroke:#0a7d6f;animation:hvf .9s linear infinite}
+.heq{cursor:pointer;outline:none}.heq:focus-visible rect,.heq:focus-visible circle{stroke:#14181d;stroke-width:3}
+.hct{fill:#dfe6ec;stroke:#7d8a96;stroke-width:1.5}.hfill{stroke:#a9b4be;stroke-width:1.5}.hch,.hun{fill:#fff;stroke:#9aa5b1;stroke-width:1.5}.hsep{stroke:#d3d8de}
+.hpm{fill:#fff;stroke:#7d8a96;stroke-width:2}.hpa{fill:#9aa5b1}.hcoil{fill:none;stroke:#2f7de1;stroke-width:2}
+.hfc{fill:#fff;stroke:#7d8a96;stroke-width:1.5}.hbl path{fill:#9aa5b1}.hfan.on .hbl{animation:spin var(--sp,1s) linear infinite}.hfan .hbl{transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}
+.heq.run .hch,.heq.run .hun,.heq.run .hpm,.heq.run .hct{stroke:#22a35a}.heq.run .hbl path,.heq.run .hpa{fill:#22a35a}
+.heq.flt .hch,.heq.flt .hun,.heq.flt .hpm,.heq.flt .hct{stroke:#e3405f;fill:#fff1f3}.heq.flt .hbl path,.heq.flt .hpa{fill:#e3405f}
+.heq.sel .hch,.heq.sel .hun,.heq.sel .hpm,.heq.sel .hct,.heq.sel .hfc{stroke:#14181d;stroke-width:3}
+.hdot{fill:#9aa5b1}.heq.run .hdot{fill:#22a35a}.heq.flt .hdot{fill:#e3405f}
+.hsvg text{font-size:11.5px;fill:#2b333c}.hsvg .hn{font-weight:600;font-size:13px}.hsvg .hs{font-size:11px;fill:#6b7480}.hsvg .hv{font-size:11.5px;fill:#14181d;font-variant-numeric:tabular-nums}.hsvg .c{text-anchor:middle}.hsvg .r{text-anchor:end}
+.hsvg .hst{font-size:11px;font-weight:600;fill:#6b7480}.heq.run .hst{fill:#1f8f5a}.heq.flt .hst{fill:#b0213e}.hsvg .b{fill:#2f7de1}.hsvg .o{fill:#c0582f}.hsvg .t{fill:#14857e}.hsvg .v{writing-mode:vertical-rl}
+.hib{fill:#fff;stroke:#c9b892}.hstale rect{fill:#7a5200;opacity:.92}.hstale .w{fill:#fff}
+.hk{display:inline-block;width:18px;height:5px;border-radius:3px;vertical-align:2px;margin-right:3px}.hk.b{background:#2f7de1}.hk.o{background:#e0734a}.hk.t{background:#18a39a}.hk.a{background:#d99a1e}
+.hsw{display:flex;gap:10px;align-items:flex-start;border:1px solid #d9dee4;border-radius:12px;padding:10px 12px;margin:4px 0 10px;cursor:pointer}.hsw input{width:22px;height:22px;margin-top:2px}.hsw small{display:block;color:var(--mute);font-size:12.5px}
+.hspr{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}.hspr span{flex:1;min-width:180px;font-size:13.5px}.hspr b{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}.hspr .rb{min-width:44px;min-height:40px}
+@media(prefers-reduced-motion:reduce){.hf.on,.hlink.on,.hfan.on .hbl{animation:none}}
 @media print{body.eprint *{visibility:hidden!important}body.eprint #emrep,body.eprint #emrep *{visibility:visible!important}body.eprint #emrep{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}body.eprint #emrep .eact{display:none}}
 @media(max-width:1100px){.etiles{grid-template-columns:repeat(2,minmax(0,1fr))}.eg2{grid-template-columns:minmax(0,1fr)}}
 .ealist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -2035,7 +2055,7 @@ const M={
  ap:['Wi-Fi access point','In-suite access point','PoE','net','ip']};
 const FW={'Crestron DIN-AP4':['2.8001.00115','2.8001.00121'],'Crestron CP4N':['2.8001.00115','2.8001.00121'],'Crestron TSW-1070':['3.002.1061','3.002.1061'],'Crestron Horizon HZ2':['1.4.2','1.4.2'],'Crestron CHV-TSTAT-FCU-PIR':['2.1.0','2.2.0'],'Crestron GLS-ODT-C-CN':['1.0.6','1.0.6'],'Crestron DIN-DALI-2':['1.3.8','1.3.9'],'Hospitality TV':['T-HKMLAKUC 1460','T-HKMLAKUC 1472'],'IPTV set-top box':['5.4.2','5.4.2'],'Crestron NAX amplifier':['1.6.0012','1.6.0012'],'In-suite access point':['7.2.1','7.2.1'],'Online RFID / BLE lock':['4.18','4.18'],'iPad · Room Control':['iPadOS 26.1','iPadOS 26.1'],'Screen casting player':['2.9','2.9']};
 const CATS=[['net','Network'],['ctl','Control & touch'],['light','Lighting & shades'],['clim','Climate'],['sens','Occupancy sensors'],['lock','Door locks'],['av','TV & entertainment'],['pa','PA system'],['fire','Fire alarm'],['em','Emergency lighting'],['srv','Servers & integrations']];
-const TABS=[['ov','Overview'],['map','Tower map'],['net','Network'],['light','Lighting'],['clim','Climate'],['sl','Sensors & locks'],['av','TV & entertainment'],['pf','PA & fire alarm'],['em','Emergency lighting'],['srv','Servers'],['alm','Alarms'],['mnt','Maintenance'],['stk','Spares & stock'],['rpt','Reports']];
+const TABS=[['ov','Overview'],['map','Tower map'],['net','Network'],['light','Lighting'],['clim','Climate'],['hvac','HVAC & BMS'],['sl','Sensors & locks'],['av','TV & entertainment'],['pf','PA & fire alarm'],['em','Emergency lighting'],['srv','Servers'],['alm','Alarms'],['mnt','Maintenance'],['stk','Spares & stock'],['rpt','Reports']];
 let tab='ov',selNo=2808,msg='',simF=31,simNo=2603,fireF=28;
 
 function seed(){const t=m=>Date.now()-m*6e4,F={};
@@ -2075,6 +2095,7 @@ function bldDevs(){const L=[],add=(id,name,model,cat,loc,f)=>L.push({id,name,mod
  add('PA:ctl','PA / VA controller','Voice alarm controller (EN 54-16)','pa','Fire control room');
  for(let i=1;i<=6;i++)add('PA:amp'+i,'PA amplifier '+i,'4-channel 500 W amplifier','pa','Fire control room');
  add('PA:ps1','Paging station · front desk','Paging microphone','pa','Reception');add('PA:ps2','Paging station · security','Paging microphone','pa','Security room');add('PA:bgm','Background music source','Music streamer','pa','IT room');
+ hvDevs(add);
  add('FIRE:panel','Fire alarm panel (FACP)','Addressable panel · 6 loops','fire','Fire control room');add('FIRE:rep','Repeater panel · front desk','Repeater','fire','Reception');add('FIRE:if','GRMS fire interface','High-level interface, monitoring only','fire','Fire control room');
  for(let l=1;l<=6;l++)add('FIRE:L'+l,'Detection loop '+l,'Addressable loop · floors '+(20+(l-1)*3)+'–'+(22+(l-1)*3),'fire','Fire control room');
  const EMM='LED emergency luminaire · 3 h · DALI-2',EMX='LED exit sign · 3 h · DALI-2',EML='Low-level exit sign · 3 h · DALI-2',EMG='DALI-2 emergency gateway (IEC 62386-202)';
@@ -2115,7 +2136,7 @@ let CACHE=null;
 function all(){const L=[];hotel().forEach(q=>suiteDevs(q).forEach(d=>L.push(d)));bldDevs().forEach(d=>L.push(d));return L}
 function snapshot(){const L=all().map(d=>({d,st:stat(d)}));const by={};CATS.forEach(([k])=>by[k]={ok:0,warn:0,off:0,n:0});
  L.forEach(({d,st})=>{const b=by[cat(d)];b.n++;b[st.s==='busy'?'warn':st.s]++});return{L,by}}
-const addr=d=>{if(d.b&&isFit(d))return'DALI-2 · gateway '+(d.f?Math.floor((d.f-20)/3)+1:7)+' · address '+(rr(d.id,63)+1);if(d.b)return d.id.startsWith('INT:')?'API':'10.100.'+(d.f||0)+'.'+(rr(d.id,200)+10);const t=M[d.m][4];if(t==='ip')return`10.${110+['ctl','clim','sens','light','lock','av','net'].indexOf(M[d.m][3])}.${d.f}.${(d.no%100)*20+rr(d.id,18)+1}`;if(t==='dali')return'DALI '+(rr(d.id,60)+1);return'Cresnet '+(rr(d.id,200)+16).toString(16).toUpperCase()};
+const addr=d=>{if(d.b&&d.id.startsWith('HV:'))return'BACnet/IP · device '+(3000+rr(d.id,900));if(d.b&&isFit(d))return'DALI-2 · gateway '+(d.f?Math.floor((d.f-20)/3)+1:7)+' · address '+(rr(d.id,63)+1);if(d.b)return d.id.startsWith('INT:')?'API':'10.100.'+(d.f||0)+'.'+(rr(d.id,200)+10);const t=M[d.m][4];if(t==='ip')return`10.${110+['ctl','clim','sens','light','lock','av','net'].indexOf(M[d.m][3])}.${d.f}.${(d.no%100)*20+rr(d.id,18)+1}`;if(t==='dali')return'DALI '+(rr(d.id,60)+1);return'Cresnet '+(rr(d.id,200)+16).toString(16).toUpperCase()};
 const mac=d=>{const h=H(d.id).toString(16).padStart(8,'0');return'00:10:7F:'+h.slice(0,2)+':'+h.slice(2,4)+':'+h.slice(4,6)};
 const model=d=>d.b?d.model:M[d.m][1];
 const fwOf=d=>{const v=FW[model(d)];if(!v)return'—';const e=E();return!e.fw&&v[0]!==v[1]&&rr(d.id,6)===0?v[0]:v[1]};
@@ -2140,7 +2161,7 @@ const almTable=(l,max)=>l.length?`<ul class="ealist">${almRows(l,max)}</ul>`:'<p
 
 /* ---------- device table ---------- */
 function devTable(rows,opts){opts=opts||{};if(!rows.length)return'<p class="emut">Nothing to show.</p>';
- return`<div class="etw"><table class="tbl etb"><thead><tr><th>Device</th><th>Status</th><th>Address · firmware</th><th></th></tr></thead><tbody>${rows.map(({d,st})=>{const ip=d.b?!d.id.startsWith('INT:')&&!isFit(d):M[d.m][4]==='ip',isP=d.m==='proc'||d.m==='procv',fault=E().f[d.id]||isP&&E().proc[d.no];
+ return`<div class="etw"><table class="tbl etb"><thead><tr><th>Device</th><th>Status</th><th>Address · firmware</th><th></th></tr></thead><tbody>${rows.map(({d,st})=>{const ip=d.b?!d.id.startsWith('INT:')&&!isFit(d)&&!d.id.startsWith('HV:'):M[d.m][4]==='ip',isP=d.m==='proc'||d.m==='procv',fault=E().f[d.id]||isP&&E().proc[d.no];
  return`<tr class="es-${st.s}"><td><b>${esc(d.name)}</b><small>${d.b?esc(d.loc):(opts.suite?'':`<button type="button" class="elink" data-ea="open" data-no="${d.no}">Suite ${d.no}</button> · `)+esc(d.loc)} · ${esc(model(d))}</small></td>
  <td><span class="nowrap">${dot(st.s)} ${SL[st.s]}</span>${st.why?`<small>${esc(st.why)}${st.t?' · '+ago(st.t):''}</small>`:''}</td>
  <td class="emono">${esc(addr(d))}${ip&&!d.id.startsWith('INT:')?`<small>${mac(d)}</small>`:''}<small class="${fwOld(d)?'eold':''}">${esc(fwOf(d))}${fwOld(d)?' · update available':''}</small></td>
@@ -2181,7 +2202,7 @@ function lightTab(snap){const fl=[...new Set(hotel().map(q=>q.f))].sort((a,b)=>b
  <section class="card"><div class="eh"><h2>Lighting faults</h2></div>${devTable(issues(snap,d=>!d.b&&M[d.m][3]==='light'))}</section></div>`}
 function climTab(snap){const H2=hotel(),dev=H2.map(q=>{const r=A.roomFor?A.roomFor(q.no):null;return{q,act:r?r.act:q.set,d:r?+(r.act-q.set).toFixed(1):0}}).filter(x=>x.q.st==='occ'&&Math.abs(x.d)>1).slice(0,12);
  const fc=snap.L.filter(x=>x.d.m==='fcu'),run=fc.filter(x=>x.st.s==='ok').length;
- return`<div class="ekp2"><div class="kpi"><b>${run} / ${fc.length}</b><span>Fan coils online</span></div><div class="kpi"><b>${snap.L.filter(x=>x.d.m==='tstat'&&x.st.s==='ok').length} / ${snap.L.filter(x=>x.d.m==='tstat').length}</b><span>Thermostats online</span></div><div class="kpi"><b>${dev.length}</b><span>Rooms more than 1 °C off setpoint</span></div><div class="kpi"><b>${Object.values(E().f).filter(f=>/Filter/.test(f.why)).length}</b><span>Filters due</span></div></div>
+ return`<div class="emsg" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><span>Central plant, air handling units and fresh air units are monitored from the BMS.</span><button type="button" class="rb" data-et="hvac">Open the live HVAC diagram</button></div><div class="ekp2"><div class="kpi"><b>${run} / ${fc.length}</b><span>Fan coils online</span></div><div class="kpi"><b>${snap.L.filter(x=>x.d.m==='tstat'&&x.st.s==='ok').length} / ${snap.L.filter(x=>x.d.m==='tstat').length}</b><span>Thermostats online</span></div><div class="kpi"><b>${dev.length}</b><span>Rooms more than 1 °C off setpoint</span></div><div class="kpi"><b>${Object.values(E().f).filter(f=>/Filter/.test(f.why)).length}</b><span>Filters due</span></div></div>
  <div class="eg2"><section class="card"><div class="eh"><h2>Climate faults</h2></div>${devTable(issues(snap,d=>!d.b&&M[d.m][3]==='clim'))}</section>
  <section class="card"><div class="eh"><h2>Temperature deviation</h2><p class="emut">Occupied suites more than 1 °C from setpoint (RWS ±1 °C test)</p></div>${dev.length?`<div class="etw"><table class="tbl etb"><thead><tr><th>Suite</th><th>Setpoint</th><th>Room</th><th>Deviation</th></tr></thead><tbody>${dev.map(x=>`<tr><td><button type="button" class="elink" data-ea="open" data-no="${x.q.no}">Suite ${x.q.no}</button></td><td>${x.q.set.toFixed(1)}°</td><td>${x.act.toFixed(1)}°</td><td class="eold">${x.d>0?'+':''}${x.d}°</td></tr>`).join('')}</tbody></table></div>`:'<p class="emut">All occupied suites within 1 °C.</p>'}</section></div>`}
 function slTab(snap){const locks=snap.L.filter(x=>x.d.m==='lock').map(x=>{const f=E().f[x.d.id],b=f&&/battery/i.test(f.why)?+(f.why.match(/(\d+)%/)||[0,9])[1]:45+rr(x.d.id,55);return{...x,b}}).sort((a,b)=>a.b-b.b).slice(0,10);
@@ -2348,6 +2369,96 @@ function mntTab(snap){const p=pmStats();
  ${{wo:()=>`<section class="card"><div class="eh"><h2>Planned maintenance work orders</h2><p class="emut">Generated from the task schedule. Completing one signs it off and books the next one automatically.</p></div>${woList()}</section>`,cal:()=>`<section class="card"><div class="eh"><h2>Maintenance calendar · next 4 weeks</h2><p class="emut">Tap a job to open its work order</p></div>${calView()}</section>`,lib:()=>`<section class="card"><div class="eh"><h2>Task schedule</h2><p class="emut">Every planned task, how often it runs and whether it was done on time</p></div>${libView()}</section>`,sw:()=>swapsSpares(snap),fw:()=>fwView(snap)}[mt]()}`}
 
 /* ---------- render ---------- */
+/* ---------- HVAC and BMS ---------- */
+const HVM={CH:['Chiller','Water-cooled centrifugal chiller · 800 RT','Plant room B2'],CT:['Cooling tower','Induced-draught cooling tower · VSD fan','Roof'],CWP:['Condenser water pump','Condenser water pump · 37 kW','Plant room B2'],CHWP:['Primary chilled water pump','Primary chilled water pump · 30 kW','Plant room B2'],SCHWP:['Secondary chilled water pump','Secondary chilled water pump · VSD 45 kW','Plant room B2']};
+const HVU=[['PAU2','Primary air unit PAU-2','Fresh air to floors 29–37','Primary air unit (fresh air) · 18,500 m³/h','Roof plant'],['PAU1','Primary air unit PAU-1','Fresh air to floors 20–28','Primary air unit (fresh air) · 18,500 m³/h','Floor 19 plant'],['FCU','Guest floors · fan coil units','504 FCUs in 126 suites · GRMS control','EC fan coil units','Floors 20–37'],['AHU1','Air handling unit AHU-1','Lobby and Crockfords lounge','Air handling unit · 24,000 m³/h','Level 1 plant'],['AHU2','Air handling unit AHU-2','Restaurant','Air handling unit · 16,000 m³/h','Level 1 plant']];
+function hvDevs(add){[1,2,3].forEach(i=>Object.entries(HVM).forEach(([k,m])=>add('HV:'+k+i,m[0]+' '+k+'-'+i,m[1],'clim',m[2])));HVU.forEach(([k,n,,m,loc])=>{if(k!=='FCU')add('HV:'+k,n,m,'clim',loc)});add('HV:EF1','Exhaust fan EF-1 · toilet exhaust','Exhaust fan · VSD','clim','Roof');add('HV:EF2','Exhaust fan EF-2 · kitchen exhaust','Exhaust fan · VSD','clim','Roof')}
+function HV(){const e=E();if(!e.hv)e.hv={w:false,sp:{chw:6.5,PAU1:13,PAU2:13,AHU1:16,AHU2:16},man:{},trip:{},tt:0,sel:'CH1'};return e.hv}
+const nz=(k,a)=>Math.sin(Date.now()/7000+(H(k)%100)/7)*a;
+const f1=v=>v.toFixed(1),f0=v=>Math.round(v).toLocaleString('en-GB');
+function hvCalc(){const h=HV(),now=Date.now(),sy=S().sys||{},hr=new Date().getHours()+new Date().getMinutes()/60;
+ const oat=27+5*Math.max(0,Math.sin((hr-7)/12*Math.PI))+nz('oat',.3),rh=Math.round(88-(oat-27)*3.4+nz('rh',1));
+ const H2=hotel(),occ=H2.length?H2.filter(q=>q.st==='occ'||q.st==='arr').length/H2.length:.7;
+ const load=Math.max(500,880+70*(oat-27)+260*occ+nz('ld',18));
+ const avail=['CH1','CH2','CH3'].filter(k=>!h.trip[k]&&h.man[k]!==0),starting=now-h.tt<9000;
+ let run=avail.slice(0,2);if(starting&&h.trip.CH2&&run.includes('CH3'))run=run.filter(k=>k!=='CH3');
+ const cap=run.length*800,over=Math.max(0,load-cap),dT=Math.max(3.2,5.6-over/400+nz('dt',.15));
+ const chws=h.sp.chw+(cap?over/cap*5:9)+nz('chws',.06),chwr=chws+dT;
+ const ct1f=!!h.trip.CT1,cws=28.6+(cap?load/cap*.9:0)+(ct1f?1.3:0)+nz('cws',.08),cwr=cws+5.1+nz('cwr',.1);
+ const ctFan=Math.min(100,52+(oat-27)*7+(ct1f?18:0)+nz('ctf',1.5));
+ const sec=load*3.517/(4.19*dT),pri=run.length*121,dec=pri-sec;
+ const sp=Math.min(100,46+sec/250*45+nz('sp',1));
+ const V={oat,rh,load,run,cap,chws,chwr,dT,cws,cwr,ctFan,sec,pri,dec,sp,occ,starting,link:sy.bms!==false};
+ V.ch={};['CH1','CH2','CH3'].forEach(k=>{const on=run.includes(k);const rt=on?Math.min(800,load/run.length):0;V.ch[k]={on,rt,pct:on?Math.min(100,rt/8):0,kw:on?rt*.555+nz(k,4):0,st:h.trip[k]?'trip':on?'run':starting&&k==='CH3'&&h.trip.CH2?'start':h.man[k]===0?'off':'stby'}});
+ V.plantKw=Object.values(V.ch).reduce((s,c)=>s+c.kw,0)+run.length*(37+30)+2*45*Math.pow(sp/100,3)+run.length*18*Math.pow(ctFan/100,3);V.kwrt=V.plantKw/load;
+ V.u={};HVU.forEach(([k])=>{if(k==='FCU')return;const pau=/PAU/.test(k),blk=!!h.trip[k],on=h.man[k]!==0;
+  V.u[k]={on,blk,sat:on?h.sp[k]+(chws-h.sp.chw)*.4+nz(k+'s',.12):null,fan:on?(pau?(blk?93:68):k==='AHU1'?74:61)+nz(k+'f',1.2):0,valve:on?Math.min(100,(pau?55:42)+(oat-27)*6+nz(k+'v',2)):0,flow:on?(pau?(blk?15600:18500):k==='AHU1'?21800:14200)+nz(k+'q',150):0,dp:pau?(blk?385:140+nz(k+'d',6)):110+nz(k+'d',5),co2:pau?null:(k==='AHU1'?640:760)+nz(k+'c',25)}});
+ const occN=H2.filter(q=>q.st==='occ'||q.st==='arr').length,fr=Math.min(504,Math.round(occN*3.4+(H2.length-occN)*.5));
+ const r=A.R(),zc=r.zc||{};V.fcu={run:fr,avg:23.1+nz('fa',.15),r:zc};
+ V.ef={EF1:h.man.EF1!==0?68+nz('e1',1):0,EF2:h.man.EF2!==0?(new Date().getHours()>=10&&new Date().getHours()<23?82:35)+nz('e2',1):0};
+ return V}
+let hvFrozen=null;
+function hvVals(){const V=hvCalc();if(!V.link){if(!hvFrozen)hvFrozen=V;return Object.assign({},hvFrozen,{link:false})}hvFrozen=null;return V}
+function hvSVG(){const T=(x,y,t,c,k)=>`<text x="${x}" y="${y}" class="${c||''}" ${k?`data-v="${k}"`:''}>${t}</text>`;
+ const P=(d,c,f)=>`<path d="${d}" class="hp ${c}"/><path d="${d}" class="hf" data-f="${f}"/>`;
+ const fan=(cx,cy,r,k)=>`<g class="hfan" data-fan="${k}" transform="translate(${cx} ${cy})"><circle r="${r}" class="hfc"/><g class="hbl"><path d="M0 0 L${-r*.3} ${-r*.85} A${r*.85} ${r*.85} 0 0 1 ${r*.3} ${-r*.85}Z"/><path d="M0 0 L${-r*.3} ${-r*.85} A${r*.85} ${r*.85} 0 0 1 ${r*.3} ${-r*.85}Z" transform="rotate(120)"/><path d="M0 0 L${-r*.3} ${-r*.85} A${r*.85} ${r*.85} 0 0 1 ${r*.3} ${-r*.85}Z" transform="rotate(240)"/></g></g>`;
+ const pump=(cx,cy,k,lab,lx)=>`<g class="heq" data-hv="${k}" tabindex="0" role="button" aria-label="${lab}"><circle cx="${cx}" cy="${cy}" r="12" class="hpm"/><path d="M${cx-6} ${cy+5} L${cx} ${cy-7} L${cx+6} ${cy+5}Z" class="hpa"/>${T(cx+(lx||16),cy+4,lab,'hs')}</g>`;
+ let s=`<svg viewBox="0 0 1200 640" class="hsvg" role="img" aria-label="Live HVAC schematic">
+ <rect x="0" y="0" width="1200" height="132" class="hband"/><rect x="0" y="136" width="760" height="370" class="hband b2"/><rect x="0" y="518" width="1200" height="122" class="hband b3"/>
+ ${T(12,16,'ROOF','hzl')}${T(12,500,'PLANT ROOM B2','hzl')}${T(772,16,'AIR SIDE','hzl')}${T(12,534,'BMS INTEGRATION','hzl')}`;
+ [0,1,2].forEach(i=>{const x=40+i*150;s+=P(`M${x+95} 118 V265`,'cwr','CT'+(i+1))+P(`M${x+25} 118 V253`,'cws','CT'+(i+1))+P(`M${x+95} 355 V400`,'chs','CH'+(i+1))+P(`M${x+25} 470 V355`,'chr','CH'+(i+1))});
+ s+=P('M135 185 H435','cwr','cw')+P('M65 160 H365','cws','cw');
+ s+=P('M135 400 H560','chs','pri')+P('M560 400 V380 H640 V400','chs','S1')+P('M560 400 H640','chs','S2')+P('M560 400 V420 H640 V400','chs','S3')+P('M640 400 H700 V44','chs','sec')+P('M500 400 V470','chs dec','dec')+P('M1170 44 V470 H65','chr','sec');
+ HVU.forEach(([k],i)=>{const y=34+i*80;s+=P(`M700 ${y+20} H790`,'chs','U'+k)+P(`M1090 ${y+44} H1170`,'chr','U'+k)});
+ [0,1,2].forEach(i=>{const x=40+i*150,k='CT'+(i+1);s+=`<g class="heq" data-hv="${k}" tabindex="0" role="button" aria-label="Cooling tower CT-${i+1}"><path d="M${x+10} 42 L${x+110} 42 L${x+120} 118 L${x} 118Z" class="hct"/><path d="M${x+14} 70 H${x+106} M${x+12} 84 H${x+108} M${x+10} 98 H${x+110}" class="hfill"/>${fan(x+60,28,15,k)}${T(x+60,64,'CT-'+(i+1),'hn c')}${T(x+60,112,'','hv c',k+'t')}</g>`});
+ s+=`<g class="heq" data-hv="EF1" tabindex="0" role="button" aria-label="Exhaust fan EF-1">${fan(530,52,20,'EF1')}${T(530,92,'EF-1 toilet','hs c')}${T(530,106,'','hv c','EF1t')}</g><g class="heq" data-hv="EF2" tabindex="0" role="button" aria-label="Exhaust fan EF-2">${fan(620,52,20,'EF2')}${T(620,92,'EF-2 kitchen','hs c')}${T(620,106,'','hv c','EF2t')}</g>`;
+ [0,1,2].forEach(i=>{const x=40+i*150;s+=pump(x+25,224,'CWP'+(i+1),'CWP-'+(i+1))+pump(x+25,436,'CHWP'+(i+1),'CHWP-'+(i+1));
+  s+=`<g class="heq" data-hv="CH${i+1}" tabindex="0" role="button" aria-label="Chiller CH-${i+1}"><rect x="${x}" y="265" width="120" height="90" rx="10" class="hch"/><line x1="${x}" y1="310" x2="${x+120}" y2="310" class="hsep"/>${T(x+8,281,'CH-'+(i+1),'hn')}${T(x+112,281,'','hst r','CH'+(i+1)+'s')}${T(x+8,300,'','hv','CH'+(i+1)+'a')}${T(x+8,327,'','hv','CH'+(i+1)+'b')}${T(x+8,345,'','hv','CH'+(i+1)+'c')}</g>`});
+ [1,2,3].forEach(i=>{s+=pump(600,360+i*20,'SCHWP'+i,'',0).replace('<text','<text style="display:none"')});
+ s+=T(560,366,'Secondary pumps','hs')+T(560,452,'','hv','spd')+T(494,438,'Decoupler','hs r')+T(494,452,'','hv r','dec')+T(722,120,'Supply riser','hs b v')+T(1150,120,'Return riser','hs o v');
+ HVU.forEach(([k,n,sub],i)=>{const y=34+i*80;s+=`<g class="heq" data-hv="${k}" tabindex="0" role="button" aria-label="${n}"><rect x="790" y="${y}" width="300" height="62" rx="10" class="hun"/><path d="M804 ${y+14} l8 8 l-8 8 l8 8 l-8 8" class="hcoil"/>${fan(838,y+31,13,k)}${T(862,y+20,n,'hn')}${T(862,y+35,sub,'hs')}${T(862,y+52,'','hv',k+'t')}<circle cx="1076" cy="${y+14}" r="5" class="hdot" data-d="${k}"/></g>`});
+ const B=[[40,'BMS head-end','BACnet/IP · 1,840 points'],[330,'GRMS BACnet gateway','Reads every point, writes only permitted ones'],[640,'Crestron room processors','126 suites · fan coils, setpoints, occupancy'],[930,'Engineering and reception','This dashboard · alarms to GSMS']];
+ B.forEach(([x,a,b],i)=>{s+=`<rect x="${x}" y="548" width="240" height="66" rx="12" class="hib"/>${T(x+14,572,a,'hn')}${T(x+14,590,b,'hs')}${i===1?T(x+14,606,'','hv','mode'):''}`;if(i<3)s+=`<path d="M${x+240} 581 H${x+290}" class="hlink" data-f="link"/>`});
+ s+=`<g class="hstale" data-v="stale"><rect x="360" y="230" width="480" height="70" rx="14"/>${T(600,262,'BMS link down','hn c w')}${T(600,284,'Showing the last values received · control disabled','hs c w')}</g></svg>`;return s}
+function hvTab(){const h=HV();const V=hvVals();
+ return`${!V.link?'<div class="efire-b" style="animation:none;background:#7a5200"><b>BMS LINK DOWN</b><span>The GRMS has lost the BACnet connection to the BMS. Values are frozen at the last reading and control is disabled. Reconnect from Reception › Systems, or press Restore below.</span></div>':''}
+ <div class="ekp2" id="hvk"></div>
+ <section class="card hcard"><div class="eh"><h2>Central chilled water plant and air side · live from the BMS</h2><p class="emut">Tap any chiller, tower, pump, air handling unit or fan for its live values and controls · sample data</p></div><div class="hwrap">${hvSVG()}</div>
+ <p class="emut elg"><span><i class="hk b"></i> Chilled water supply</span><span><i class="hk o"></i> Chilled water return</span><span><i class="hk t"></i> Condenser water from towers</span><span><i class="hk a"></i> Condenser water to towers</span><span>${dot('ok')} Running</span><span><i class="ed" style="background:#9aa5b1"></i> Standby or off</span><span>${dot('off')} Fault</span></p></section>
+ <div class="eg2"><section class="card" id="hvd"></section>
+ <section class="card"><div class="eh"><h2>BMS integration</h2><p class="emut">The GRMS reads the BMS over BACnet/IP. Control from the GRMS is only possible when the BMS owner allows it, and only for the points listed.</p></div>
+ <label class="hsw"><input type="checkbox" data-ea="hvw" ${h.w?'checked':''} ${V.link?'':'disabled'}> <span><b>Allow control from the GRMS</b><small>${h.w?'Monitor and control · start, stop and setpoints':'Monitor only · the BMS stays in charge'}</small></span></label>
+ <ul class="ece"><li>Read: chillers, towers, pumps, air handling units, exhaust fans, temperatures, flows, alarms</li><li>Write (when allowed): start and stop, chilled water and supply air setpoints</li><li>Suite fan coils stay under the GRMS room processors, with the BMS informed</li></ul>
+ <h3 class="eh3">Presenter simulations</h3><div class="esr"><button type="button" class="rb" data-ea="hvsim" data-id="ch2">Chiller CH-2 trip</button><button type="button" class="rb" data-ea="hvsim" data-id="ct1">Cooling tower CT-1 fan fault</button><button type="button" class="rb" data-ea="hvsim" data-id="pau1">PAU-1 filter blocked</button><button type="button" class="rb" data-ea="hvsim" data-id="bms">${V.link?'BMS link down':'Reconnect the BMS'}</button><button type="button" class="rb ghost" data-ea="hvsim" data-id="restore">Restore</button></div></section></div>`}
+function hvDetail(V){const h=HV(),k=h.sel,ctl=h.w&&V.link,dis=ctl?'':'disabled';
+ const btns=(on)=>`<div class="esr">${on?`<button type="button" class="rb" data-ea="hvoff" data-id="${k}" ${dis}>Stop</button>`:`<button type="button" class="rb" data-ea="hvon" data-id="${k}" ${dis}>Start</button>`}${h.trip[k]?`<button type="button" class="rb" data-ea="hvreset" data-id="${k}" ${V.link?'':'disabled'}>Reset alarm</button>`:''}</div>`;
+ const spc=(key,lab,unit,step)=>`<div class="hspr"><span>${lab}</span><button type="button" class="rb" data-ea="hvsp" data-id="${key}" data-d="${-step}" ${dis} aria-label="Lower ${lab}">−</button><b>${f1(h.sp[key])} ${unit}</b><button type="button" class="rb" data-ea="hvsp" data-id="${key}" data-d="${step}" ${dis} aria-label="Raise ${lab}">+</button></div>`;
+ const row=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;let t='',sub='',rows='',ex='';
+ if(/^CH\d/.test(k)){const c=V.ch[k],i=k.slice(2);t='Chiller CH-'+i;sub='Water-cooled centrifugal · 800 RT · plant room B2';rows=row('Status',{run:'Running',stby:'Standby (lag)',trip:'Tripped',start:'Starting',off:'Stopped from the GRMS'}[c.st])+row('Load',c.on?f0(c.pct)+'% · '+f0(c.rt)+' RT':'—')+row('Power',c.on?f0(c.kw)+' kW':'—')+row('Efficiency',c.on?(c.kw/c.rt).toFixed(3)+' kW/RT':'—')+row('Chilled water out / in',c.on?f1(V.chws)+' / '+f1(V.chwr)+' °C':'—')+row('Condenser water in / out',c.on?f1(V.cws)+' / '+f1(V.cwr)+' °C':'—')+row('Run hours',f0(18200+H(k)%4000+(c.on?1:0))+' h')+row('Sequence','Lead/lag by run hours · N+1');
+  ex=spc('chw','Chilled water supply setpoint','°C',.5)+btns(c.on||c.st==='start')}
+ else if(/^CT\d/.test(k)){const i=k.slice(2),on=V.ch['CH'+i].on,fl=!!h.trip[k];t='Cooling tower CT-'+i;sub='Induced draught · VSD fan · roof';rows=row('Status',fl?'Fan fault · water still flowing':on?'Running':'Standby')+row('Fan speed',on&&!fl?f0(V.ctFan)+'%':'0%')+row('Leaving water',f1(V.cws)+' °C')+row('Entering water',f1(V.cwr)+' °C')+row('Outdoor wet bulb',f1(V.oat-3.6)+' °C')+row('Basin level','Normal')+row('Water treatment','Dosing normal · conductivity 1,450 µS/cm');ex=btns(on)}
+ else if(/^(CWP|CHWP|SCHWP)\d/.test(k)){const ty=k.replace(/\d/,''),i=k.slice(-1),on=ty==='SCHWP'?i!=='3'&&h.man[k]!==0:V.ch['CH'+i].on;t=HVM[ty][0]+' '+ty+'-'+i;sub=HVM[ty][1];rows=row('Status',h.trip[k]?'Fault':on?'Running':'Standby')+row('Speed',on?(ty==='SCHWP'?f0(V.sp):'100')+'%':'0%')+row('Flow',on?(ty==='SCHWP'?f0(V.sec/2):'121')+' L/s':'—')+row('Run hours',f0(21000+H(k)%5000)+' h');ex=btns(on)}
+ else if(k==='FCU'){const z=V.fcu.r;t='Guest floors · fan coil units';sub='504 EC fan coils, controlled by the GRMS room processors';rows=row('Running now',V.fcu.run+' of 504')+row('Average room temperature',f1(V.fcu.avg)+' °C')+row('Suite 2808 · living',z.Living?f1(z.Living.act)+' °C, set '+f1(z.Living.set)+' °C':'—')+row('Suite 2808 · bedroom',z.Bedroom?f1(z.Bedroom.act)+' °C, set '+f1(z.Bedroom.set)+' °C':'—')+row('Unsold suites','Eco setback 26 °C, fan off')+row('Chilled water to the floors',f1(V.chws)+' °C');ex=`<div class="esr"><button type="button" class="rb" data-et="clim">Open climate by suite</button></div>`}
+ else if(/^(PAU|AHU)/.test(k)){const u=V.u[k],m=HVU.find(x=>x[0]===k);t=m[1];sub=m[2]+' · '+m[3];rows=row('Status',u.blk?'Filter blocked · fan compensating':u.on?'Running':'Stopped')+row('Supply air',u.on?f1(u.sat)+' °C':'—')+row('Fan speed',u.on?f0(u.fan)+'%':'0%')+row('Airflow',u.on?f0(u.flow)+' m³/h':'—')+row('Chilled water valve',u.on?f0(u.valve)+'%':'0%')+row('Filter pressure drop',f0(u.dp)+' Pa'+(u.dp>300?' · replace':''))+(u.co2?row('Return air CO₂',f0(u.co2)+' ppm'):row('Off-coil dew point',u.on?f1(u.sat-1.2)+' °C':'—'));ex=spc(k,'Supply air setpoint','°C',.5)+btns(u.on)}
+ else if(/^EF/.test(k)){const v=V.ef[k];t=k==='EF1'?'Exhaust fan EF-1':'Exhaust fan EF-2';sub=k==='EF1'?'Toilet exhaust, floors 20–37 · roof':'Kitchen exhaust · roof';rows=row('Status',v?'Running':'Stopped')+row('Speed',f0(v)+'%')+row('Airflow',f0(v*(k==='EF1'?190:140))+' m³/h');ex=btns(v>0)}
+ return{rows,shell:`<div class="eh"><h2>${t}</h2><p class="emut">${sub}</p></div><div class="erg" id="hvrows"></div>${ex}${ctl?'':`<p class="emut">${V.link?'Monitor only. Turn on “Allow control from the GRMS” to start, stop or change setpoints.':'Control is disabled while the BMS link is down.'}</p>`}`}}
+function hvTick(){const box=$('engBody');if(!box||tab!=='hvac'||!box.querySelector('.hsvg'))return;const V=hvVals(),h=HV(),q=s=>box.querySelectorAll(s);
+ const set=(k,v)=>q(`[data-v="${k}"]`).forEach(x=>{x.textContent=v});
+ const st=(k,s)=>q(`[data-hv="${k}"]`).forEach(g=>{g.classList.remove('run','stby','flt','sel');g.classList.add(s);if(h.sel===k)g.classList.add('sel')});
+ const fl=(k,on)=>q(`[data-f="${k}"]`).forEach(p=>p.classList.toggle('on',!!on&&V.link));
+ const fan=(k,on,sp)=>q(`[data-fan="${k}"]`).forEach(g=>{g.classList.toggle('on',!!on&&V.link);g.style.setProperty('--sp',(on?Math.max(.4,2.2-sp/60):0)+'s')});
+ [1,2,3].forEach(i=>{const c=V.ch['CH'+i];st('CH'+i,c.st==='trip'?'flt':c.on?'run':'stby');set('CH'+i+'s',{run:'Running',stby:'Standby',trip:'TRIP',start:'Starting…',off:'Stopped'}[c.st]);set('CH'+i+'a',c.on?`Cond. ${f1(V.cws)}→${f1(V.cwr)}°`:'');set('CH'+i+'b',c.on?`${f0(c.pct)}% · ${f0(c.kw)} kW`:c.st==='trip'?'Low refrig. pressure':'');set('CH'+i+'c',c.on?`Evap. ${f1(V.chwr)}→${f1(V.chws)}°`:'');
+  const ctf=!!h.trip['CT'+i];st('CT'+i,ctf?'flt':c.on?'run':'stby');fan('CT'+i,c.on&&!ctf,V.ctFan);set('CT'+i+'t',c.on?(ctf?'Fan fault':`${f1(V.cws)} °C · fan ${f0(V.ctFan)}%`):'Standby');
+  st('CWP'+i,c.on?'run':'stby');st('CHWP'+i,c.on?'run':'stby');fl('CT'+i,c.on);fl('CH'+i,c.on);const s2=i!==3&&h.man['SCHWP'+i]!==0;st('SCHWP'+i,s2?'run':'stby');fl('S'+i,s2)});
+ fl('cw',V.run.length);fl('pri',V.run.length);fl('sec',1);fl('dec',Math.abs(V.dec)>3);fl('link',1);
+ set('spd',`${f0(V.sp)}% · ${f0(V.sec)} L/s`);set('dec',`${V.dec>=0?'':'reverse '}${f0(Math.abs(V.dec))} L/s`);set('mode',h.w?'Monitor and control':'Monitor only');
+ HVU.forEach(([k])=>{if(k==='FCU'){st('FCU','run');fan('FCU',1,60);fl('UFCU',1);set('FCUt',`${V.fcu.run} of 504 running · rooms avg ${f1(V.fcu.avg)} °C`);return}const u=V.u[k];st(k,u.blk?'flt':u.on?'run':'stby');fan(k,u.on,u.fan);fl('U'+k,u.on);
+  set(k+'t',u.on?`Supply ${f1(u.sat)} °C · fan ${f0(u.fan)}% · ${f0(u.flow)} m³/h${u.blk?' · filter blocked':''}`:'Stopped')});
+ ['EF1','EF2'].forEach(k=>{const v=V.ef[k];st(k,v?'run':'stby');fan(k,v,v);set(k+'t',v?f0(v)+'%':'Off')});
+ q('[data-v="stale"]').forEach(g=>g.style.display=V.link?'none':'');
+ const kk=$('hvk');if(kk)kk.innerHTML=[['Outdoor',f1(V.oat)+' °C · '+V.rh+'%'],['Cooling load',f0(V.load)+' RT'],['Chillers running',V.run.length+' of 3'],['Chilled water',f1(V.chws)+' / '+f1(V.chwr)+' °C'],['Plant power',f0(V.plantKw)+' kW'],['Plant efficiency',V.kwrt.toFixed(2)+' kW/RT'],['Guest fan coils running',V.fcu.run+' of 504'],['BMS link',V.link?'Connected':'Down']].map(([l,v])=>`<div class="kpi"><b class="ekv" ${l==='BMS link'&&!V.link||l==='Chillers running'&&V.run.length<2?'style="color:#b0213e"':''}>${v}</b><span>${l}</span></div>`).join('');
+ const d=$('hvd');if(d){const o=hvDetail(V);if(d.dataset.k!==o.shell){d.innerHTML=o.shell;d.dataset.k=o.shell}const r=$('hvrows');if(r)r.innerHTML=o.rows}}
+
 /* ---------- spares and stock ---------- */
 const SYSK={'Emergency lighting':'em','Fire alarm':'fire','PA system':'pa','Climate':'clim','Door locks':'lock','Sensors':'sens','Control':'ctl','Lighting':'light','TV & entertainment':'av','Network':'net','Servers':'srv'};
 const sysName=k=>(CATS.find(x=>x[0]===k)||[0,k])[1];
@@ -2509,7 +2620,7 @@ function render0(force){const box=$('engBody');if(!box||document.body.dataset.v!
  $('etabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-et="${k}" class="${tab===k?'on':''}">${n}${k==='alm'&&al.length?` <em>${al.length}</em>`:''}</button>`).join('');
  const fire=E().fire;
  box.innerHTML=`${msg?`<div class="emsg">${esc(msg)}</div>`:''}${fire&&tab!=='pf'?`<div class="efire-b"><b>FIRE ALARM · FLOOR ${fire.f}</b><span>Activated ${hm(fire.t)} · cause and effect running</span><button type="button" class="rb" data-et="pf">Open fire alarm</button></div>`:''}`+
-  ({ov:()=>ov(snap,al),map:()=>mapTab(snap),net:()=>netTab(snap),light:()=>lightTab(snap),clim:()=>climTab(snap),sl:()=>slTab(snap),av:()=>avTab(snap),pf:()=>pfTab(snap),srv:()=>srvTab(snap),alm:()=>`<section class="card"><div class="eh"><h2>All alarms</h2><p class="emut">Critical first · acknowledge, assign an engineer or raise a GSMS ticket</p></div>${almTable(al)}</section>`,em:()=>emTab(snap),mnt:()=>mntTab(snap),stk:()=>stTab(snap),rpt:()=>rpTab()}[tab])();
+  ({ov:()=>ov(snap,al),map:()=>mapTab(snap),net:()=>netTab(snap),light:()=>lightTab(snap),clim:()=>climTab(snap),sl:()=>slTab(snap),av:()=>avTab(snap),pf:()=>pfTab(snap),srv:()=>srvTab(snap),alm:()=>`<section class="card"><div class="eh"><h2>All alarms</h2><p class="emut">Critical first · acknowledge, assign an engineer or raise a GSMS ticket</p></div>${almTable(al)}</section>`,em:()=>emTab(snap),mnt:()=>mntTab(snap),stk:()=>stTab(snap),rpt:()=>rpTab(),hvac:()=>hvTab()}[tab])();if(tab==='hvac')hvTick();
  if(fid){const x=$(fid);if(x){x.focus();if(fsel!=null)try{x.setSelectionRange(fsel,fsel)}catch(_){}}}}
 window.renderEng=render;
 
@@ -2522,6 +2633,8 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='esF')simF=+t.
  if(/^rp_/.test(t.id)){const k=t.id.slice(3);rp[k]=t.value;if(k==='ty'){rp.st='all';rp.tab=null;rp.q=''}if(k==='per'){const p=rpPer(t.value);if(p)[rp.from,rp.to]=p}if(k==='from'||k==='to'){rp.per='custom';if(rp.from>rp.to)[rp.from,rp.to]=[rp.to,rp.from]}render(true)}if(t.id==='pmSys'){pmSys=t.value;render()}if(/^es(F|N|Fire)$/.test(t.id))render()});
 let qT=null;document.addEventListener('input',ev=>{const t=ev.target;if(!t.closest||!t.closest('#v-eng'))return;if(/^sf_/.test(t.id)&&t.tagName!=='SELECT')fv[t.id]=t.value;
  if(t.id==='stQ'||t.id==='rp_q'){clearTimeout(qT);qT=setTimeout(()=>{if(t.id==='stQ')stQ=t.value;else rp.q=t.value;render(true)},250)}});
+document.addEventListener('click',ev=>{const g=ev.target.closest&&ev.target.closest('.hsvg [data-hv]');if(g){HV().sel=g.dataset.hv;hvTick();const d=$('hvd');if(d&&window.innerWidth<1100)d.scrollIntoView({behavior:'smooth',block:'start'});return}});
+document.addEventListener('keydown',ev=>{const g=ev.target.closest&&ev.target.closest('.hsvg [data-hv]');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-et],[data-ea],[data-es]');if(!b||!b.closest('#v-eng'))return;const e=E();
  if(b.dataset.et){tab=b.dataset.et;msg='';render();window.scrollTo({top:0,behavior:'smooth'});return}
  const a=b.dataset.ea,id=b.dataset.id;
@@ -2543,6 +2656,20 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-et],[dat
  if(a==='fwnow'){e.fwRun=Date.now()+6000;A.save();render();say('Updating firmware in batches of 10 rooms…');setTimeout(()=>{const E2=E();E2.fw=true;E2.fwWin=null;E2.fwRun=0;Object.keys(E2.f).forEach(k=>{if(/firmware/i.test(E2.f[k].why))delete E2.f[k]});done('Firmware updated on all devices');say('Firmware updated on every device.')},6000);return}
  if(a==='mt'){mt=id;render();return}
  if(a==='stv'){stv=id;render(true);return}
+ if(a==='hvsel'){HV().sel=id;hvTick();return}
+ if(a==='hvw'){const h=HV();h.w=b.checked;done(h.w?'BMS control from the GRMS enabled':'BMS set back to monitor only');return}
+ if(/^hv(on|off|sp|reset)$/.test(a)){const h=HV();if(a!=='hvreset'&&!h.w){b.checked=false;return say('Monitor only. Turn on “Allow control from the GRMS” first.')}
+  if(a==='hvreset'){delete h.trip[id];delete e.f['HV:'+id];done(`BMS alarm reset: ${id}`);return}
+  if(a==='hvsp'){const lim=id==='chw'?[5,9]:[11,20];h.sp[id]=Math.min(lim[1],Math.max(lim[0],+(h.sp[id]+ +b.dataset.d).toFixed(1)));done(`BMS setpoint changed from the GRMS: ${id==='chw'?'chilled water supply':id+' supply air'} ${h.sp[id].toFixed(1)} °C`);return}
+  const dn={...h.man};if(a==='hvon'){delete h.man[id];if(/^CH/.test(id)){const others=['CH1','CH2','CH3'].filter(k=>k!==id&&!h.trip[k]&&h.man[k]!==0);if(others.length>=2)h.man[others[1]]=0}}else h.man[id]=0;
+  if(/^CH/.test(id)&&a==='hvoff')h.tt=0;done(`BMS command from the GRMS: ${a==='hvon'?'start':'stop'} ${id}`);return}
+ if(a==='hvsim'){const h=HV(),now=Date.now(),sy=S().sys=S().sys||{};
+  if(id==='ch2'){h.trip.CH2=now;h.tt=now;e.f['HV:CH2']={s:'off',why:'Chiller trip · low refrigerant pressure · standby CH-3 starting',t:now};A.notify('ENG','fault','Chiller CH-2 tripped · standby chiller CH-3 starting automatically');done('BMS alarm: chiller CH-2 tripped, CH-3 started by the sequence')}
+  if(id==='ct1'){h.trip.CT1=now;e.f['HV:CT1']={s:'warn',why:'Cooling tower fan VSD fault · condenser water 1.3 °C warmer',t:now};A.notify('ENG','fault','Cooling tower CT-1 fan fault');done('BMS alarm: cooling tower CT-1 fan fault')}
+  if(id==='pau1'){h.trip.PAU1=now;e.f['HV:PAU1']={s:'warn',why:'Filter pressure drop 385 Pa · replace filters',t:now};A.notify('ENG','fault','PAU-1 filter blocked · floors 20–28 fresh air reduced');done('BMS alarm: PAU-1 filter blocked')}
+  if(id==='bms'){sy.bms=sy.bms===false?true:false;sy.last=now;if(sy.bms===false){A.notify('ENG','fault','BMS link down · HVAC values frozen');done('BMS link down')}else done('BMS link restored')}
+  if(id==='restore'){e.hv=null;['CH2','CT1','PAU1'].forEach(k=>delete e.f['HV:'+k]);sy.bms=true;done('HVAC simulations cleared')}
+  render(true);return}
  if(a==='stlow'){stLow=!stLow;render(true);return}
  if(a==='stgo'){stv=id==='new'||id==='in'||id==='chg'||id==='po'?'rec':stv;fv={sf_mode:id};if(b.dataset.it)fv.sf_item=b.dataset.it;render(true);window.scrollTo({top:0,behavior:'smooth'});return}
  if(a==='sfmode'){fv={sf_mode:id,sf_item:fv.sf_item};render(true);return}
@@ -2589,8 +2716,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-et],[dat
   else{e.fire={f:fireF,t:now};A.notify('F'+fireF,'emergency',`FIRE ALARM floor ${fireF} · evacuation message on the floor`);
    if(fireF===28){A.ZONES.forEach(([k])=>R.l[k]=100);R.scene='custom';R.sheer=100;R.black=100;R.shade=100;R.music=false;R.tv=true;R.msg='Fire alarm on this floor. Please leave the suite now by the nearest staircase. Do not use the lifts.';R.msgAt=A.now?A.now():'';R.msgRead=null}
    done(`FIRE ALARM floor ${fireF} · lights 100%, curtains open, evacuation message on TVs and iPads, PA evacuation`,'F'+fireF);tab='pf'}render();return}
- if(s==='restore'){e.em=null;e.pm=null;e.st=null;fv={};emOpen=null;Object.assign(e,{f:seed(),sw:{},proc:{},fire:null,am:{},act:{},fw:null,fwWin:null,stock:{}});e.swaps.forEach(w=>{if(!w.done)w.done=now});if(R.msg&&/Fire alarm/.test(R.msg))R.msg=null;done('Engineering simulations cleared');say('Everything restored to normal.');return}});
+ if(s==='restore'){e.em=null;e.pm=null;e.st=null;e.hv=null;fv={};emOpen=null;Object.assign(e,{f:seed(),sw:{},proc:{},fire:null,am:{},act:{},fw:null,fwWin:null,stock:{}});e.swaps.forEach(w=>{if(!w.done)w.done=now});if(R.msg&&/Fire alarm/.test(R.msg))R.msg=null;done('Engineering simulations cleared');say('Everything restored to normal.');return}});
 setInterval(()=>{if(document.body.dataset.v==='engineering'&&document.visibilityState==='visible')render()},5000);
+setInterval(()=>{if(document.body.dataset.v==='engineering'&&tab==='hvac'&&document.visibilityState==='visible')hvTick()},1500);
 setInterval(()=>{const s0=S();if(!s0.eng||!s0.eng.em||!s0.eng.em.run)return;if(!emFinish()&&document.body.dataset.v==='engineering'&&tab==='em')render()},1000);
 window.addEventListener('hashchange',()=>setTimeout(render,0));render();
 })();
