@@ -628,6 +628,18 @@ body[data-v=engineering] #v-eng{display:block}
 .hsw{display:flex;gap:10px;align-items:flex-start;border:1px solid #d9dee4;border-radius:12px;padding:10px 12px;margin:4px 0 10px;cursor:pointer}.hsw input{width:22px;height:22px;margin-top:2px}.hsw small{display:block;color:var(--mute);font-size:12.5px}
 .hspr{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}.hspr span{flex:1;min-width:180px;font-size:13.5px}.hspr b{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}.hspr .rb{min-width:44px;min-height:40px}
 @media(prefers-reduced-motion:reduce){.hf.on,.hlink.on,.hfan.on .hbl{animation:none}}
+
+.eappbar{display:none}
+body[data-app=eng] .views,body[data-app=eng] .dock,body[data-app=eng] #npanel{display:none!important}
+body[data-app=eng] .eappbar{display:flex;align-items:center;gap:12px;font-size:14px}
+.eclk{font-variant-numeric:tabular-nums;font-weight:600}.eusr{color:var(--mute)}
+#esout{border:1px solid #d3d8de;background:#fff;border-radius:999px;padding:7px 14px;min-height:38px;font:inherit;font-size:13.5px;cursor:pointer}
+.esign{position:fixed;inset:0;z-index:90;background:#0f1418;display:grid;place-items:center;padding:20px}
+.esc{background:#fff;border-radius:20px;padding:28px;width:min(400px,100%);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.esc .esl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a47c2c}.esc h1{margin:0;font-size:28px}.esc p{margin:0;color:var(--mute);font-size:14px}
+.esc label{display:grid;gap:5px;font-size:13px;color:var(--mute)}.esc input,.esc select{font:inherit;font-size:16px;border:1px solid #d3d8de;border-radius:10px;padding:10px 12px;min-height:46px;color:var(--ink);background:#fff}
+.esc .rb{min-height:48px;font-size:16px}.esc small{color:var(--mute);text-align:center}.eserr{color:#b0213e!important;min-height:1em}
+@media(max-width:700px){body[data-app=eng] .eusr{display:none}}
 @media print{body.eprint *{visibility:hidden!important}body.eprint #emrep,body.eprint #emrep *{visibility:visible!important}body.eprint #emrep{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}body.eprint #emrep .eact{display:none}}
 @media(max-width:1100px){.etiles{grid-template-columns:repeat(2,minmax(0,1fr))}.eg2{grid-template-columns:minmax(0,1fr)}}
 .ealist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -645,8 +657,8 @@ body[data-v=engineering] #v-eng{display:block}
     <a href="#reception" data-v="reception">Reception platform</a>
     <a href="#split" data-v="split">Side by side</a>
     <a href="#admin" data-v="admin">Admin</a>
-    <a href="#engineering" data-v="engineering">Engineering</a>
   </nav>
+  <div class="eappbar" aria-label="Engineering session"><span class="eclk" id="eclk"></span><span class="eusr" id="eusr"></span><button type="button" id="esout">Sign out</button></div>
 </header>
 <main>
 <section class="view" id="v-suite" aria-label="Room panel: iPad, remote and wall touch panel">
@@ -1697,7 +1709,7 @@ function renderBell(){const N=S.notes,un=N.filter(n=>!n.read).length,sos=N.some(
   <ul class="nl">${list.map(n=>`<li class="ni ${n.type} ${n.read?'':'unread'} ${n.ack?'':'unack'}"><i style="background:${NT[n.type][1]}"></i><div><span class="ty" style="color:${n.type==='emergency'?'#b0213e':'#14181d'}">${NT[n.type][0]}</span> · ${/^\d+$/.test(n.r)?'Suite '+esc(n.r):n.r==='ENG'?'Engineering':/^F\d+$/.test(n.r)?'Floor '+esc(n.r.slice(1)):esc(n.r)}<small>${esc(n.t)} · ${esc(n.x)}</small>${!n.ack&&n.type!=='info'&&n.type!=='done'&&S.staff?(()=>{const w=pickStaff(n);return w?`<small>Routes to ${esc(w.name)}, ${ROLES[w.role][0]}${onShift(w)?'':' (off shift)'}</small>`:''})():''}${n.gsms?`<small class="gsms">GSMS ticket ${n.gsms} · ${esc(n.gsmsSt)}</small>`:n.type==='info'||n.type==='done'?'':`<button class="gsb" data-gsms="${n.id}" type="button">Send to GSMS</button>`}</div>${n.type==='info'||n.type==='done'?'':n.ack?`<span class="ack done">${n.to?'Sent · '+esc(n.to.split(' ')[0]):'Handled'}</span>`:`<button class="ack" data-n="${n.id}" type="button">${n.type==='emergency'?'Respond':n.type==='fault'?'Send engineer':'Assign'}</button>`}</li>`).join('')||'<li class="empty" style="padding:10px 4px">Nothing here</li>'}</ul>`;
  const fresh=N.filter(n=>n.id>lastToast&&n.type!=='info');
  if(fresh.length){lastToast=Math.max(...N.map(n=>n.id));fresh.slice(0,3).reverse().forEach(n=>toastN(n))}}
-function toastN(n){const el=document.createElement('div');el.className='nt '+n.type;
+function toastN(n){if(document.body.dataset.app==='eng'&&!(n.r==='ENG'||/^F\d/.test(String(n.r))||n.type==='fault'||n.type==='emergency'))return;const el=document.createElement('div');el.className='nt '+n.type;
  el.innerHTML=`<i style="background:${NT[n.type][1]}"></i><div><b>${NT[n.type][0]} · ${/^\d+$/.test(n.r)?'Suite '+esc(n.r):n.r==='ENG'?'Engineering':/^F\d+$/.test(n.r)?'Floor '+esc(n.r.slice(1)):esc(n.r)}</b><br>${esc(n.x)}</div><button type="button" data-tn="${n.id}">${n.type==='emergency'?'Respond':'View'}</button>`;
  $('ntoasts').prepend(el);setTimeout(()=>el.remove(),n.type==='emergency'?20000:8000)}
 function ackNote(id,quiet){const n=S.notes.find(x=>String(x.id)===String(id));if(!n||n.ack&&n.task)return;n.ack=true;n.read=true;const who=pickStaff(n);n.to=who?who.name:'';if(who)n.task=newTask(n.r,kindOf(n),n.x,who).id;const whoT=who?` → ${who.name} (${ROLES[who.role][0]}, ext ${who.ext})`:'';
@@ -1710,7 +1722,7 @@ $('npanel').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  if(b.dataset.n==='readall'){S.notes.forEach(n=>n.read=true);save();return renderBell()}
  if(b.dataset.gsms)return gsmsSend(b.dataset.gsms);
  if(b.dataset.n)ackNote(b.dataset.n)});
-$('ntoasts').addEventListener('click',e=>{const b=e.target.closest('[data-tn]');if(!b)return;const n=S.notes.find(x=>String(x.id)===b.dataset.tn);
+$('ntoasts').addEventListener('click',e=>{if(document.body.dataset.app==='eng'){const t=e.target.closest('.nt');if(t)t.remove();return}const b=e.target.closest('[data-tn]');if(!b)return;const n=S.notes.find(x=>String(x.id)===b.dataset.tn);
  b.closest('.nt').remove();if(n&&n.type==='emergency')return ackNote(n.id);
  nOpen=true;nF=n?n.type:'all';if(location.hash!=='#split')location.hash='#reception';renderBell()});
 setInterval(()=>{if(document.visibilityState==='visible'&&document.hasFocus()&&Math.random()<.6){const x=Math.random();randomEvent(x<.55?'request':x<.8?'info':'fault')}},40000);
@@ -1895,7 +1907,20 @@ function renderRemote(){if(!$('remote'))return;const r=R(),L=RL[rui.layout],t=Da
  setInterval(()=>{const r=R();if(r.tv&&r.playing&&rui.view==='play')r.pos=((r.pos||20)+.4)%100;if($('v-suite').offsetParent)renderRemote()},700)}
 
 /* ---------- views & loop ---------- */
-function setView(){const v=['suite','reception','split','admin','ipad','engineering'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content=v==='ipad'?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover':'width=device-width,initial-scale=1';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
+const ENGAPP=()=>/^\/engineering/.test(location.pathname)||/^#eng(ineering)?$/.test(location.hash)||document.body.dataset.app==='eng';
+function engApp(){if(!ENGAPP())return false;const b=document.body;if(b.dataset.app!=='eng'){b.dataset.app='eng';document.title='Crockfords Engineering';const m=document.querySelector('meta[name=apple-mobile-web-app-title]');if(m)m.content='Engineering';const br=document.querySelector('header.top .brand');if(br)br.innerHTML='<b>Crockfords Tower</b><span>Engineering platform · Wave-AVI GRMS</span>';engSignIn()}return true}
+function engUser(){try{return sessionStorage.getItem('crockfords-eng-user')}catch(_){return null}}
+function engSignIn(){const u=engUser();$('eusr').textContent=u?u:'';let ov=$('esign');if(u){if(ov)ov.remove();return}
+ const st=(S.staff||[]).filter(x=>x.role==='mt').map(x=>x.name);const names=['Chief Engineer'].concat(st);
+ if(!ov){ov=document.createElement('div');ov.id='esign';ov.className='esign';document.body.appendChild(ov)}
+ ov.innerHTML=`<form class="esc" id="esform"><b class="esl">Crockfords Tower</b><h1>Engineering platform</h1><p>Sign in with your engineering account. Guests and front office use the hotel platform.</p>
+ <label>Engineer<select id="esname">${names.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label><label>PIN<input id="espin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="4-digit PIN"></label>
+ <p class="eserr" id="eserr" role="alert"></p><button type="submit" class="rb p">Sign in</button><small>Demo PIN: 2580</small></form>`;
+ $('esform').addEventListener('submit',e=>{e.preventDefault();if($('espin').value!=='2580'){$('eserr').textContent='Wrong PIN. The demo PIN is 2580.';$('espin').value='';$('espin').focus();return}
+  const n=$('esname').value;try{sessionStorage.setItem('crockfords-eng-user',n)}catch(_){}log('ENG','Engineering platform: '+n+' signed in');save();engSignIn();if(window.renderEng)window.renderEng()});setTimeout(()=>{const p=$('espin');if(p)p.focus()},50)}
+$('esout').addEventListener('click',()=>{const u=engUser();try{sessionStorage.removeItem('crockfords-eng-user')}catch(_){}if(u){log('ENG','Engineering platform: '+u+' signed out');save()}engSignIn()});
+setInterval(()=>{if(document.body.dataset.app==='eng')$('eclk').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})},1000);
+function setView(){const ea=engApp();let v=['suite','reception','split','admin','ipad'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';if(ea)v='engineering';const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content=v==='ipad'?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover':'width=device-width,initial-scale=1';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
 window.addEventListener('hashchange',setView);
 function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin();renderOps();if(typeof renderRemote==='function')renderRemote();if(window.APP&&window.APP.renderRC)window.APP.renderRC();if(typeof renderEnergy==='function')renderEnergy();renderLogic();renderSys();if(window.renderEng)window.renderEng()}
 window.APP={T,$,esc,S:()=>S,R,commit,applyScene,ZONES,SCENES,planSVG,renderAll};
@@ -2628,7 +2653,7 @@ window.renderEng=render;
 const findDev=id=>{for(const q of hotel())if(id.startsWith(q.no+':'))return suiteDevs(q).find(d=>d.id===id);return bldDevs().find(d=>d.id===id)};
 const done=(t,room)=>{if(t)A.log(room||'ENG',t);A.save();A.renderAll()};
 const say=t=>{msg=t;render();clearTimeout(say.k);say.k=setTimeout(()=>{msg='';render()},6000)};
-function engineer(){const st=(S().staff||[]).filter(x=>x.role==='mt');const on=st.find(x=>A.onShift&&A.onShift(x))||st[rr(Date.now(),Math.max(1,st.length))];return on?on.name:'Duty engineer'}
+function engineer(){const su=(()=>{try{return sessionStorage.getItem('crockfords-eng-user')}catch(_){return null}})();if(su&&document.body.dataset.app==='eng')return su;const st=(S().staff||[]).filter(x=>x.role==='mt');const on=st.find(x=>A.onShift&&A.onShift(x))||st[rr(Date.now(),Math.max(1,st.length))];return on?on.name:'Duty engineer'}
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='esF')simF=+t.value;if(t.id==='esN')simNo=+t.value;if(t.id==='esFire')fireF=+t.value;if(t.id==='emSc')emSc=t.value;if(t.id==='stSys'){stSys=t.value;render(true)}if(/^sf_/.test(t.id)){fv[t.id]=t.value;if(t.id==='sf_item'){delete fv.sf_qty;delete fv.sf_po;delete fv.sf_sup}if(t.tagName==='SELECT')render(true)}
  if(/^rp_/.test(t.id)){const k=t.id.slice(3);rp[k]=t.value;if(k==='ty'){rp.st='all';rp.tab=null;rp.q=''}if(k==='per'){const p=rpPer(t.value);if(p)[rp.from,rp.to]=p}if(k==='from'||k==='to'){rp.per='custom';if(rp.from>rp.to)[rp.from,rp.to]=[rp.to,rp.from]}render(true)}if(t.id==='pmSys'){pmSys=t.value;render()}if(/^es(F|N|Fire)$/.test(t.id))render()});
 let qT=null;document.addEventListener('input',ev=>{const t=ev.target;if(!t.closest||!t.closest('#v-eng'))return;if(/^sf_/.test(t.id)&&t.tagName!=='SELECT')fv[t.id]=t.value;
