@@ -22,11 +22,11 @@
   "rewrites": [
     {
       "source": "/engineering",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
-      "source": "/engineering/(.*)",
-      "destination": "/index.html"
+      "source": "/engineering/:path*",
+      "destination": "/"
     }
   ]
 }
