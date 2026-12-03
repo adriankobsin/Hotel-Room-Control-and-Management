@@ -582,6 +582,27 @@ body[data-v=engineering] #v-eng{display:block}
 .efire-b b{letter-spacing:.06em}.efire-b span{flex:1;font-size:13.5px}.efire-b .rb{background:#fff;color:#b0213e;border-color:#fff}@keyframes efp{to{background:#7d1226}}
 .ece{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6}
 .emsg{background:#eef6ff;border:1px solid #bcd6ff;color:#0d3f8a;border-radius:12px;padding:9px 14px;margin-bottom:12px;font-size:14px}
+.etiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1500px){.etiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.eprog{height:8px;border-radius:6px;background:#e8ebef;overflow:hidden;margin:6px 0}.eprog i{display:block;height:100%;background:#3b8cff;transition:width .9s linear}
+.ehist{display:grid;gap:7px}.ehist div{display:grid;grid-template-columns:78px 1fr 36px;align-items:center;gap:8px;font-size:13px}.ehist i{height:10px;border-radius:5px;background:#eef1f4;overflow:hidden}.ehist i b{display:block;height:100%}.ehist em{font-style:normal;text-align:right;font-weight:600}
+.etb tr.esel td{background:#eef6ff}
+.erep .eh .eact{white-space:normal}.erg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px;margin:6px 0 10px}.erg span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.erg b{font-weight:600;font-size:14px}
+.esub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.esub button,.echip{border:1px solid #d3d8de;background:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;min-height:38px}.esub button.on,.echip.on{background:#14181d;color:#fff;border-color:#14181d}
+.epmf{margin-top:0}.epmf select{margin-left:auto}
+.ewol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ewo{border:1px solid #e2e6eb;border-left:4px solid #9aa5b1;border-radius:12px;background:#fff}.ewo.ew-over{border-left-color:#e3405f}.ewo.ew-prog{border-left-color:#3b8cff}.ewo.ew-today{border-left-color:#e0a100}.ewo.ew-done{border-left-color:#22a35a;opacity:.9}
+.ewoh{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:9px 12px;font:inherit;color:inherit;min-height:44px}
+.ewid{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mute)}.ewt b{display:block;font-weight:600;font-size:14px}.ewt small{color:var(--mute);font-size:12px}
+.ews{font-size:12.5px;font-weight:600;white-space:nowrap}.ew-over .ews{color:#b0213e}.ew-prog .ews{color:#1f5fbf}.ew-today .ews{color:#8a5a00}.ew-done .ews{color:#0a7d6f}.ew-sched .ews{color:var(--mute)}
+.ewob{padding:0 12px 12px 98px}.ewck{display:grid;gap:6px;margin:6px 0 4px}.ewck label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px}.ewck input{width:20px;height:20px}
+.ecal{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:4px;min-width:800px}.ech{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding:2px 4px}
+.ecd{min-height:104px;border:1px solid #e6e9ed;border-radius:10px;padding:5px;background:#fff;display:flex;flex-direction:column;gap:3px}.ecd.pst{background:#f7f8fa}.ecd.tdy{border-color:#14181d;box-shadow:0 0 0 1px #14181d}
+.ecn{font-size:12px;font-weight:600;color:var(--mute)}.ecd.tdy .ecn{color:#14181d}
+.ecw{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:3px 6px;font-size:11.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#eef1f4;color:#2b333c;border-left:3px solid #9aa5b1}
+.ecw.ew-over{background:#fde3e8;border-left-color:#e3405f}.ecw.ew-prog{background:#e5efff;border-left-color:#3b8cff}.ecw.ew-today{background:#fdebc2;border-left-color:#e0a100}.ecw.ew-done{background:#dff3e7;border-left-color:#22a35a}
+@media(max-width:700px){.ewoh{grid-template-columns:minmax(0,1fr)}.ewob{padding:0 12px 12px}.epmf select{margin-left:0}}
+@media print{body.eprint *{visibility:hidden!important}body.eprint #emrep,body.eprint #emrep *{visibility:visible!important}body.eprint #emrep{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}body.eprint #emrep .eact{display:none}}
 @media(max-width:1100px){.etiles{grid-template-columns:repeat(2,minmax(0,1fr))}.eg2{grid-template-columns:minmax(0,1fr)}}
 .ealist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .eal{border:1px solid #e2e6eb;border-left:4px solid var(--sv);border-radius:12px;padding:9px 12px;background:#fff;display:grid;gap:4px}
@@ -703,7 +724,7 @@ body[data-v=engineering] #v-eng{display:block}
   </div>
 </section>
 <section class="view" id="v-eng" aria-label="Engineering">
-  <div class="rhead"><div><h1>Engineering · monitoring and maintenance</h1><p>Every device in the tower, live · network, control, lighting, climate, sensors, locks, TV and entertainment, PA, fire alarm and servers · sample data</p></div><div class="kpis" id="ekpi"></div></div>
+  <div class="rhead"><div><h1>Engineering · monitoring and maintenance</h1><p>Every device in the tower, live · network, control, lighting, climate, sensors, locks, TV and entertainment, PA, fire alarm, emergency lighting and servers · planned maintenance · sample data</p></div><div class="kpis" id="ekpi"></div></div>
   <nav class="atabs" id="etabs" aria-label="Engineering sections"></nav>
   <div id="engBody"></div>
 </section>
@@ -1651,7 +1672,7 @@ function renderBell(){const N=S.notes,un=N.filter(n=>!n.read).length,sos=N.some(
  const fresh=N.filter(n=>n.id>lastToast&&n.type!=='info');
  if(fresh.length){lastToast=Math.max(...N.map(n=>n.id));fresh.slice(0,3).reverse().forEach(n=>toastN(n))}}
 function toastN(n){const el=document.createElement('div');el.className='nt '+n.type;
- el.innerHTML=`<i style="background:${NT[n.type][1]}"></i><div><b>${NT[n.type][0]} · Suite ${esc(n.r)}</b><br>${esc(n.x)}</div><button type="button" data-tn="${n.id}">${n.type==='emergency'?'Respond':'View'}</button>`;
+ el.innerHTML=`<i style="background:${NT[n.type][1]}"></i><div><b>${NT[n.type][0]} · ${/^\d+$/.test(n.r)?'Suite '+esc(n.r):n.r==='ENG'?'Engineering':/^F\d+$/.test(n.r)?'Floor '+esc(n.r.slice(1)):esc(n.r)}</b><br>${esc(n.x)}</div><button type="button" data-tn="${n.id}">${n.type==='emergency'?'Respond':'View'}</button>`;
  $('ntoasts').prepend(el);setTimeout(()=>el.remove(),n.type==='emergency'?20000:8000)}
 function ackNote(id,quiet){const n=S.notes.find(x=>String(x.id)===String(id));if(!n||n.ack&&n.task)return;n.ack=true;n.read=true;const who=pickStaff(n);n.to=who?who.name:'';if(who)n.task=newTask(n.r,kindOf(n),n.x,who).id;const whoT=who?` → ${who.name} (${ROLES[who.role][0]}, ext ${who.ext})`:'';
  if(n.type==='emergency'&&n.r==='2808'){R().sos=false;R().msg='Reception has received your call. Our team is on the way to your suite.';log(2808,'Emergency acknowledged'+whoT)}
@@ -2007,8 +2028,8 @@ const M={
  tv:['TV','Hospitality TV','IPTV','av','ip'],iptv:['IPTV player','IPTV set-top box','IPTV','av','ip'],cast:['Casting player','Screen casting player','Wi-Fi','av','ip'],amp:['In-room audio','Crestron NAX amplifier','Dante / PoE','av','ip'],
  ap:['Wi-Fi access point','In-suite access point','PoE','net','ip']};
 const FW={'Crestron DIN-AP4':['2.8001.00115','2.8001.00121'],'Crestron CP4N':['2.8001.00115','2.8001.00121'],'Crestron TSW-1070':['3.002.1061','3.002.1061'],'Crestron Horizon HZ2':['1.4.2','1.4.2'],'Crestron CHV-TSTAT-FCU-PIR':['2.1.0','2.2.0'],'Crestron GLS-ODT-C-CN':['1.0.6','1.0.6'],'Crestron DIN-DALI-2':['1.3.8','1.3.9'],'Hospitality TV':['T-HKMLAKUC 1460','T-HKMLAKUC 1472'],'IPTV set-top box':['5.4.2','5.4.2'],'Crestron NAX amplifier':['1.6.0012','1.6.0012'],'In-suite access point':['7.2.1','7.2.1'],'Online RFID / BLE lock':['4.18','4.18'],'iPad · Room Control':['iPadOS 26.1','iPadOS 26.1'],'Screen casting player':['2.9','2.9']};
-const CATS=[['net','Network'],['ctl','Control & touch'],['light','Lighting & shades'],['clim','Climate'],['sens','Occupancy sensors'],['lock','Door locks'],['av','TV & entertainment'],['pa','PA system'],['fire','Fire alarm'],['srv','Servers & integrations']];
-const TABS=[['ov','Overview'],['map','Tower map'],['net','Network'],['light','Lighting'],['clim','Climate'],['sl','Sensors & locks'],['av','TV & entertainment'],['pf','PA & fire alarm'],['srv','Servers'],['alm','Alarms'],['mnt','Maintenance']];
+const CATS=[['net','Network'],['ctl','Control & touch'],['light','Lighting & shades'],['clim','Climate'],['sens','Occupancy sensors'],['lock','Door locks'],['av','TV & entertainment'],['pa','PA system'],['fire','Fire alarm'],['em','Emergency lighting'],['srv','Servers & integrations']];
+const TABS=[['ov','Overview'],['map','Tower map'],['net','Network'],['light','Lighting'],['clim','Climate'],['sl','Sensors & locks'],['av','TV & entertainment'],['pf','PA & fire alarm'],['em','Emergency lighting'],['srv','Servers'],['alm','Alarms'],['mnt','Maintenance']];
 let tab='ov',selNo=2808,msg='',simF=31,simNo=2603,fireF=28;
 
 function seed(){const t=m=>Date.now()-m*6e4,F={};
@@ -2019,9 +2040,9 @@ function seed(){const t=m=>Date.now()-m*6e4,F={};
  f('2902:dali5','warn','DALI driver reports lamp failure',75);f('2105:ipad','off','iPad offline · battery 0%',50);f('3606:ap','off','Access point not responding',35);
  f('3007:fcu2','warn','Filter 2,140 h · due for cleaning',900);f('2704:iptv1','warn','IPTV player firmware out of date',1440);
  f('PA:amp3','warn','Amplifier 3, channel 2 · speaker line impedance out of range',220);
- return F}
+ Object.assign(F,emFaults());return F}
 function E(){const s=S();if(!s.eng)s.eng={f:seed(),sw:{},proc:{},fire:null,swaps:[],am:{},act:{},fw:null,fwWin:null,stock:null};const e=s.eng;
- if(!e.stock)e.stock={};return e}
+ if(!e.stock)e.stock={};if(!e.em){e.em=emSeed();Object.assign(e.f,emFaults())}if(!e.pm)e.pm=pmSeed();return e}
 
 /* ---------- inventory ---------- */
 const ZN9=A.ZONES;
@@ -2050,12 +2071,22 @@ function bldDevs(){const L=[],add=(id,name,model,cat,loc,f)=>L.push({id,name,mod
  add('PA:ps1','Paging station · front desk','Paging microphone','pa','Reception');add('PA:ps2','Paging station · security','Paging microphone','pa','Security room');add('PA:bgm','Background music source','Music streamer','pa','IT room');
  add('FIRE:panel','Fire alarm panel (FACP)','Addressable panel · 6 loops','fire','Fire control room');add('FIRE:rep','Repeater panel · front desk','Repeater','fire','Reception');add('FIRE:if','GRMS fire interface','High-level interface, monitoring only','fire','Fire control room');
  for(let l=1;l<=6;l++)add('FIRE:L'+l,'Detection loop '+l,'Addressable loop · floors '+(20+(l-1)*3)+'–'+(22+(l-1)*3),'fire','Fire control room');
+ const EMM='LED emergency luminaire · 3 h · DALI-2',EMX='LED exit sign · 3 h · DALI-2',EML='Low-level exit sign · 3 h · DALI-2',EMG='DALI-2 emergency gateway (IEC 62386-202)';
+ for(let g=0;g<6;g++)add('EM:gw'+(g+1),'Emergency lighting gateway '+(g+1),EMG,'em','Floors '+(20+g*3)+'–'+(22+g*3)+' riser');add('EM:gw7','Emergency lighting gateway 7',EMG,'em','Podium and car park');
+ for(let f=20;f<=37;f++){const p='EM:'+f+':';
+  for(let i=1;i<=10;i++)add(p+'c'+pad(i),'Emergency luminaire C'+pad(i),EMM,'em','Floor '+f+' corridor',f);
+  for(let i=1;i<=4;i++)add(p+'x'+pad(i),'Exit sign X'+pad(i),EMX,'em','Floor '+f+' corridor',f);
+  for(let i=1;i<=6;i++)add(p+'l'+pad(i),'Low-level exit sign L'+pad(i),EML,'em','Floor '+f+' corridor, floor level',f);
+  add(p+'s1','Stair A landing luminaire',EMM,'em','Stair A · floor '+f,f);add(p+'s2','Stair B landing luminaire',EMM,'em','Stair B · floor '+f,f);
+  add(p+'y1','Lift lobby luminaire 1',EMM,'em','Floor '+f+' lift lobby',f);add(p+'y2','Lift lobby luminaire 2',EMM,'em','Floor '+f+' lift lobby',f)}
+ [['lob','Lobby',12],['boh','Back of house',20],['cp','Car park',24],['pl','Plant rooms',10],['fcr','Fire control room',2]].forEach(([k,n,c])=>{for(let i=1;i<=c;i++)add('EM:B:'+k+pad(i),'Emergency luminaire '+k.toUpperCase()+pad(i),EMM,'em',n)});
  return L}
+const pad=i=>String(i).padStart(2,'0');
 const PAZ=[['Lobby','BGM'],['Crockfords lounge','BGM'],['Restaurant','BGM'],['Pool deck','BGM'],['Spa & gym','BGM'],['Back of house','Paging'],['Car park','Paging']].concat(Array.from({length:18},(_,i)=>['Corridors F'+(20+i),'Paging']));
 
 function cat(d){return d.b?d.cat:M[d.m][3]}
 function stat(d){const e=E(),now=Date.now();
- if(e.act[d.id]&&e.act[d.id]>now)return{s:'busy',why:'Restarting…'};
+ if(e.act[d.id]&&e.act[d.id]>now)return{s:'busy',why:d.id.startsWith('EM:')?'Testing…':'Restarting…'};
  if(d.b){const f=e.f[d.id];
   if(d.id.startsWith('NET:F')&&e.sw[d.f])return{s:'off',why:'Switch down · no response on uplink',t:e.sw[d.f]};
   if(d.id.startsWith('NET:CAP')&&e.sw[d.f])return{s:'off',why:'Unreachable · floor switch F'+d.f+' down',c:1};
@@ -2078,7 +2109,7 @@ let CACHE=null;
 function all(){const L=[];hotel().forEach(q=>suiteDevs(q).forEach(d=>L.push(d)));bldDevs().forEach(d=>L.push(d));return L}
 function snapshot(){const L=all().map(d=>({d,st:stat(d)}));const by={};CATS.forEach(([k])=>by[k]={ok:0,warn:0,off:0,n:0});
  L.forEach(({d,st})=>{const b=by[cat(d)];b.n++;b[st.s==='busy'?'warn':st.s]++});return{L,by}}
-const addr=d=>{if(d.b)return d.id.startsWith('INT:')?'API':'10.100.'+(d.f||0)+'.'+(rr(d.id,200)+10);const t=M[d.m][4];if(t==='ip')return`10.${110+['ctl','clim','sens','light','lock','av','net'].indexOf(M[d.m][3])}.${d.f}.${(d.no%100)*20+rr(d.id,18)+1}`;if(t==='dali')return'DALI '+(rr(d.id,60)+1);return'Cresnet '+(rr(d.id,200)+16).toString(16).toUpperCase()};
+const addr=d=>{if(d.b&&isFit(d))return'DALI-2 · gateway '+(d.f?Math.floor((d.f-20)/3)+1:7)+' · address '+(rr(d.id,63)+1);if(d.b)return d.id.startsWith('INT:')?'API':'10.100.'+(d.f||0)+'.'+(rr(d.id,200)+10);const t=M[d.m][4];if(t==='ip')return`10.${110+['ctl','clim','sens','light','lock','av','net'].indexOf(M[d.m][3])}.${d.f}.${(d.no%100)*20+rr(d.id,18)+1}`;if(t==='dali')return'DALI '+(rr(d.id,60)+1);return'Cresnet '+(rr(d.id,200)+16).toString(16).toUpperCase()};
 const mac=d=>{const h=H(d.id).toString(16).padStart(8,'0');return'00:10:7F:'+h.slice(0,2)+':'+h.slice(2,4)+':'+h.slice(4,6)};
 const model=d=>d.b?d.model:M[d.m][1];
 const fwOf=d=>{const v=FW[model(d)];if(!v)return'—';const e=E();return!e.fw&&v[0]!==v[1]&&rr(d.id,6)===0?v[0]:v[1]};
@@ -2103,7 +2134,7 @@ const almTable=(l,max)=>l.length?`<ul class="ealist">${almRows(l,max)}</ul>`:'<p
 
 /* ---------- device table ---------- */
 function devTable(rows,opts){opts=opts||{};if(!rows.length)return'<p class="emut">Nothing to show.</p>';
- return`<div class="etw"><table class="tbl etb"><thead><tr><th>Device</th><th>Status</th><th>Address · firmware</th><th></th></tr></thead><tbody>${rows.map(({d,st})=>{const ip=d.b?!d.id.startsWith('INT:'):M[d.m][4]==='ip',isP=d.m==='proc'||d.m==='procv',fault=E().f[d.id]||isP&&E().proc[d.no];
+ return`<div class="etw"><table class="tbl etb"><thead><tr><th>Device</th><th>Status</th><th>Address · firmware</th><th></th></tr></thead><tbody>${rows.map(({d,st})=>{const ip=d.b?!d.id.startsWith('INT:')&&!isFit(d):M[d.m][4]==='ip',isP=d.m==='proc'||d.m==='procv',fault=E().f[d.id]||isP&&E().proc[d.no];
  return`<tr class="es-${st.s}"><td><b>${esc(d.name)}</b><small>${d.b?esc(d.loc):(opts.suite?'':`<button type="button" class="elink" data-ea="open" data-no="${d.no}">Suite ${d.no}</button> · `)+esc(d.loc)} · ${esc(model(d))}</small></td>
  <td><span class="nowrap">${dot(st.s)} ${SL[st.s]}</span>${st.why?`<small>${esc(st.why)}${st.t?' · '+ago(st.t):''}</small>`:''}</td>
  <td class="emono">${esc(addr(d))}${ip&&!d.id.startsWith('INT:')?`<small>${mac(d)}</small>`:''}<small class="${fwOld(d)?'eold':''}">${esc(fwOf(d))}${fwOld(d)?' · update available':''}</small></td>
@@ -2113,12 +2144,12 @@ const issues=(snap,fn)=>snap.L.filter(x=>fn(x.d)&&x.st.s!=='ok');
 /* ---------- sections ---------- */
 function kpis(snap,al){const n=snap.L.length,ok=snap.L.filter(x=>x.st.s==='ok').length,off=snap.L.filter(x=>x.st.s==='off').length,w=n-ok-off,sw=E().swaps.filter(x=>!x.done).length;
  return[['Health',(ok/n*100).toFixed(1)+'%',ok/n>.99?'#1f8f5a':ok/n>.97?'#a46a00':'#b0213e'],['Devices online',ok+' / '+n,'#0a7d6f'],['Offline',off,'#e3405f'],['Warnings',w,'#e0a100'],['Open alarms',al.length,'#b0213e'],['Spare swaps due',sw,'#3b8cff']].map(([l,v,c])=>`<div class="kpi"><b style="color:${c}">${v}</b><span>${l}</span></div>`).join('')}
-function tiles(snap){const go={net:'net',ctl:'map',light:'light',clim:'clim',sens:'sl',lock:'sl',av:'av',pa:'pf',fire:'pf',srv:'srv'};
- return`<div class="etiles">${CATS.map(([k,n])=>{const b=snap.by[k],p=b.n?b.ok/b.n*100:100,st=b.off?'off':b.warn?'warn':'ok';return`<button type="button" class="etile et-${st}" data-et="${go[k]}"><span class="etn">${n}</span><b>${b.off?b.off+' offline':b.warn?b.warn+' warning':'All online'}</b><span class="etbar"><i style="width:${p.toFixed(1)}%"></i></span><span class="etc">${dot('ok')}${b.ok}${b.warn?` ${dot('warn')}${b.warn}`:''}${b.off?` ${dot('off')}${b.off}`:''} <em>of ${b.n}</em></span></button>`}).join('')}</div>`}
+function tiles(snap){const go={net:'net',ctl:'map',light:'light',clim:'clim',sens:'sl',lock:'sl',av:'av',pa:'pf',fire:'pf',em:'em',srv:'srv'},p=pmStats(),ps=p.over?'warn':'ok';
+ return`<div class="etiles">${CATS.map(([k,n])=>{const b=snap.by[k],p=b.n?b.ok/b.n*100:100,st=b.off?'off':b.warn?'warn':'ok';return`<button type="button" class="etile et-${st}" data-et="${go[k]}"><span class="etn">${n}</span><b>${b.off?b.off+' offline':b.warn?b.warn+' warning':'All online'}</b><span class="etbar"><i style="width:${p.toFixed(1)}%"></i></span><span class="etc">${dot('ok')}${b.ok}${b.warn?` ${dot('warn')}${b.warn}`:''}${b.off?` ${dot('off')}${b.off}`:''} <em>of ${b.n}</em></span></button>`}).join('')}<button type="button" class="etile et-${ps}" data-et="mnt"><span class="etn">Planned maintenance</span><b>${p.over?p.over+' overdue':'On schedule'}</b><span class="etbar"><i style="width:${p.comp}%"></i></span><span class="etc">${p.comp}% on time <em>· ${p.week} due this week</em></span></button></div>`}
 function simCard(){const H2=hotel(),fl=Array.from({length:18},(_,i)=>20+i),e=E();
  const sel=(id,v,arr,lab)=>`<select id="${id}" aria-label="${lab}">${arr.map(x=>`<option value="${x}" ${+x===+v?'selected':''}>${x}</option>`).join('')}</select>`;
  return`<section class="card esim"><div class="eh"><h2>Presenter simulations</h2><p class="emut">Trigger a fault, then fix it live from this page. Everything also reaches reception.</p></div>
- <div class="esr"><span>Floor</span>${sel('esF',simF,fl,'Floor')}<button type="button" class="rb" data-es="sw">${e.sw[simF]?'Restore floor switch':'Floor switch down'}</button></div>
+ <div class="esr"><span>Floor</span>${sel('esF',simF,fl,'Floor')}<button type="button" class="rb" data-es="sw">${e.sw[simF]?'Restore floor switch':'Floor switch down'}</button><button type="button" class="rb" data-es="em">Emergency light failure</button></div>
  <div class="esr"><span>Suite</span>${sel('esN',simNo,H2.map(q=>q.no),'Suite')}<button type="button" class="rb" data-es="proc">${e.proc[simNo]?'Processor back online':'Processor offline'}</button><button type="button" class="rb" data-es="tv">TV offline</button><button type="button" class="rb" data-es="sens">Sensor failure</button><button type="button" class="rb" data-es="lock">Lock battery low</button></div>
  <div class="esr"><button type="button" class="rb" data-es="pa">PA amplifier fault</button><button type="button" class="rb" data-es="fw">Firmware update pending</button></div>
  <div class="esr efire"><span>Fire floor</span>${sel('esFire',fireF,fl,'Fire floor')}<button type="button" class="rb ${e.fire?'':'efb'}" data-es="fire">${e.fire?'Reset fire alarm':'Fire alarm activation'}</button></div>
@@ -2167,16 +2198,148 @@ function srvTab(snap){const e=E(),busy=e.fire||Object.keys(e.sw).length?1:0;
  return`<div class="ekp2">${M2.map(([l,v])=>`<div class="kpi"><b class="ekv">${v}</b><span>${l}</span></div>`).join('')}</div>
  <div class="eg2"><section class="card"><div class="eh"><h2>Servers and operator PCs</h2><p class="emut">Physical head-end server on site · not a virtual machine</p></div>${devTable(snap.L.filter(x=>x.d.id.startsWith('SRV:')))}</section>
  <section class="card"><div class="eh"><h2>Integrations</h2><p class="emut">Also on the reception Systems card, with the Opera bypass</p></div>${devTable(snap.L.filter(x=>x.d.id.startsWith('INT:')))}</section></div>`}
-function mntTab(snap){const e=E();
- const PM=[['Fan coil filters, floors 20–25','Climate','Monthly',-2,'Overdue'],['Fan coil filters, floors 26–31','Climate','Monthly',5,'Scheduled'],['Lock batteries below 30%','Door locks','Monthly',3,'Scheduled'],['Occupancy sensor walk test, 10% sample','Sensors','Quarterly',12,'Scheduled'],['Processor and panel firmware review','Control','Quarterly',18,'Scheduled'],['PA amplifier and speaker line test','PA','Quarterly',9,'Scheduled'],['Fire cause and effect test with fire contractor','Fire alarm','Annual',41,'Scheduled'],['Head-end backup restore test','Servers','Quarterly',26,'Scheduled'],['DALI emergency and lamp audit','Lighting','Half-yearly',33,'Scheduled']];
- const cnt={};snap.L.forEach(({d})=>{if(d.b)return;const m=model(d);cnt[m]=(cnt[m]||0)+1});
+/* ---------- emergency lighting ---------- */
+const isFit=d=>d.id.startsWith('EM:')&&!d.id.startsWith('EM:gw');
+const emArea=d=>d.f?'F'+d.f:'B';
+const emScopeName=s=>s==='all'?'All areas':s==='B'?'Podium and car park':'Floor '+s.slice(1);
+const inScope=(d,s)=>s==='all'||emArea(d)===s;
+const dfmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const dshort=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const T0=()=>{const d=new Date();d.setHours(0,0,0,0);return+d};
+function mtN(k){const st=(S().staff||[]).filter(x=>x.role==='mt');return st.length?st[rr(k,st.length)].name:'Duty engineer'}
+function nextFirst(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+(n.getDate()===1&&n.getHours()<3?0:1),1,3,0);return+d}
+function lastFirst(){const n=new Date();let d=new Date(n.getFullYear(),n.getMonth(),1,3,0);if(+d>Date.now())d=new Date(n.getFullYear(),n.getMonth()-1,1,3,0);return+d}
+function nextDur(){const n=new Date();let d=new Date(n.getFullYear(),2,14,2,0);if(+d<=Date.now())d=new Date(n.getFullYear()+1,2,14,2,0);return+d}
+function lastDur(){const n=new Date();let d=new Date(n.getFullYear(),2,14,2,0);if(+d>Date.now())d=new Date(n.getFullYear()-1,2,14,2,0);return+d}
+function emFaults(){const t=m=>Date.now()-m*6e4;return{
+ 'EM:24:c07':{s:'off',why:'Did not light on battery at the monthly function test',t:lastFirst()+12e4},
+ 'EM:31:x02':{s:'off',why:'Exit sign LED failure at the monthly function test',t:lastFirst()+18e4},
+ 'EM:22:l03':{s:'off',why:'No response on DALI · check the bus wiring',t:t(2900)},
+ 'EM:35:s1':{s:'warn',why:'Battery capacity 61% · replace at the next service',t:t(9000)},
+ 'EM:B:cp04':{s:'warn',why:'Charging fault · battery not holding charge',t:t(1500)}}}
+function emSeed(){const R2=[],lf=lastFirst(),n=new Date(lf);
+ const hist=[[],[['EM:B:cp11','Did not light on battery']],[['EM:29:l02','Exit sign LED failure'],['EM:20:c05','Did not light on battery']],[['EM:B:boh07','Did not light on battery']],[],[['EM:33:x01','Exit sign LED failure']]];
+ for(let i=0;i<6;i++){const t=+new Date(n.getFullYear(),n.getMonth()-i,1,3,0);
+  R2.push({id:'S'+i,t:t+9e5,type:'fn',scope:'all',n:500,fail:i===0?[['EM:24:c07','Did not light on battery'],['EM:31:x02','Exit sign LED failure']]:hist[i],warn:i===0?[['EM:35:s1','Battery capacity 61%']]:[],sign:i===0?null:{who:mtN('em'+i),t:t+(26+rr('s'+i,40))*36e5},fixed:i>0})}
+ const ld=lastDur();R2.push({id:'SD',t:ld+3*36e5+12e5,type:'dur',scope:'all',n:500,fail:[['EM:B:cp02','Battery lasted 41 min of 180 min'],['EM:26:c09','Battery lasted 2 h 10 min of 3 h'],['EM:B:pl03','Battery lasted 1 h 05 min of 3 h'],['EM:36:l05','Battery lasted 1 h 48 min of 3 h']],warn:[],sign:{who:mtN('dur'),t:ld+30*36e5},fixed:true});
+ R2.sort((a,b)=>b.t-a.t);
+ return{rep:R2,run:null,bat:{},wo:{'EM:24:c07':'CM-1031'},found:0}}
+function emBat(d){const e=E(),o=e.em.bat[d.id];if(o!=null)return o;const f=e.f[d.id];if(f){if(/[Cc]harging/.test(f.why))return 34;if(/capacity/.test(f.why))return 61;if(/duration/.test(f.why))return 29;if(/battery/.test(f.why))return 18}
+ const v=rr(d.id+'bat',1000)/1000;return Math.round(100-34*Math.pow(v,5))}
+const batC=b=>b<50?'#e3405f':b<70?'#e0a100':'#22a35a';
+let emSc='all',emOpen=null;
+function emFinish(force){const e=E(),r=e.em.run;if(!r||Date.now()<r.end+(r.by===CIDE||force?0:4000))return false;e.em.run=null;
+ if(r.type==='dur'&&(r.scope==='all'||r.scope==='F27')&&!e.f['EM:27:c04']&&!e.em.found){e.f['EM:27:c04']={s:'off',why:'Battery failed the duration test · lasted 52 min of 3 h',t:Date.now()};e.em.found=1}
+ const fits=all().filter(d=>isFit(d)&&inScope(d,r.scope)),bad=fits.filter(d=>e.f[d.id]&&e.f[d.id].s==='off'),wn=fits.filter(d=>e.f[d.id]&&e.f[d.id].s==='warn');
+ const id='R'+r.start;if(!e.em.rep.some(x=>x.id===id))e.em.rep.unshift({id,t:Date.now(),type:r.type,scope:r.scope,n:fits.length,fail:bad.map(d=>[d.id,e.f[d.id].why]),warn:wn.map(d=>[d.id,e.f[d.id].why]),sign:null});
+ emOpen=id;const tn=r.type==='dur'?'Duration test':'Function test';
+ A.notify('ENG',bad.length?'fault':'info',`Emergency lighting ${tn.toLowerCase()} · ${emScopeName(r.scope)} · ${fits.length-bad.length} passed, ${bad.length} failed`);
+ done(`Emergency lighting ${tn.toLowerCase()} finished · ${emScopeName(r.scope)} · ${fits.length} fittings, ${bad.length} failed · report ready for sign-off`);return true}
+const CIDE=Math.random().toString(36).slice(2);
+function emTab(snap){const e=E(),F=snap.L.filter(x=>isFit(x.d)),G=snap.L.filter(x=>x.d.id.startsWith('EM:gw'));
+ const fail=F.filter(x=>x.st.s==='off'),warn=F.filter(x=>x.st.s==='warn'),bats=F.map(x=>emBat(x.d)),low=bats.filter(b=>b<70).length;
+ const lastM=e.em.rep.find(r=>r.type==='fn'),run=e.em.run,now=Date.now();
+ const K=[['Fittings monitored',F.length,''],['Working',F.length-fail.length,'#0a7d6f'],['Failed',fail.length,fail.length?'#b0213e':''],['Warnings',warn.length,warn.length?'#a46a00':''],['Batteries below 70%',low,low?'#a46a00':''],['Last function test',lastM?dshort(lastM.t):'—',''],['Next function test',dshort(nextFirst()),''],['Next duration test',dshort(nextDur()),'']];
+ const areas=['F37','F36','F35','F34','F33','F32','F31','F30','F29','F28','F27','F26','F25','F24','F23','F22','F21','F20','B'];
+ const gwOf=a=>a==='B'?'EM:gw7':'EM:gw'+(Math.floor((+a.slice(1)-20)/3)+1);
+ const row=a=>{const L=F.filter(x=>emArea(x.d)===a),f=L.filter(x=>x.st.s==='off').length,w=L.filter(x=>x.st.s==='warn').length,mb=Math.min(...L.map(x=>emBat(x.d))),g=G.find(x=>x.d.id===gwOf(a));
+  return`<tr class="${f?'es-off':w?'es-warn':''}"><td><b>${a==='B'?'Podium and car park':'Floor '+a.slice(1)}</b></td><td>${L.length}</td><td>${L.length-f}</td><td>${f?`<span class="eold">${f}</span>`:'0'}</td><td>${w||'0'}</td><td><span class="ebat"><i style="width:${mb}%;background:${batC(mb)}"></i></span> ${mb}%</td><td class="nowrap">${dot(g?g.st.s:'ok')} ${esc(g?g.d.name.replace('Emergency lighting gateway','Gateway'):'')}</td></tr>`};
+ const opts=['all'].concat(areas.slice().reverse()).map(a=>`<option value="${a}" ${a===emSc?'selected':''}>${emScopeName(a)}</option>`).join('');
+ let prog='';if(run){const p=Math.min(1,(now-run.start)/(run.end-run.start)),n=F.filter(x=>inScope(x.d,run.scope)).length;prog=`<div class="eprog"><i style="width:${(p*100).toFixed(0)}%"></i></div><p class="emut"><b>${run.type==='dur'?'Duration test':'Function test'} · ${esc(emScopeName(run.scope))}</b> · ${Math.round(p*n)} of ${n} fittings ${run.type==='dur'?'on battery':'checked'}${run.type==='dur'?` · ${Math.floor(p*180/60)} h ${pad(Math.round(p*180%60))} min of 3 h (accelerated for the demo)`:''}</p>`}
+ const fl=fail.concat(warn);
+ const B=[['90–100%',b=>b>=90],['80–89%',b=>b>=80&&b<90],['70–79%',b=>b>=70&&b<80],['50–69%',b=>b>=50&&b<70],['Below 50%',b=>b<50]],bm=Math.max(...B.map(([,f])=>bats.filter(f).length));
+ const rep=e.em.rep.find(r=>r.id===emOpen);
+ return`<div class="ekp2">${K.map(([l,v,c])=>`<div class="kpi"><b class="ekv" ${c?`style="color:${c}"`:''}>${v}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="eg2"><section class="card"><div class="eh"><h2>Emergency lighting by area</h2><p class="emut">Self-contained LED emergency luminaires and exit signs, rated 3 hours, monitored by DALI-2 emergency gateways (IEC 62386-202) · SS 563 and the SCDF Fire Code</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Area</th><th>Fittings</th><th>Working</th><th>Failed</th><th>Warnings</th><th>Lowest battery</th><th>Gateway</th></tr></thead><tbody>${areas.map(row).join('')}</tbody></table></div></section>
+ <div><section class="card"><div class="eh"><h2>Run a test</h2><p class="emut">Automatic schedule: function test on the 1st of every month at 03:00, full 3-hour duration test every March. You can also start one now.</p></div>
+ <div class="esr"><span>Area</span><select id="emSc" aria-label="Test area">${opts}</select></div>
+ <div class="esr"><button type="button" class="rb" data-ea="emtest" data-t="fn" ${run?'disabled':''}>Function test</button><button type="button" class="rb" data-ea="emtest" data-t="dur" ${run?'disabled':''}>Duration test (3 h)</button>${run?`<button type="button" class="rb ghost" data-ea="emstop">Stop test</button>`:''}</div>
+ ${prog||'<p class="emut">Duration tests run alternate fittings, so half of every area stays charged in case of a real power failure. In this demo a 3-hour test takes 12 seconds.</p>'}</section>
+ <section class="card"><div class="eh"><h2>Battery health</h2><p class="emut">Capacity measured at the last duration test</p></div><div class="ehist">${B.map(([l,f])=>{const c=bats.filter(f).length;return`<div><span>${l}</span><i><b style="width:${bm?c/bm*100:0}%;background:${l==='Below 50%'?'#e3405f':l==='50–69%'?'#e0a100':'#22a35a'}"></b></i><em>${c}</em></div>`}).join('')}</div>${low?`<p class="emut">${low} batteries are below 70% · plan replacement at the next service.</p>`:''}</section></div></div>
+ <section class="card"><div class="eh"><h2>Faulty fittings</h2><p class="emut">Retest from here, record a battery change, or raise a work order for the engineers</p></div>${fl.length?`<div class="etw"><table class="tbl etb"><thead><tr><th>Fitting</th><th>Fault</th><th>Battery</th><th></th></tr></thead><tbody>${fl.map(({d,st})=>{const b=emBat(d),wo=e.em.wo[d.id];return`<tr class="es-${st.s}"><td><b>${esc(d.name)}</b><small>${esc(d.loc)} · ${esc(d.model)}</small></td><td><span class="nowrap">${dot(st.s)} ${SL[st.s]}</span><small>${esc(st.why||'')}${st.t?' · '+ago(st.t):''}</small></td><td class="nowrap"><span class="ebat"><i style="width:${b}%;background:${batC(b)}"></i></span> ${b}%</td>
+ <td class="eact"><button type="button" data-ea="emre" data-id="${d.id}">Retest</button><button type="button" data-ea="embat" data-id="${d.id}">Battery or lamp replaced</button>${wo?`<button type="button" class="elink" data-ea="pmgo" data-id="${wo}">${wo}</button>`:`<button type="button" data-ea="emwo" data-id="${d.id}">Raise work order</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="emut">Every fitting passed.</p>'}</section>
+ <section class="card"><div class="eh"><h2>Test reports</h2><p class="emut">Kept for the fire safety manager and SCDF inspections · open a report to print it or save it as a PDF</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Date</th><th>Test</th><th>Area</th><th>Tested</th><th>Passed</th><th>Failed</th><th>Signed off</th><th></th></tr></thead><tbody>${e.em.rep.map(r=>`<tr class="${r.id===emOpen?'esel':''}"><td class="nowrap">${dfmt(r.t)}<small>${hm(r.t)}</small></td><td>${r.type==='dur'?'Duration (3 h)':'Function'}</td><td>${esc(emScopeName(r.scope))}</td><td>${r.n}</td><td>${r.n-r.fail.length}</td><td>${r.fail.length?`<span class="eold">${r.fail.length}</span>`:'0'}</td><td>${r.sign?`<span class="ems on">${esc(r.sign.who)}</span>`:'<span class="ems bad">Awaiting sign-off</span>'}</td><td class="eact"><button type="button" data-ea="emview" data-id="${r.id}">${r.id===emOpen?'Hide':'View report'}</button></td></tr>`).join('')}</tbody></table></div></section>
+ ${rep?emReport(rep):''}`}
+function emReport(r){const e=E(),dv=id=>findDev(id)||{name:id,loc:''};
+ const rows=(L,k)=>L.map(([id,why])=>{const d=dv(id),fx=!e.f[id];return`<tr><td><b>${esc(d.name)}</b><small>${esc(d.loc)}</small></td><td>${esc(why)}</td><td>${k==='w'?'Monitor':fx||r.fixed?'<span class="ems on">Repaired</span>':e.em.wo[id]?`<span class="ems">Work order ${e.em.wo[id]}</span>`:'<span class="ems bad">Open</span>'}</td></tr>`}).join('');
+ return`<section class="card erep" id="emrep"><div class="eh"><h2>Emergency lighting test report</h2><div class="eact"><button type="button" class="rb" data-ea="emprint">Print or save as PDF</button>${r.sign?'':`<button type="button" class="rb" data-ea="emsign" data-id="${r.id}">Sign off</button>`}<button type="button" class="rb ghost" data-ea="emview" data-id="${r.id}">Close</button></div></div>
+ <div class="erg"><div><span>Building</span><b>Crockfords Tower · Resorts World Sentosa</b></div><div><span>Test</span><b>${r.type==='dur'?'Annual full-duration test (3 h)':'Monthly function test'}</b></div><div><span>Date</span><b>${dfmt(r.t)} · ${hm(r.t)}</b></div><div><span>Area</span><b>${esc(emScopeName(r.scope))}</b></div>
+ <div><span>Method</span><b>${r.type==='dur'?'Automatic from the DALI-2 emergency gateways · alternate fittings on battery for the full rated duration':'Automatic from the DALI-2 emergency gateways · simulated mains failure, each fitting checked on battery'}</b></div><div><span>Standard</span><b>SS 563 · SCDF Fire Code, chapter 8</b></div>
+ <div><span>Result</span><b>${r.n} tested · ${r.n-r.fail.length} passed · ${r.fail.length} failed${r.warn.length?' · '+r.warn.length+' warning'+(r.warn.length>1?'s':''):''}</b></div><div><span>Signed off</span><b>${r.sign?esc(r.sign.who)+' · '+dfmt(r.sign.t):'Awaiting sign-off'}</b></div></div>
+ ${r.fail.length?`<h3 class="eh3">Failed fittings</h3><div class="etw"><table class="tbl etb"><thead><tr><th>Fitting</th><th>Result</th><th>Action</th></tr></thead><tbody>${rows(r.fail,'f')}</tbody></table></div>`:'<p>All fittings passed.</p>'}
+ ${r.warn.length?`<h3 class="eh3">Warnings</h3><div class="etw"><table class="tbl etb"><thead><tr><th>Fitting</th><th>Result</th><th>Action</th></tr></thead><tbody>${rows(r.warn,'w')}</tbody></table></div>`:''}
+ <p class="emut">Generated by the Wave-AVI GRMS from the emergency lighting gateways. Sample data for the demo.</p></section>`}
+
+/* ---------- planned maintenance system ---------- */
+const PML=[
+ ['em-m','Emergency lighting monthly function test','Emergency lighting',30,'Monthly',null,1,'All 500 fittings, automatic at 03:00',['Automatic test runs from the DALI-2 gateways','Review failed fittings and raise work orders','Sign off the test report']],
+ ['em-a','Emergency lighting 3-hour duration test','Emergency lighting',365,'Annual',null,6,'All 500 fittings, alternate halves',['Run alternate fittings so half of every area stays charged','Check every fitting reaches its rated 3 hours','Replace failed batteries and retest','Sign off the report for the fire safety manager']],
+ ['fa-w','Fire alarm weekly call point test','Fire alarm',7,'Weekly',2,1,'One call point per zone, rotating · fire contractor',['Activate one call point per zone, rotating','Confirm GRMS, PA and the repeater panel received the signal','Reset at the panel and record in the log book']],
+ ['pava-m','PA / VA evacuation message test','PA system',30,'Monthly',-1,1,'All 25 zones, out of hours',['Play the alert and evacuation messages to each zone','Check intelligibility on corridors 20–37','Record the results']],
+ ['pa-q','PA amplifier and speaker line test','PA system',90,'Quarterly',9,3,'6 amplifiers, 25 zones',['Measure line impedance on every zone','Switch to the standby amplifier and back','Check the battery backup of the VA controller']],
+ ['fcu-a','Fan coil filter cleaning, floors 20–25','Climate',30,'Monthly',-3,8,'84 fan coils',['Clean or replace filters','Check condensate drain and tray','Record filter hours on the dashboard']],
+ ['fcu-b','Fan coil filter cleaning, floors 26–31','Climate',30,'Monthly',5,8,'84 fan coils',['Clean or replace filters','Check condensate drain and tray','Record filter hours on the dashboard']],
+ ['fcu-c','Fan coil filter cleaning, floors 32–37','Climate',30,'Monthly',12,8,'84 fan coils',['Clean or replace filters','Check condensate drain and tray','Record filter hours on the dashboard']],
+ ['tst-q','Thermostat calibration check, 10% sample','Climate',90,'Quarterly',20,4,'26 thermostats',['Compare against a calibrated reference','Recalibrate any reading more than 0.5 °C out','Record results']],
+ ['lock-m','Door lock batteries below 30%','Door locks',30,'Monthly',3,3,'Locks listed on Sensors & locks',['Replace batteries below 30%','Test with a guest card and an engineering card','Confirm the battery level updates on the dashboard']],
+ ['sens-q','Occupancy sensor walk test, 10% sample','Sensors',90,'Quarterly',12,4,'25 suites',['Walk test each sensor in the living room and bedroom','Check the suite changes to occupied on the dashboard','Adjust sensitivity where needed']],
+ ['tp-m','Touch panels and bedside iPads: clean and check','Control',30,'Monthly',0,6,'252 panels and iPads',['Clean screens with approved wipes','Check the iPad is charging and on the latest app','Test scenes from each panel']],
+ ['fw-q','Processor and panel firmware review','Control',90,'Quarterly',18,2,'All Crestron devices',['Check the approved firmware list','Schedule updates out of hours','Back up programs before any update']],
+ ['dali-h','DALI lamp and driver audit','Lighting',182,'Half-yearly',33,6,'All DALI drivers',['Review lamp failure reports','Replace failed lamps and drivers','Confirm every driver reports on DALI']],
+ ['sh-h','Curtain and shade motor inspection','Lighting',182,'Half-yearly',47,8,'378 motors',['Check limits and quiet operation','Clean tracks','Test from the keypad and the iPad']],
+ ['tv-q','TV, IPTV and casting check','TV & entertainment',90,'Quarterly',15,5,'252 TVs, 252 players',['Check the channel line-up and welcome screen','Update firmware where approved','Test casting from a phone']],
+ ['net-m','Network health review: switches, PoE and Wi-Fi','Network',30,'Monthly',8,2,'Core, 18 floor stacks, 144 access points',['Review port errors and PoE budget','Check Wi-Fi coverage reports','Confirm the configuration backup ran']],
+ ['patch-m','Server and operator PC security patching','Servers',30,'Monthly',10,2,'Head-end server, 3 operator PCs',['Apply approved patches out of hours','Reboot in turn and check services','Record the patch level']],
+ ['bk-q','Head-end backup restore test','Servers',90,'Quarterly',26,3,'Head-end server and backup NAS',['Restore last night\'s backup to the test machine','Check room programs and settings are complete','Record the result']],
+ ['ups-h','UPS battery discharge test','Servers',182,'Half-yearly',60,2,'IT room UPS',['Run the UPS on battery for 10 minutes','Check runtime against the rating','Record the result']],
+ ['fce-a','Fire cause and effect test with the fire contractor','Fire alarm',365,'Annual',41,8,'All 22 floors',['Activate a detector on each floor','Check lights to 100%, curtains open and evacuation messages','Check PA evacuation and alert zones','Reset and sign off with the fire contractor']]];
+const pmNext=L=>L[0]==='em-m'?Math.round((nextFirst()-T0())/864e5-.125):L[0]==='em-a'?Math.round((nextDur()-T0())/864e5-.08):L[5];
+function pmSeed(){const t0=T0(),W=[],now=Date.now();
+ const mk=(L,d,st,x)=>Object.assign({id:'',k:L[0],t:L[1],sys:L[2],fl:L[4],hrs:L[6],scope:L[7],due:t0+d*864e5,st,chk:L[8].map(()=>st==='done'),who:st==='done'?mtN(L[0]+d):null},x||{});
+ PML.forEach(L=>{const fq=L[3],nx=pmNext(L);
+  let D=[];if(L[0]==='em-m'){const n=new Date();for(let i=-3;i<=1;i++)D.push(Math.round((+new Date(n.getFullYear(),n.getMonth()+i,1)-t0)/864e5))}
+  else if(L[0]==='em-a')D=[Math.round((lastDur()-t0)/864e5-.08),nx];else{for(let d=nx-fq;d>=-Math.max(90,fq);d-=fq)D.push(d);for(let d=nx;d<=35||d===nx;d+=fq)D.push(d)}
+  D.forEach(d=>{if(d<0){const late=rr(L[0]+d,30)===0?1+rr(L[0]+d+'l',2):0;W.push(mk(L,d,'done',{done:Math.min(now-36e5,t0+(d+late)*864e5+(L[0]==='em-m'?3.25:9+rr(L[0]+d,8))*36e5),late:late>0,who:L[0]==='em-m'?'Automatic · DALI-2':mtN(L[0]+d)}))}else W.push(mk(L,d,'sched'))})});
+ let n=400;W.sort((a,b)=>a.due-b.due).forEach(w=>w.id='PM-'+(++n));
+ const tp=W.find(w=>w.k==='tp-m'&&w.st==='sched');if(tp){tp.st='prog';tp.who=mtN('tp');tp.start=now-75*6e4;tp.chk=tp.chk.map((_,i)=>i<1)}
+ W.push({id:'CM-1031',corr:1,dev:'EM:24:c07',t:'Replace battery · Emergency luminaire C07, Floor 24 corridor',sys:'Emergency lighting',fl:'Corrective',hrs:1,scope:'Found at the monthly function test',due:t0+2*864e5,st:'sched',who:mtN('cm'),chk:[0,0,0,0],items:['Isolate the fitting and replace the battery pack','Leave to charge for 24 hours','Run a function test from the dashboard','Record the repair in the emergency lighting log']});
+ return{wo:W,n,c:1031}}
+const chkOf=w=>w.items||(PML.find(L=>L[0]===w.k)||[])[8]||[];
+function woState(w){if(w.st==='done')return['done','Done '+dshort(w.done)+(w.late?' · late':'')];if(w.st==='prog')return['prog','In progress · '+(w.who||'')];const t0=T0();if(w.due<t0)return['over','Overdue '+Math.round((t0-w.due)/864e5)+' d'];if(w.due<t0+864e5)return['today','Due today'];return['sched','Scheduled']}
+function pmStats(){const pm=E().pm,t0=T0(),W=pm.wo;
+ const due90=W.filter(w=>w.due>=t0-90*864e5&&w.due<t0&&!w.corr),ontime=due90.filter(w=>w.st==='done'&&!w.late).length;
+ return{comp:due90.length?Math.round(ontime/due90.length*100):100,over:W.filter(w=>w.st!=='done'&&w.due<t0).length,week:W.filter(w=>w.st!=='done'&&w.due>=t0&&w.due<t0+7*864e5).length,prog:W.filter(w=>w.st==='prog').length,done30:W.filter(w=>w.st==='done'&&w.done>Date.now()-30*864e5).length,corr:W.filter(w=>w.corr&&w.st!=='done').length,hrs:W.filter(w=>w.st!=='done'&&w.due<t0+7*864e5).reduce((s,w)=>s+(w.hrs||0),0)}}
+let mt='wo',pmF='due14',pmSys='all',pmOpen=null;
+const SYSL=['Emergency lighting','Fire alarm','PA system','Climate','Door locks','Sensors','Control','Lighting','TV & entertainment','Network','Servers'];
+function woList(){const pm=E().pm,t0=T0();
+ const L=pm.wo.filter(w=>(pmSys==='all'||w.sys===pmSys)&&({due14:w.st!=='done'&&w.due<t0+14*864e5,over:w.st!=='done'&&w.due<t0,prog:w.st==='prog',corr:w.corr&&w.st!=='done',open:w.st!=='done',done:w.st==='done'}[pmF]))
+  .sort((a,b)=>pmF==='done'?b.done-a.done:a.due-b.due).slice(0,pmF==='done'?40:80);
+ const F2=[['due14','Next 14 days'],['over','Overdue'],['prog','In progress'],['corr','Corrective'],['open','All open'],['done','Completed']];
+ return`<div class="esr epmf">${F2.map(([k,l])=>`<button type="button" class="echip ${pmF===k?'on':''}" data-ea="pmf" data-f="${k}">${l}</button>`).join('')}<select id="pmSys" aria-label="System"><option value="all">All systems</option>${SYSL.map(s=>`<option ${s===pmSys?'selected':''}>${s}</option>`).join('')}</select></div>
+ ${L.length?`<ul class="ewol">${L.map(w=>{const [s,txt]=woState(w),op=w.id===pmOpen,it=chkOf(w),nd=w.chk.filter(Boolean).length;return`<li class="ewo ew-${s} ${op?'open':''}"><button type="button" class="ewoh" data-ea="pmopen" data-id="${w.id}" aria-expanded="${op}"><span class="ewid">${w.id}</span><span class="ewt"><b>${esc(w.t)}</b><small>${esc(w.sys)} · ${esc(w.fl)} · due ${dshort(w.due)}${w.st!=='done'&&it.length?` · ${nd} of ${it.length} steps`:''}</small></span><span class="ews">${esc(txt)}</span></button>
+ ${op?`<div class="ewob"><div class="erg"><div><span>Scope</span><b>${esc(w.scope||'')}</b></div><div><span>Estimated time</span><b>${w.hrs} h</b></div><div><span>Assigned</span><b>${esc(w.who||'Not assigned')}</b></div><div><span>Due</span><b>${dfmt(w.due)}</b></div></div>
+ <div class="ewck">${it.map((x,i)=>`<label><input type="checkbox" data-ea="pmchk" data-id="${w.id}" data-i="${i}" ${w.chk[i]?'checked':''} ${w.st==='done'?'disabled':''}> ${esc(x)}</label>`).join('')}</div>
+ ${w.st==='done'?`<p class="emut">Completed ${dfmt(w.done)} ${hm(w.done)} by ${esc(w.who||'')}${w.late?' · after the due date':''}.</p>`:`<div class="esr">${w.st==='prog'?'':`<button type="button" class="rb" data-ea="pmstart" data-id="${w.id}">Start</button>`}<button type="button" class="rb" data-ea="pmdone" data-id="${w.id}">Complete and sign off</button><button type="button" class="rb ghost" data-ea="pmmove" data-id="${w.id}">Move 7 days</button></div>`}</div>`:''}</li>`}).join('')}</ul>`:'<p class="emut">No work orders here.</p>'}`}
+function calView(){const pm=E().pm,t0=T0(),wd=(new Date(t0).getDay()+6)%7,mon=t0-wd*864e5,days=Array.from({length:28},(_,i)=>mon+i*864e5);
+ return`<div class="etw"><div class="ecal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(h=>`<div class="ech">${h}</div>`).join('')}${days.map((d,i)=>{const L=pm.wo.filter(w=>w.due>=d&&w.due<d+864e5&&(w.st!=='done'||d<t0+864e5));const dt=new Date(d);
+  return`<div class="ecd ${d===t0?'tdy':''} ${d<t0?'pst':''}"><span class="ecn">${dt.getDate()===1||i===0?dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):dt.getDate()}</span>${L.map(w=>`<button type="button" class="ecw ew-${woState(w)[0]}" data-ea="pmgo" data-id="${w.id}" title="${esc(w.id+' · '+w.t)}">${esc(w.t)}</button>`).join('')}</div>`}).join('')}</div></div>
+ <p class="emut elg"><span>${dot('off')} Overdue</span><span>${dot('busy')} In progress</span><span>${dot('warn')} Due today</span><span><i class="ed" style="background:#9aa5b1"></i> Scheduled</span><span>${dot('ok')} Done</span></p>`}
+function libView(){const pm=E().pm,t0=T0();
+ return`<div class="etw"><table class="tbl etb"><thead><tr><th>Task</th><th>System</th><th>Frequency</th><th>Last done</th><th>Next due</th><th>On time, last 90 days</th><th>Hours</th></tr></thead><tbody>${PML.map(L=>{const W=pm.wo.filter(w=>w.k===L[0]),ld=W.filter(w=>w.st==='done').sort((a,b)=>b.done-a.done)[0],nx=W.filter(w=>w.st!=='done').sort((a,b)=>a.due-b.due)[0],d9=W.filter(w=>w.due>=t0-90*864e5&&w.due<t0),ot=d9.filter(w=>w.st==='done'&&!w.late).length;
+  return`<tr class="${nx&&nx.due<t0?'es-off':''}"><td><b>${esc(L[1])}</b><small>${esc(L[7])}</small></td><td>${esc(L[2])}</td><td>${L[4]}</td><td class="nowrap">${ld?dshort(ld.done):'—'}</td><td class="nowrap">${nx?`<button type="button" class="elink" data-ea="pmgo" data-id="${nx.id}">${dshort(nx.due)}</button>${nx.due<t0?' <span class="eold">overdue</span>':''}`:'—'}</td><td>${d9.length?ot+' of '+d9.length:'—'}</td><td>${L[6]}</td></tr>`}).join('')}</tbody></table></div>`}
+function swapsSpares(snap){const e=E();const cnt={};snap.L.forEach(({d})=>{if(d.b)return;const m=model(d);cnt[m]=(cnt[m]||0)+1});
  const SP=Object.entries(cnt).filter(([m])=>!/DALI-2 LED|fan coil|iPad/.test(m)).map(([m,n])=>{const need=Math.ceil(n*.05),have=e.stock[m]!=null?e.stock[m]:need+(rr(m,3)===0?-1:rr(m,3));return{m,n,need,have}});
- const outd=snap.L.filter(x=>fwOld(x.d)).length;
- return`<div class="eg2"><section class="card"><div class="eh"><h2>Preventive maintenance</h2></div><div class="etw"><table class="tbl etb"><thead><tr><th>Task</th><th>System</th><th>Frequency</th><th>Due</th><th>Status</th></tr></thead><tbody>${PM.map(([t,s,f,d,st])=>`<tr><td>${t}</td><td>${s}</td><td>${f}</td><td>${day(d)}</td><td><span class="ems ${st==='Overdue'?'bad':'on'}">${st}</span></td></tr>`).join('')}</tbody></table></div></section>
- <section class="card"><div class="eh"><h2>24-hour controller swaps</h2><p class="emut">RWS requires a faulty controller to be replaced within 24 hours from site spares</p></div>${e.swaps.length?`<div class="etw"><table class="tbl etb"><thead><tr><th>Suite</th><th>Device</th><th>Raised</th><th>Status</th></tr></thead><tbody>${e.swaps.slice().reverse().map(w=>{const left=w.start+864e5-Date.now();return`<tr><td>Suite ${w.no}</td><td>${esc(w.name)}</td><td>${hm(w.start)}</td><td>${w.done?`<span class="ems on">Swapped at ${hm(w.done)} · ${Math.max(1,Math.round((w.done-w.start)/6e4))} min</span>`:`<span class="ems bad">Open · ${Math.floor(left/36e5)} h ${Math.floor(left%36e5/6e4)} min left</span>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="emut">No swaps this week.</p>'}</section></div>
- <div class="eg2"><section class="card"><div class="eh"><h2>Spares on site</h2><p class="emut">5% spare controllers and 5% of every other field device, pre-programmed by room type</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Model</th><th>Installed</th><th>Required (5%)</th><th>In stock</th><th>Status</th></tr></thead><tbody>${SP.map(x=>`<tr><td>${esc(x.m)}</td><td>${x.n}</td><td>${x.need}</td><td>${x.have}</td><td><span class="ems ${x.have>=x.need?'on':'bad'}">${x.have>=x.need?'OK':'Reorder '+(x.need-x.have)}</span></td></tr>`).join('')}</tbody></table></div></section>
- <section class="card"><div class="eh"><h2>Firmware</h2><p class="emut">${outd?outd+' devices have an update available':'All devices on the approved version'}${e.fwWin&&outd?' · update scheduled '+e.fwWin:''}</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Model</th><th>Installed</th><th>Approved</th><th>Behind</th></tr></thead><tbody>${Object.entries(FW).map(([m,v])=>{const b=snap.L.filter(x=>model(x.d)===m&&fwOld(x.d)).length;return`<tr><td>${esc(m)}</td><td class="emono">${b?v[0]+' / '+v[1]:v[1]}</td><td class="emono">${v[1]}</td><td>${b?`<span class="eold">${b}</span>`:'0'}</td></tr>`}).join('')}</tbody></table></div>
- ${outd?`<div class="esr"><button type="button" class="rb" data-ea="fwwin">Schedule tonight 02:00–04:00</button><button type="button" class="rb" data-ea="fwnow">${e.fwRun&&e.fwRun>Date.now()?'Updating…':'Update now'}</button></div>`:''}</section></div>`}
+ return`<div class="eg2"><section class="card"><div class="eh"><h2>24-hour controller swaps</h2><p class="emut">RWS requires a faulty controller to be replaced within 24 hours from site spares</p></div>${e.swaps.length?`<div class="etw"><table class="tbl etb"><thead><tr><th>Suite</th><th>Device</th><th>Raised</th><th>Status</th></tr></thead><tbody>${e.swaps.slice().reverse().map(w=>{const left=w.start+864e5-Date.now();return`<tr><td>Suite ${w.no}</td><td>${esc(w.name)}</td><td>${hm(w.start)}</td><td>${w.done?`<span class="ems on">Swapped at ${hm(w.done)} · ${Math.max(1,Math.round((w.done-w.start)/6e4))} min</span>`:`<span class="ems bad">Open · ${Math.floor(left/36e5)} h ${Math.floor(left%36e5/6e4)} min left</span>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="emut">No swaps this week.</p>'}</section>
+ <section class="card"><div class="eh"><h2>Spares on site</h2><p class="emut">5% spare controllers and 5% of every other field device, pre-programmed by room type</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Model</th><th>Installed</th><th>Required (5%)</th><th>In stock</th><th>Status</th></tr></thead><tbody>${SP.map(x=>`<tr><td>${esc(x.m)}</td><td>${x.n}</td><td>${x.need}</td><td>${x.have}</td><td><span class="ems ${x.have>=x.need?'on':'bad'}">${x.have>=x.need?'OK':'Reorder '+(x.need-x.have)}</span></td></tr>`).join('')}</tbody></table></div></section></div>`}
+function fwView(snap){const e=E(),outd=snap.L.filter(x=>fwOld(x.d)).length;
+ return`<section class="card"><div class="eh"><h2>Firmware</h2><p class="emut">${outd?outd+' devices have an update available':'All devices on the approved version'}${e.fwWin&&outd?' · update scheduled '+e.fwWin:''}</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Model</th><th>Installed</th><th>Approved</th><th>Behind</th></tr></thead><tbody>${Object.entries(FW).map(([m,v])=>{const b=snap.L.filter(x=>model(x.d)===m&&fwOld(x.d)).length;return`<tr><td>${esc(m)}</td><td class="emono">${b?v[0]+' / '+v[1]:v[1]}</td><td class="emono">${v[1]}</td><td>${b?`<span class="eold">${b}</span>`:'0'}</td></tr>`}).join('')}</tbody></table></div>
+ ${outd?`<div class="esr"><button type="button" class="rb" data-ea="fwwin">Schedule tonight 02:00–04:00</button><button type="button" class="rb" data-ea="fwnow">${e.fwRun&&e.fwRun>Date.now()?'Updating…':'Update now'}</button></div>`:''}</section>`}
+function mntTab(snap){const p=pmStats();
+ const K=[['On time, last 90 days',p.comp+'%',p.comp>=95?'#1f8f5a':p.comp>=85?'#a46a00':'#b0213e'],['Overdue',p.over,p.over?'#b0213e':''],['Due in 7 days',p.week,''],['In progress',p.prog,'#3b8cff'],['Completed, last 30 days',p.done30,'#0a7d6f'],['Corrective open',p.corr,p.corr?'#a46a00':''],['Planned hours, next 7 days',p.hrs+' h','']];
+ const ST=[['wo','Work orders'],['cal','Calendar'],['lib','Task schedule'],['sw','Swaps and spares'],['fw','Firmware']];
+ return`<div class="ekp2">${K.map(([l,v,c])=>`<div class="kpi"><b class="ekv" ${c?`style="color:${c}"`:''}>${v}</b><span>${l}</span></div>`).join('')}</div>
+ <nav class="esub" aria-label="Maintenance sections">${ST.map(([k,l])=>`<button type="button" data-ea="mt" data-id="${k}" class="${mt===k?'on':''}">${l}</button>`).join('')}</nav>
+ ${{wo:()=>`<section class="card"><div class="eh"><h2>Planned maintenance work orders</h2><p class="emut">Generated from the task schedule. Completing one signs it off and books the next one automatically.</p></div>${woList()}</section>`,cal:()=>`<section class="card"><div class="eh"><h2>Maintenance calendar · next 4 weeks</h2><p class="emut">Tap a job to open its work order</p></div>${calView()}</section>`,lib:()=>`<section class="card"><div class="eh"><h2>Task schedule</h2><p class="emut">Every planned task, how often it runs and whether it was done on time</p></div>${libView()}</section>`,sw:()=>swapsSpares(snap),fw:()=>fwView(snap)}[mt]()}`}
 
 /* ---------- render ---------- */
 function render(){const box=$('engBody');if(!box||document.body.dataset.v!=='engineering')return;const ae=document.activeElement;if(ae&&ae.tagName==='SELECT'&&box.contains(ae))return;
@@ -2185,7 +2348,7 @@ function render(){const box=$('engBody');if(!box||document.body.dataset.v!=='eng
  $('etabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-et="${k}" class="${tab===k?'on':''}">${n}${k==='alm'&&al.length?` <em>${al.length}</em>`:''}</button>`).join('');
  const fire=E().fire;
  box.innerHTML=`${msg?`<div class="emsg">${esc(msg)}</div>`:''}${fire&&tab!=='pf'?`<div class="efire-b"><b>FIRE ALARM · FLOOR ${fire.f}</b><span>Activated ${hm(fire.t)} · cause and effect running</span><button type="button" class="rb" data-et="pf">Open fire alarm</button></div>`:''}`+
-  ({ov:()=>ov(snap,al),map:()=>mapTab(snap),net:()=>netTab(snap),light:()=>lightTab(snap),clim:()=>climTab(snap),sl:()=>slTab(snap),av:()=>avTab(snap),pf:()=>pfTab(snap),srv:()=>srvTab(snap),alm:()=>`<section class="card"><div class="eh"><h2>All alarms</h2><p class="emut">Critical first · acknowledge, assign an engineer or raise a GSMS ticket</p></div>${almTable(al)}</section>`,mnt:()=>mntTab(snap)}[tab])()}
+  ({ov:()=>ov(snap,al),map:()=>mapTab(snap),net:()=>netTab(snap),light:()=>lightTab(snap),clim:()=>climTab(snap),sl:()=>slTab(snap),av:()=>avTab(snap),pf:()=>pfTab(snap),srv:()=>srvTab(snap),alm:()=>`<section class="card"><div class="eh"><h2>All alarms</h2><p class="emut">Critical first · acknowledge, assign an engineer or raise a GSMS ticket</p></div>${almTable(al)}</section>`,em:()=>emTab(snap),mnt:()=>mntTab(snap)}[tab])()}
 window.renderEng=render;
 
 /* ---------- actions ---------- */
@@ -2193,7 +2356,7 @@ const findDev=id=>{for(const q of hotel())if(id.startsWith(q.no+':'))return suit
 const done=(t,room)=>{if(t)A.log(room||'ENG',t);A.save();A.renderAll()};
 const say=t=>{msg=t;render();clearTimeout(say.k);say.k=setTimeout(()=>{msg='';render()},6000)};
 function engineer(){const st=(S().staff||[]).filter(x=>x.role==='mt');const on=st.find(x=>A.onShift&&A.onShift(x))||st[rr(Date.now(),Math.max(1,st.length))];return on?on.name:'Duty engineer'}
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='esF')simF=+t.value;if(t.id==='esN')simNo=+t.value;if(t.id==='esFire')fireF=+t.value;if(/^es(F|N|Fire)$/.test(t.id))render()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='esF')simF=+t.value;if(t.id==='esN')simNo=+t.value;if(t.id==='esFire')fireF=+t.value;if(t.id==='emSc')emSc=t.value;if(t.id==='pmSys'){pmSys=t.value;render()}if(/^es(F|N|Fire)$/.test(t.id))render()});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-et],[data-ea],[data-es]');if(!b||!b.closest('#v-eng'))return;const e=E();
  if(b.dataset.et){tab=b.dataset.et;msg='';render();window.scrollTo({top:0,behavior:'smooth'});return}
  const a=b.dataset.ea,id=b.dataset.id;
@@ -2213,20 +2376,47 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-et],[dat
  if(a==='tvall'){const ids=Object.keys(e.f).filter(k=>/:tv\d$/.test(k)&&e.f[k].s==='off');ids.forEach(k=>e.act[k]=Date.now()+4000);A.save();render();say(`Restarting ${ids.length} offline TVs…`);setTimeout(()=>{const E2=E();ids.forEach(k=>{delete E2.act[k];delete E2.f[k]});done(`Engineering restarted ${ids.length} TVs · back online`);say(`${ids.length} TVs back online.`)},4000);return}
  if(a==='fwwin'){e.fwWin='tonight 02:00–04:00';done('Firmware update scheduled tonight 02:00–04:00');return}
  if(a==='fwnow'){e.fwRun=Date.now()+6000;A.save();render();say('Updating firmware in batches of 10 rooms…');setTimeout(()=>{const E2=E();E2.fw=true;E2.fwWin=null;E2.fwRun=0;Object.keys(E2.f).forEach(k=>{if(/firmware/i.test(E2.f[k].why))delete E2.f[k]});done('Firmware updated on all devices');say('Firmware updated on every device.')},6000);return}
+ if(a==='mt'){mt=id;render();return}
+ if(a==='pmf'){pmF=b.dataset.f;pmOpen=null;render();return}
+ if(a==='pmopen'){pmOpen=pmOpen===id?null:id;render();return}
+ if(a==='pmgo'){const w=e.pm.wo.find(x=>x.id===id);tab='mnt';mt='wo';pmOpen=id;pmSys='all';pmF=w&&w.st==='done'?'done':w&&w.corr?'corr':w&&w.due>=T0()+14*864e5?'open':'due14';render();window.scrollTo({top:0,behavior:'smooth'});return}
+ const W=id&&e.pm.wo.find(x=>x.id===id);
+ if(a==='pmchk'&&W){W.chk[+b.dataset.i]=b.checked;A.save();render();return}
+ if(a==='pmstart'&&W){W.st='prog';W.who=W.who||engineer();W.start=Date.now();done(`Work order ${W.id} started by ${W.who}: ${W.t}`);return}
+ if(a==='pmmove'&&W){W.due+=7*864e5;done(`Work order ${W.id} moved to ${dfmt(W.due)}: ${W.t}`);return}
+ if(a==='pmdone'&&W){W.st='done';W.done=Date.now();W.who=W.who||engineer();W.chk=W.chk.map(()=>true);W.late=W.done>W.due+864e5;let extra='';
+  if(W.corr&&W.dev){delete e.f[W.dev];e.em.bat[W.dev]=100;extra=' · fitting passed its function test'}
+  if(!W.corr){const L=PML.find(x=>x[0]===W.k);const nx2=e.pm.wo.filter(x=>x.k===W.k&&x.st!=='done'&&x.due>W.due).sort((a,b)=>a.due-b.due)[0];if(nx2)extra=` · next one ${nx2.id} on ${dfmt(nx2.due)}`;if(L&&!nx2){const nw={id:'PM-'+(++e.pm.n),k:W.k,t:W.t,sys:W.sys,fl:W.fl,hrs:W.hrs,scope:W.scope,due:Math.max(W.due+L[3]*864e5,T0()+864e5),st:'sched',chk:L[8].map(()=>false),who:null};e.pm.wo.push(nw);extra=` · next one ${nw.id} booked for ${dfmt(nw.due)}`}}
+  done(`Work order ${W.id} completed and signed off by ${W.who}: ${W.t}${extra}`);say(`${W.id} signed off${extra}.`);return}
+ if(a==='emtest'){if(e.em.run)return;const t=b.dataset.t,n=all().filter(d=>isFit(d)&&inScope(d,emSc)).length;e.em.run={type:t,scope:emSc,start:Date.now(),end:Date.now()+(t==='dur'?12000:6000),by:CIDE};
+  done(`Emergency lighting ${t==='dur'?'3-hour duration':'function'} test started · ${emScopeName(emSc)} · ${n} fittings`);return}
+ if(a==='emstop'){e.em.run=null;done('Emergency lighting test stopped by engineering');return}
+ if(a==='emview'){emOpen=emOpen===id?null:id;render();if(emOpen)setTimeout(()=>{const x=$('emrep');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},50);return}
+ if(a==='emsign'){const r=e.em.rep.find(x=>x.id===id);if(r){r.sign={who:engineer(),t:Date.now()};done(`Emergency lighting report ${dfmt(r.t)} signed off by ${r.sign.who}`);const w=e.pm.wo.find(x=>x.k==='em-m'&&x.st!=='done'&&x.due<Date.now()+3*864e5);if(w&&r.type==='fn'){}}return}
+ if(a==='emprint'){document.body.classList.add('eprint');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('eprint'),500)},50);return}
+ if(a==='emre'){const d=findDev(id);e.act[id]=Date.now()+3000;A.save();render();say(`Function test on ${d.name} · ${d.loc}…`);
+  setTimeout(()=>{const E2=E(),f=E2.f[id];delete E2.act[id];if(f&&/No response/.test(f.why)){delete E2.f[id];done(`Emergency lighting: ${d.name} · ${d.loc} responding again and passed its function test`);say(`${d.name} is responding again and passed.`)}else if(f){A.save();render();say(`${d.name} failed again: ${f.why}. Replace the battery or lamp, or raise a work order.`)}else{done(`Emergency lighting: ${d.name} · ${d.loc} passed its function test`);say(`${d.name} passed.`)}},3000);return}
+ if(a==='embat'){const d=findDev(id);delete e.f[id];e.em.bat[id]=100;const wid=e.em.wo[id],w=wid&&e.pm.wo.find(x=>x.id===wid);if(w&&w.st!=='done'){w.st='done';w.done=Date.now();w.who=w.who||engineer();w.chk=w.chk.map(()=>true)}
+  done(`Emergency lighting: ${d.name} · ${d.loc} repaired, battery 100%, function test passed${w?' · work order '+w.id+' closed':''}`);say(`${d.name} repaired and passed its function test.`);return}
+ if(a==='emwo'){const d=findDev(id),f=e.f[id];const wid='CM-'+(++e.pm.c);const bat=/battery|Battery|light on battery|[Cc]harging|capacity/.test(f?f.why:'');
+  e.pm.wo.push({id:wid,corr:1,dev:id,t:(bat?'Replace battery · ':/LED/.test(f?f.why:'')?'Replace LED module · ':'Repair · ')+d.name+', '+d.loc,sys:'Emergency lighting',fl:'Corrective',hrs:1,scope:f?f.why:'',due:T0()+2*864e5,st:'sched',who:engineer(),chk:[0,0,0,0],items:[bat?'Isolate the fitting and replace the battery pack':/LED/.test(f?f.why:'')?'Replace the LED module':'Check the DALI wiring and the fitting',bat?'Leave to charge for 24 hours':'Restore power',"Run a function test from the dashboard","Record the repair in the emergency lighting log"]});
+  e.em.wo[id]=wid;done(`Work order ${wid} raised for ${d.name} · ${d.loc}, assigned to ${e.pm.wo[e.pm.wo.length-1].who}`);say(`Work order ${wid} raised and assigned.`);return}
  const s=b.dataset.es;if(!s)return;const now=Date.now(),R=A.R();
+ if(s==='em'){const k='EM:'+simF+':c03';e.f[k]={s:'off',why:'Did not light on battery · battery failed',t:now};A.notify('F'+simF,'fault',`Emergency luminaire C03 failed · floor ${simF} corridor`);done(`Emergency luminaire C03 failed · floor ${simF} corridor`,'F'+simF);return}
  if(s==='sw'){if(e.sw[simF]){delete e.sw[simF];done(`Floor switch F${simF} restored · floor ${simF} back online`,'F'+simF)}else{e.sw[simF]=now;A.notify('F'+simF,'fault',`Floor switch F${simF} down · suites on floor ${simF} unreachable`);done(`Floor switch F${simF} down`,'F'+simF)}return}
  if(s==='proc'){if(e.proc[simNo]){delete e.proc[simNo];const w=e.swaps.find(x=>x.no===simNo&&!x.done);if(w)w.done=now;done(`Room processor back online · suite ${simNo}`,simNo)}else{e.proc[simNo]=now;e.swaps.push({no:simNo,name:'Room processor',start:now});A.notify(simNo,'fault','Room processor offline · 24-hour swap started');done('Room processor offline',simNo)}return}
  if(s==='tv'){e.f[simNo+':tv1']={s:'off',why:'TV not responding to network ping',t:now};A.notify(simNo,'fault','Living room TV offline');done('Living room TV offline',simNo);return}
  if(s==='sens'){e.f[simNo+':sens2']={s:'off',why:'Occupancy sensor not responding · room held as occupied',t:now};A.notify(simNo,'fault','Bedroom occupancy sensor failure');done('Bedroom occupancy sensor failure',simNo);return}
  if(s==='lock'){e.f[simNo+':lock']={s:'warn',why:'Lock battery 8% · replace within 7 days',t:now};A.notify(simNo,'fault','Door lock battery 8%');done('Door lock battery 8%',simNo);return}
  if(s==='pa'){e.f['PA:amp2']={s:'off',why:'Amplifier 2 offline · corridor zones moved to the standby amplifier',t:now};A.notify('PA','fault','PA amplifier 2 offline');done('PA amplifier 2 offline','PA');return}
- if(s==='fw'){e.fw=null;done('Firmware updates available');tab='mnt';render();return}
+ if(s==='fw'){e.fw=null;done('Firmware updates available');tab='mnt';mt='fw';render();return}
  if(s==='fire'){if(e.fire){const f=e.fire.f;e.fire=null;if(f===28&&R.msg&&/Fire alarm/.test(R.msg))R.msg=null;A.notify('F'+f,'info',`Fire alarm on floor ${f} reset at the panel`);done(`Fire alarm reset · floor ${f}`,'F'+f)}
   else{e.fire={f:fireF,t:now};A.notify('F'+fireF,'emergency',`FIRE ALARM floor ${fireF} · evacuation message on the floor`);
    if(fireF===28){A.ZONES.forEach(([k])=>R.l[k]=100);R.scene='custom';R.sheer=100;R.black=100;R.shade=100;R.music=false;R.tv=true;R.msg='Fire alarm on this floor. Please leave the suite now by the nearest staircase. Do not use the lifts.';R.msgAt=A.now?A.now():'';R.msgRead=null}
    done(`FIRE ALARM floor ${fireF} · lights 100%, curtains open, evacuation message on TVs and iPads, PA evacuation`,'F'+fireF);tab='pf'}render();return}
- if(s==='restore'){Object.assign(e,{f:seed(),sw:{},proc:{},fire:null,am:{},act:{},fw:null,fwWin:null,stock:{}});e.swaps.forEach(w=>{if(!w.done)w.done=now});if(R.msg&&/Fire alarm/.test(R.msg))R.msg=null;done('Engineering simulations cleared');say('Everything restored to normal.');return}});
+ if(s==='restore'){e.em=null;e.pm=null;emOpen=null;Object.assign(e,{f:seed(),sw:{},proc:{},fire:null,am:{},act:{},fw:null,fwWin:null,stock:{}});e.swaps.forEach(w=>{if(!w.done)w.done=now});if(R.msg&&/Fire alarm/.test(R.msg))R.msg=null;done('Engineering simulations cleared');say('Everything restored to normal.');return}});
 setInterval(()=>{if(document.body.dataset.v==='engineering'&&document.visibilityState==='visible')render()},5000);
+setInterval(()=>{const s0=S();if(!s0.eng||!s0.eng.em||!s0.eng.em.run)return;if(!emFinish()&&document.body.dataset.v==='engineering'&&tab==='em')render()},1000);
 window.addEventListener('hashchange',()=>setTimeout(render,0));render();
 })();
 
