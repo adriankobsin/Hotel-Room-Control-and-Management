@@ -562,6 +562,10 @@ body[data-v=engineering] #v-eng{display:block}
 .ensu span{display:flex;align-items:center;gap:4px}.ensu b{font-size:15px}.ensu em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}.ensu small{color:var(--mute);font-size:11.5px}.ensu.sel{outline:2px solid #c99a3a;outline-offset:1px}
 tr.ensel td{background:#fbf4e4}.engw{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}.engw button{border:1px solid #dde1e6;background:#fff;border-radius:10px;padding:6px 8px;font:inherit;cursor:pointer;display:grid;gap:0;text-align:left}.engw small{color:var(--mute);font-size:11.5px}.enmh{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-bottom:10px;color:var(--mute)}
 
+#etabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}#etabs button{width:100%;padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+@media(max-width:1100px){#etabs{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:640px){#etabs{grid-template-columns:repeat(3,minmax(0,1fr))}#etabs button{font-size:13px}}
+.ens-t{font-size:13px;font-weight:600;fill:#14181d}.ens-s{font-size:11px;fill:#6b7480}.ens-v{font-size:13px;font-weight:600;fill:#a9781f}.ens-k{font-size:10.5px;fill:#4b5560;font-variant-numeric:tabular-nums}.ens-f{font-size:10px;font-weight:700;fill:#2a2f36}.ens-d{font-size:11.5px;font-weight:600;fill:#14181d}.ens-big{font-size:26px;font-weight:600;fill:#a9781f}
+.enfl{animation:enflow 1.2s linear infinite}@keyframes enflow{to{stroke-dashoffset:-32}}@media(prefers-reduced-motion:reduce){.enfl{animation:none}}.ensf{cursor:pointer}.ensf:hover rect:first-child{stroke:#1c2127;stroke-width:1}
 #etabs button em{font-style:normal;background:#e3405f;color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-left:4px}
 .ed{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:1px;margin-right:2px}
 .ed-ok{background:#22a35a}.ed-warn{background:#e0a100}.ed-off{background:#e3405f}.ed-busy{background:#3b8cff}
@@ -2744,13 +2748,55 @@ function bars(A2,B2,L,W,H){const n=A2.length,mx=Math.max(...B2,...A2)*1.08||1,pl
   s+=`<rect x="${cx}" y="${H-pb-hb}" width="${w}" height="${hb}" rx="2" fill="#e8ebef"/><rect x="${cx}" y="${H-pb-ha}" width="${w}" height="${ha}" rx="2" fill="${i===n-1?'#f4b942':'#c99a3a'}"><title>${L[i]}: ${n0(A2[i])} kWh used · ${n0(B2[i])} kWh without GRMS · ${sg((B2[i]-A2[i])*A.tariff())} saved</title></rect>`;
   s+=`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle" style="font-size:10.5px;fill:var(--mute)">${L[i]}</text>`}
  return`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" role="img" aria-label="Energy used each month against the no-GRMS baseline">${s}</svg>`}
+let SYS=null;
+function sysSVG(){if(!SYS||!LIVE.length)return'';const x=LIVE[LIVE.length-1],tar=A.tariff(),W=1000,H=500;
+ const cnt=L=>({ok:L.filter(y=>y.st.s==='ok').length,w:L.filter(y=>y.st.s==='warn'||y.st.s==='busy').length,off:L.filter(y=>y.st.s==='off').length,n:L.length});
+ const em=cnt(SYS.em),fm=cnt(SYS.fm),gw=cnt(SYS.gw),col=c=>c.off?'#e3405f':c.w?'#e0a100':'#22a35a';
+ const flow=(d,w,c,dur)=>`<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".22" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" class="enfl" fill="none" stroke="${c}" stroke-width="${Math.max(2,w*.32)}" stroke-linecap="round" stroke-dasharray="2 14" style="animation-duration:${dur}s"/>`;
+ const wid=v=>4+16*v/(x.b||1);
+ let g='';
+ // utility supply
+ g+=`<g transform="translate(70,200)"><path d="M0 -70 L-26 60 M0 -70 L26 60 M-20 30 L20 30 M-13 0 L13 0 M-34 -46 L34 -46 M-26 -30 L26 -30" stroke="#5b6570" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-34" cy="-46" r="3" fill="#5b6570"/><circle cx="34" cy="-46" r="3" fill="#5b6570"/></g>
+ <text x="70" y="285" text-anchor="middle" class="ens-t">Utility supply</text><text x="70" y="302" text-anchor="middle" class="ens-s">SP Group · 22 kV</text>`;
+ // main switchboard
+ g+=`<rect x="150" y="155" width="74" height="96" rx="8" fill="#eef0f3" stroke="#5b6570" stroke-width="1.6"/>${[0,1,2,3].map(i=>`<rect x="160" y="${165+i*20}" width="54" height="12" rx="3" fill="#fff" stroke="#9aa3ad"/><circle cx="205" cy="${171+i*20}" r="2.5" fill="#22a35a"/>`).join('')}
+ <text x="187" y="275" text-anchor="middle" class="ens-t">Main switchboard</text><text x="187" y="292" text-anchor="middle" class="ens-s">Guest suite feeders</text>`;
+ g+=flow('M100 200 L150 200',wid(x.a),'#c99a3a',1.4);
+ // tower
+ const tx=320,tw=160,ty=56,fh=16,FL=SYS.FL;
+ g+=`<path d="M${tx-6} ${ty-12} L${tx+tw/2} ${ty-30} L${tx+tw+6} ${ty-12} Z" fill="#d8dce2"/><rect x="${tx-6}" y="${ty-12}" width="${tw+12}" height="${FL.length*fh+20}" rx="4" fill="#f4f6f8" stroke="#9aa3ad"/>`;
+ FL.forEach((f,i)=>{const y=ty+i*fh,t=Math.max(0,Math.min(1,f.kw/(SYS.mxf||1))),c=`rgb(${[251,243,225].map((v,k)=>Math.round(v+([199,121,15][k]-v)*t)).join(',')})`,gs=f.gw.s==='busy'?'warn':f.gw.s;
+  g+=`<g class="ensf" data-en="floor" data-v="${f.f}" role="button" tabindex="0" aria-label="Floor ${f.f}, ${n1(f.kw)} kW"><rect x="${tx}" y="${y}" width="${tw}" height="${fh-3}" rx="2" fill="${c}" stroke="${f.f===enF?'#1c2127':'none'}" stroke-width="1.6"/>
+  ${[0,1,2,3,4,5,6].map(k=>`<rect x="${tx+28+k*17}" y="${y+3}" width="10" height="${fh-8}" rx="1.5" fill="#fff" opacity=".7"/>`).join('')}
+  <text x="${tx+6}" y="${y+fh-6.5}" class="ens-f">${f.f}</text><circle cx="${tx+tw-8}" cy="${y+(fh-3)/2}" r="3.4" fill="${gs==='off'?'#e3405f':gs==='warn'?'#e0a100':'#22a35a'}"/>
+  <text x="${tx+tw+12}" y="${y+fh-6.5}" class="ens-k">${n1(f.kw)} kW</text></g>`});
+ g+=`<text x="${tx+tw/2}" y="${ty+FL.length*fh+28}" text-anchor="middle" class="ens-t">Crockfords Tower · 126 suites</text><text x="${tx+tw/2}" y="${ty+FL.length*fh+45}" text-anchor="middle" class="ens-s">floor colour = power now · dot = floor gateway</text>`;
+ g+=flow(`M224 200 L${tx-6} 200`,wid(x.a),'#c99a3a',1.2);
+ // loads
+ const L=[['HVAC · fan coils',x.h,'#c99a3a','fan'],['Lighting · DALI',x.l,'#f4b942','bulb'],['TV, audio and other',x.v,'#8a929c','tv']],lx=720,jx=tx+tw+100;
+ const icon={fan:`<rect x="-20" y="-14" width="40" height="28" rx="4" fill="#fff" stroke="#5b6570" stroke-width="1.6"/>${[0,1,2,3,4].map(k=>`<line x1="${-14+k*7}" y1="-8" x2="${-14+k*7}" y2="8" stroke="#8a949c" stroke-width="1.4"/>`).join('')}`,
+  bulb:`<circle cx="0" cy="-4" r="12" fill="#fff4d6" stroke="#c99a3a" stroke-width="1.6"/><rect x="-6" y="8" width="12" height="7" rx="2" fill="#9aa3ad"/>`,
+  tv:`<rect x="-20" y="-13" width="40" height="24" rx="3" fill="#2f353c"/><rect x="-17" y="-10" width="34" height="18" rx="1" fill="#4b6178"/><line x1="0" y1="11" x2="0" y2="16" stroke="#5b6570" stroke-width="2"/>`};
+ L.forEach(([n,v,c,ic],i)=>{const y=90+i*100;g+=flow(`M${jx} 200 C ${lx-80} 200, ${lx-100} ${y}, ${lx-34} ${y}`,wid(v),c,1.1+i*.2);
+  g+=`<g transform="translate(${lx},${y})">${icon[ic]}</g><text x="${lx+34}" y="${y-4}" class="ens-t">${n}</text><text x="${lx+34}" y="${y+14}" class="ens-v">${n0(v)} kW · ${Math.round(v/(x.a||1)*100)}%</text>`});
+ // saved
+ const sv=Math.max(0,x.b-x.a);
+ g+=`<g transform="translate(${lx},400)"><path d="M0 16 C -22 6 -20 -16 0 -18 C 20 -16 22 6 0 16 Z" fill="#dff3e6" stroke="#15803d" stroke-width="1.6"/><path d="M0 14 L0 -10" stroke="#15803d" stroke-width="1.4"/></g>
+ <text x="${lx+34}" y="394" class="ens-t" style="fill:#15803d">Saved now by the GRMS</text><text x="${lx+34}" y="412" class="ens-v" style="fill:#15803d">${n0(sv)} kW · ${sg(sv*tar)} an hour</text><text x="${lx+34}" y="428" class="ens-s">without GRMS the suites would draw ${n0(x.b)} kW</text>`;
+ g+=`<text x="30" y="40" class="ens-s">ALL SUITES NOW</text><text x="30" y="70" class="ens-big">${n0(x.a)} kW</text><text x="30" y="90" class="ens-s">${sg(x.a*tar)} an hour</text><circle cx="${jx}" cy="200" r="6" fill="#c99a3a"/>`+flow(`M${tx+tw+66} 200 L${jx} 200`,wid(x.a),'#c99a3a',1.2);
+ // data path
+ const dy=474,nodes=[['Suite meters',em,110],['FCU meters',fm,305],['Floor EMS gateways',gw,500],['Energy system',{ok:SYS.sy?1:0,w:0,off:SYS.sy?0:1,n:1},695],['GRMS dashboard',{ok:1,w:0,off:0,n:1},890]];
+ g+=`<line x1="40" x2="${W-40}" y1="${dy-30}" y2="${dy-30}" stroke="#e6e9ee"/><text x="40" y="${dy-38}" class="ens-s">Data path · Modbus RTU to the gateways, Modbus TCP to the energy system and the GRMS</text>`;
+ nodes.forEach(([n,c,nx],i)=>{if(i<nodes.length-1)g+=`<path d="M${nx+86} ${dy} L${nodes[i+1][2]-86} ${dy}" class="enfl" fill="none" stroke="#3b8cff" stroke-width="2" stroke-dasharray="3 9" style="animation-duration:1.6s"/>`;
+  g+=`<g ${i===2?'':''}><rect x="${nx-86}" y="${dy-17}" width="172" height="34" rx="16" fill="#fff" stroke="${col(c)}" stroke-width="1.6"/><circle cx="${nx-70}" cy="${dy}" r="5" fill="${col(c)}"/><text x="${nx-58}" y="${dy-2}" class="ens-d">${n}</text><text x="${nx-58}" y="${dy+11}" class="ens-s">${c.n>1?`${c.ok}/${c.n}${c.off||c.w?'':' online'}${c.off?' · '+c.off+' off':''}${c.w?' · '+c.w+' warn':''}`:c.off?'Link down':'Connected'}</text></g>`});
+ return`<svg viewBox="0 0 ${W} ${H+8}" width="100%" role="img" aria-label="Live energy system: utility supply, main switchboard, tower floors by power, loads by system, saving, and the meter data path">${g}</svg>`}
 function enTab(snap,al){if(!LIVE.length){enSample();for(let i=0;i<59;i++)LIVE.unshift({...LIVE[0],t:LIVE[0].t-2000,a:LIVE[0].a*(1+(rr('bf'+i,200)-100)/2500)})}
  const tar=A.tariff(),E2=A.enHotel(),TT=hotel().reduce((s2,q)=>{const t=A.typ(q);return[s2[0]+t[0],s2[1]+t[1]]},[0,0]),h=A.enHist('hotel2',E2.a.t,E2.b.t,TT[0],TT[1]),Y=enYear(h);
  const P={today:['Today',h.today],week:['This week',h.week],month:['This month',h.month],year:['Last 12 months',[Y.u,Y.w]]},[pl,[u,w]]=P[enPer],sv=Math.max(0,w-u),pc=w?sv/w*100:0;
  const M2=snap.L.filter(x=>cat(x.d)==='enm'),mOk=M2.filter(x=>x.st.s==='ok').length,mOff=M2.filter(x=>x.st.s==='off').length,mW=M2.length-mOk-mOff;
  const rows=enAll(),fl=[...new Set(rows.map(x=>x.q.f))].sort((a,b)=>b-a);if(!fl.includes(enF))enF=fl[0];
  const FL=fl.map(f=>{const r2=rows.filter(x=>x.q.f===f);const sum=k=>r2.reduce((a,x)=>a+x[k],0);return{f,n:r2.length,occ:r2.filter(x=>x.q.st==='occ'||x.q.st==='out').length,kw:sum('kw'),used:sum('used'),sv:Math.max(0,sum('without')-sum('used')),gw:stat(findDev('EMS:gw'+f)||{b:1,id:'EMS:gw'+f}),bad:r2.filter(x=>mtrStat(x.q.no)!=='ok').length}});
- const mxkw=Math.max(...rows.map(x=>x.kw));
+ const mxkw=Math.max(...rows.map(x=>x.kw));SYS={FL,mxf:Math.max(...FL.map(x=>x.kw)),em:M2.filter(x=>x.d.m==='em'),fm:M2.filter(x=>x.d.m==='fm'),gw:M2.filter(x=>x.d.b),sy:(S().sys||{}).ems!==false};
  const sel=rows.find(x=>x.q.no===enNo)||rows[0];
  const sumP=[['Today',h.today],['This week',h.week],['This month',h.month],['Last 12 months',[Y.u,Y.w]]];
  const enAl=al.filter(a=>a.sys==='Energy meters'||/^(EMS:|INT:ems)/.test(a.id));
@@ -2765,7 +2811,7 @@ function enTab(snap,al){if(!LIVE.length){enSample();for(let i=0;i<59;i++)LIVE.un
  </div></section>
  <div class="eg2"><section class="card"><div class="eh"><h2>Live power · all suites</h2><p class="emut">Updates every 2 seconds from the meters · gold: used, grey dashed: without GRMS</p></div><div class="enlt" id="enLiveT">${liveTxt()}</div><div id="enLive">${liveSVG()}</div></section>
  <section class="card"><div class="eh"><h2>Savings over time</h2><p class="emut">Energy and money saved by the GRMS</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Period</th><th>Used</th><th>Saved</th><th>Money saved</th></tr></thead><tbody>${sumP.map(([l,[a,b]])=>`<tr><td><b>${l}</b></td><td>${n0(a)} kWh<small>${sg(a*tar)}</small></td><td>${n0(Math.max(0,b-a))} kWh<small>${n1(b?(b-a)/b*100:0)}% less</small></td><td><b style="color:#15803d">${sg(Math.max(0,b-a)*tar)}</b></td></tr>`).join('')}<tr><td><b>Projected per year</b><small>at this month's rate</small></td><td>${n0(h.month[0]*12)} kWh</td><td>${n0(Math.max(0,h.month[1]-h.month[0])*12)} kWh</td><td><b style="color:#15803d">${sg(Math.max(0,h.month[1]-h.month[0])*12*tar)}</b></td></tr></tbody></table></div></section></div>
- <section class="card"><div class="echh"><b>${pl}: used against no GRMS</b><span><i style="background:#c99a3a"></i>Used <i style="background:#e8ebef;border:1px solid #d3d8de"></i>Without GRMS</span></div>${enPer==='year'?bars(Y.A,Y.B,Y.L,960,200):A.enChart(enPer,h,960,200)}</section>
+ <section class="card"><div class="eh"><h2>The energy system · live</h2><p class="emut">Power flows from the utility supply through the tower to each suite's loads; meter data flows back through the floor gateways to the energy system and the GRMS · tap a floor</p></div><div id="enSys">${sysSVG()}</div></section>
  <div class="eg2"><section class="card"><div class="eh"><h2>By floor</h2><p class="emut">Tap a floor to see its suites</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Floor</th><th>Power now</th><th>Today</th><th>Saved today</th><th>Meters</th></tr></thead><tbody>${FL.map(x=>`<tr class="${x.f===enF?'ensel':''}"><td><button type="button" class="elink" data-en="floor" data-v="${x.f}"><b>Floor ${x.f}</b></button><small>${x.occ} of ${x.n} suites occupied</small></td><td>${n1(x.kw)} kW</td><td>${n0(x.used)} kWh<small>${sg(x.used*tar)}</small></td><td><b style="color:#15803d">${n0(x.sv)} kWh</b><small>${sg(x.sv*tar)}</small></td><td><span class="nowrap">${dot(x.gw.s==='busy'?'warn':x.gw.s)} Gateway</span><small>${x.bad?x.bad+' suite'+(x.bad>1?'s':'')+' with meter issues':'All meters online'}</small></td></tr>`).join('')}</tbody></table></div></section>
  <div><section class="card"><div class="eh"><h2>Floor ${enF} · suites</h2><p class="emut">Colour shows power now · dot shows meter status · tap a suite</p></div><div class="ensg">${rows.filter(x=>x.q.f===enF).map(x=>{const t=Math.max(0,Math.min(1,x.kw/(mxkw||1))),ms=mtrStat(x.q.no);return`<button type="button" class="ensu ${x.q.no===enNo?'sel':''}" data-en="suite" data-v="${x.q.no}" style="--p:${(t*100).toFixed(0)}%"><span>${dot(ms)}<b>${x.q.no}</b></span><em>${n2(x.kw)} kW</em><small>${n1(x.used)} kWh today</small></button>`}).join('')}</div></section>
  ${suiteCard(sel,tar)}</div></div>
@@ -2786,6 +2832,7 @@ function suiteCard(x,tar){if(!x)return'';const no=x.q.no,V=229.5+rr(no+':v'+Math
   <td>${okr?`${n1(kwh)} kWh<small>${sg(kwh*tar)}</small><small>Register ${n0(18000+rr(no+k,9000)+kwh)} kWh</small>`:'—'}</td>
   <td class="eact"><button type="button" data-ea="ping" data-id="${d.id}">Ping</button><button type="button" data-en="read" data-v="${d.id}">Read now</button></td></tr>`}).join('')}</tbody></table></div>
  <div class="ekpis" style="margin-top:10px"><div class="ek"><span>Used today</span><b>${n1(x.used)} <small>kWh</small></b><em>${sg(x.used*tar)}</em></div><div class="ek sv"><span>Saved today</span><b>${n1(Math.max(0,x.without-x.used))} <small>kWh</small></b><em>${sg(Math.max(0,x.without-x.used)*tar)}</em></div></div></section>`}
+document.addEventListener('keydown',ev=>{const g=ev.target.closest&&ev.target.closest('.ensf');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-en]');if(!b||!b.closest('#v-eng'))return;const k=b.dataset.en,v=b.dataset.v,e=E(),now=Date.now();
  if(k==='per'){enPer=v;return render()}
  if(k==='floor'){enF=+v;const f=hotel().find(q=>q.f===enF);if(f&&!hotel().some(q=>q.no===enNo&&q.f===enF))enNo=f.no;return render()}
@@ -2794,7 +2841,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
  if(k==='gw'){const id='EMS:gw'+enF;if((e.f[id]||{}).s==='off'){delete e.f[id];done('Floor EMS gateway F'+enF+' back online');say('Gateway F'+enF+' restored. Its suite meters report again.')}else{e.f[id]={s:'off',why:'Gateway not responding on the network',t:now};done('Floor EMS gateway F'+enF+' down: suite meters on floor '+enF+' not reporting');say('Gateway F'+enF+' is down. Its suite meters show as unreachable and an alarm is raised.')}return}
  if(k==='mo'){e.f[enNo+':em']={s:'off',why:'No Modbus response · check the RS-485 wiring at the meter',t:now};done('Suite energy meter offline in suite '+enNo,enNo);return say('Suite '+enNo+' meter is offline. Ping it, read it, or raise a GSMS ticket from the alarm.')}
  if(k==='ct'){e.f[enNo+':fm1']={s:'warn',why:'Negative power reading · CT fitted the wrong way round',t:now};done('FCU-1 meter in suite '+enNo+' reads negative power',enNo);return say('FCU-1 meter in suite '+enNo+' now reads negative power: a typical installation fault.')}});
-setInterval(()=>{if(document.visibilityState!=='visible')return;enSample();if(document.body.dataset.v==='engineering'&&tab==='en'){const a=$('enLive'),t=$('enLiveT'),k=$('enNowK');if(a)a.innerHTML=liveSVG();if(t)t.innerHTML=liveTxt();if(k)k.innerHTML=n0(LIVE[LIVE.length-1].a)+' <small>kW</small>'}},2000);
+setInterval(()=>{if(document.visibilityState!=='visible')return;enSample();if(document.body.dataset.v==='engineering'&&tab==='en'){const a=$('enLive'),t=$('enLiveT'),k=$('enNowK');if(a)a.innerHTML=liveSVG();const sy=$('enSys');if(sy)sy.innerHTML=sysSVG();if(t)t.innerHTML=liveTxt();if(k)k.innerHTML=n0(LIVE[LIVE.length-1].a)+' <small>kW</small>'}},2000);
 const enGo=()=>{try{const t0=sessionStorage.getItem('crockfords-eng-tab');if(t0){tab=t0;sessionStorage.removeItem('crockfords-eng-tab')}}catch(_){}};enGo();window.addEventListener('hashchange',enGo);
 
 let inR=0;function render(force){if(inR){setTimeout(()=>render(true),0);return}inR=1;try{render0(force)}finally{inR=0}}
