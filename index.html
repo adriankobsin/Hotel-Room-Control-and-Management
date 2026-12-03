@@ -849,15 +849,15 @@ let keepTab=S.room.tab;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage(JSON.parse(JSON.stringify(S)))}catch(e){}if(window.SYNC)SYNC.changed()}
 /* ---------- live sync across devices (physical iPad <-> laptop) ---------- */
 window.SYNC=(()=>{if(!/^https?:$/.test(location.protocol))return null;
- const CID=Math.random().toString(36).slice(2);let v=-1,on=false,busy=false,timer=null,userWin=false,lastLog=null,userAt=0;
+ const CID=Math.random().toString(36).slice(2);let v=-1,on=false,busy=false,timer=null,userWin=false,lastLog=null,userAt=0,sentAt=0,sentV=0,lastMs=null;
  ['pointerdown','keydown','change'].forEach(e=>addEventListener(e,()=>userAt=Date.now(),true));
  const pill=document.createElement('div');pill.id='syncpill';pill.textContent='Connecting…';document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(pill));if(document.body)document.body.appendChild(pill);
  const show=(t,cl)=>{pill.textContent=t;pill.className=cl||''};
  const strip=()=>{const o={...S};delete o.sel;delete o.floor;return o};
  const apply=d=>{S={...d.s,sel:S.sel,floor:S.floor};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}lastLog=S.log&&S.log[0]&&S.log[0].n;renderAll()};
- async function push(){timer=null;if(!on)return;if(busy){timer=setTimeout(push,25);return}busy=true;const force=userWin;userWin=false;
+ async function push(){timer=null;if(!on)return;if(busy){timer=setTimeout(push,25);return}busy=true;const force=userWin;userWin=false;sentAt=performance.now();
   try{const r=await fetch('/api/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({base:force?'force':v,from:CID,s:strip()})});const d=await r.json();
-   if(d.ok){v=d.v;show('Live sync on','on')}else if(d.conflict){busy=false;return pull()}}catch(e){show('Live sync: reconnecting','bad')}busy=false}
+   if(d.ok){v=d.v;sentV=d.v;show('Live sync on'+(lastMs?' · '+lastMs:''),'on')}else if(d.conflict){busy=false;return pull()}}catch(e){show('Live sync: reconnecting','bad')}busy=false}
  async function pull(){if(!on||busy||timer)return;busy=true;
   try{const r=await fetch('/api/state?v='+v,{cache:'no-store'});const d=await r.json();
    if(d.off){on=false;show('Local only','off');busy=false;return}
@@ -869,7 +869,7 @@ window.SYNC=(()=>{if(!/^https?:$/.test(location.protocol))return null;
  let es=null,esUp=false,lastPull=0;
  function live(){if(!window.EventSource||es)return;es=new EventSource('/api/live');
   es.addEventListener('hello',e=>{esUp=true;show('Live sync on','on');if(Number(e.data)!==v)pull()});
-  es.addEventListener('state',e=>{esUp=true;let d;try{d=JSON.parse(e.data)}catch(_){return}if(!(d.v>v))return;if(busy||timer){return}v=d.v;if(d.from!==CID)apply(d)});
+  es.addEventListener('state',e=>{esUp=true;let d;try{d=JSON.parse(e.data)}catch(_){return}if(d.from===CID&&sentAt&&d.v>=sentV){const ms=performance.now()-sentAt;sentAt=0;lastMs=ms<1000?Math.round(ms)+' ms':(ms/1000).toFixed(1)+' s';show('Live sync on · '+lastMs,'on')}if(!(d.v>v))return;if(busy||timer){return}v=d.v;if(d.from!==CID)apply(d)});
   es.onerror=()=>{esUp=false;if(es&&es.readyState===2){es=null;setTimeout(live,1500)}}}
  setInterval(()=>{if(document.visibilityState!=='visible')return;const gap=esUp?10000:1000;if(Date.now()-lastPull>=gap-50){lastPull=Date.now();pull()}},250);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull();if(!es)live()}});
