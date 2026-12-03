@@ -765,6 +765,13 @@ window.SYNC=(()=>{if(!/^https?:$/.test(location.protocol))return null;
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const v=JSON.parse(e.newValue);S={...v,sel:S.sel,floor:S.floor};renderAll()}catch(x){}}});
 function log(r,x){S.log.unshift({t:now(),r:String(r),x,n:Date.now()});S.log=S.log.slice(0,40)}
 const R=()=>S.room;
+const ZNAMES=['Living','Bedroom','Bathroom'];
+/* suite-wide setpoint changes (wall panel, reception, voice) apply to every area the iPad controls */
+function setAllAreas(r){if(r.zc)ZNAMES.forEach(z=>{if(r.zc[z]){r.zc[z].set=r.set;if(r.mode!=='off'&&r.zc[z].mode==='off')r.zc[z].mode=r.mode}})}
+function stepAreas(r,dv){r.set=Math.min(28,Math.max(18,r.set+dv));if(r.zc)ZNAMES.forEach(z=>{if(r.zc[z])r.zc[z].set=Math.min(28,Math.max(18,r.zc[z].set+dv))})}
+/* per-area climate for reception: room temperature and setpoint of each area */
+function areaTxt(r,sep){if(!r.zc||!ZNAMES.some(z=>r.zc[z]))return`${r.act.toFixed(1)}° now · set ${r.set.toFixed(1)}° · ${r.mode}`;
+ return ZNAMES.map(z=>{const c=r.zc[z]||{set:r.set,act:r.act,mode:r.mode};return`${z==='Bathroom'?'Bath':z} ${c.act.toFixed(1)}° · set ${c.set.toFixed(1)}°${c.mode==='off'?' · off':c.eco?' · eco':''}`}).join(sep||'<br>')}
 function withRoom(rm,fn){const keep=S.room;S.room=rm;try{return fn()}finally{S.room=keep}}
 function mkRoom(q){const rm=freshRoom(),no=q.no,pickS=['welcome','relax','read','movie'][no%4];rm.tab=0;rm.guest=q.guest||'';
  const sc=k=>{const s2=SCENES[k];rm.scene=k;rm.l={...s2.l};if(s2.cct)rm.cct=s2.cct;if(s2.sheer!=null)rm.sheer=s2.sheer;if(s2.black!=null)rm.black=s2.black;if(s2.shade!=null)rm.shade=s2.shade;rm.tv=s2.tv;rm.music=s2.music};
@@ -790,7 +797,7 @@ function wavePanel(xs,dir,len,off,amp,folds){const N=Math.max(24,folds*10);let d
   d+=(i?'L':'M')+(x+nx*o).toFixed(1)+' '+(y+ny*o).toFixed(1)}return d}
 function curtain(x0,x1,off,v,amp,folds,col,w,op){const half=(x1-x0)/2,cl=(100-v)/100,len=Math.max(34,half*cl),a=amp*(1+(1-cl)*1.3);
  return['M','N'].map((_,k)=>`<path d="${wavePanel(k?x1:x0,k?-1:1,len,off,a,folds)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"/>`).join('')}
-const areaT=()=>{const a=R().act;return{bed:a-.4,liv:a,bath:a+.8,ent:a+.6}};
+const areaT=()=>{const r0=R(),a=r0.act;if(r0.zc&&ZNAMES.some(z=>r0.zc[z])){const z=k=>(r0.zc[k]||{act:a}).act;return{bed:z('Bedroom'),liv:z('Living'),bath:z('Bathroom'),ent:+((z('Living')+z('Bedroom'))/2+.4).toFixed(1)}}return{bed:a-.4,liv:a,bath:a+.8,ent:a+.6}};
 function planSVG(id){const r=R(),c=warm(),g=k=>r.l[k]/100,on=k=>r.l[k]>0,u='u'+id,T2=areaT();
  const gc=glowC();const F='#f1f3f5',S='#8a929c',W='#9aa2ab';
  const dl=(x,y,k)=>`<circle cx="${x}" cy="${y}" r="40" fill="url(#${u}g)" opacity="${(g(k)*.95).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="5" fill="${on(k)?c:'#d3d8de'}" stroke="${on(k)?'#c98a12':'#a2aab3'}"/>`;
@@ -900,7 +907,7 @@ function renderPanel(){const r=R(),t=T.en,h=new Date().getHours();
  $('idle').hidden=r.in;$('idleT').textContent=now();
  $('toast').hidden=!r.msg;if(r.msg)$('toastT').textContent=r.msg;}
 
-function applyScene(k){const r=R(),s=SCENES[k];r.scene=k;r.l={...s.l};if(s.cct)r.cct=s.cct;if(s.sheer!=null)r.sheer=s.sheer;if(s.black!=null)r.black=s.black;if(s.shade!=null)r.shade=s.shade;r.tv=s.tv;r.music=s.music;if(s.set)r.set=s.set;commit(`${T.en.sc[k]} scene`)}
+function applyScene(k){const r=R(),s=SCENES[k];r.scene=k;r.l={...s.l};if(s.cct)r.cct=s.cct;if(s.sheer!=null)r.sheer=s.sheer;if(s.black!=null)r.black=s.black;if(s.shade!=null)r.shade=s.shade;r.tv=s.tv;r.music=s.music;if(s.set){r.set=s.set;setAllAreas(r)}commit(`${T.en.sc[k]} scene`)}
 
 $('v-suite').addEventListener('click',e=>{if(e.target.closest('#rcRoot'))return;const b=e.target.closest('button');if(!b)return;const r=R(),d=b.dataset;
  if(d.scene)return applyScene(d.scene);
@@ -912,7 +919,7 @@ $('v-suite').addEventListener('click',e=>{if(e.target.closest('#rcRoot'))return;
  if(d.a==='mur'){r.mur=!r.mur;if(r.mur)r.dnd=false;return commit(r.mur?'Make up room requested':'Make up room cancelled')}
  if(d.a==='allon'){ZONES.forEach(([k])=>r.l[k]=80);r.scene='';return commit('All lights on')}
  if(d.a==='alloff'){ZONES.forEach(([k])=>r.l[k]=0);r.scene='off';return commit('All lights off')}
- if(d.a==='tup'||d.a==='tdown'){r.set=Math.min(28,Math.max(18,r.set+(d.a==='tup'?.5:-.5)));return commit(`Setpoint ${r.set.toFixed(1)}°C`)}
+ if(d.a==='tup'||d.a==='tdown'){stepAreas(r,d.a==='tup'?.5:-.5);return commit(`Wall panel setpoint ${d.a==='tup'?'+':'−'}0.5° in every area`)}
  if(d.mode){r.mode=d.mode;return commit(`Climate mode ${d.mode}`)}
  if(d.fan){r.fan=d.fan;return commit()}
  if(d.cur){const[k,v]=d.cur.split(':');r[k]=+v;return commit(`${k==='sheer'?'Sheers':k==='black'?'Blackouts':'Bath shade'} ${v==='0'?'closed':v==='100'?'opened':'half'}`)}
@@ -964,14 +971,14 @@ function renderRec(){const r=R();live();if(S.sel&&S.sel!==2808)roomFor(S.sel);co
  $('detail').innerHTML=`<h2>Suite ${q.no}</h2><div>${isL?'<span class="live">● Live link to the demo panel</span>':''}</div>
   <div style="margin:6px 0">${`<span class="badge" style="background:${COL[q.st]};color:${q.st==='arr'||q.st==='ooo'?'#fff':q.st==='vac'?'var(--ink)':'#1c2127'}">${LBL[q.st]}</span>`}${q.dnd?'<span class="badge" style="background:var(--dnd)">Do not disturb</span>':''}${q.mur?'<span class="badge" style="background:var(--mur)">Make up room</span>':''}</div>
   <dl class="dt"><dt>Type</dt><dd>${esc(q.type)}</dd><dt>Guest</dt><dd>${esc(q.guest)||'None'}</dd><dt>Presence</dt><dd>${q.st==='occ'?'Guest in suite':q.st==='out'?'Vacant, setback':'No guest'}</dd>
-  <dt>Temperature</dt><dd>${isL?`${r.act.toFixed(1)}° · set ${r.set.toFixed(1)}°`:`${roomFor(q.no).act.toFixed(1)}° · set ${q.set.toFixed(1)}°`}</dd><dt>Lighting</dt><dd>${isL?ZONES.filter(([k])=>r.l[k]>0).length+' of 9 circuits on':st}</dd>${isL?`<dt>Entertainment</dt><dd>${r.tv?'TV on, '+esc(r.src):'TV off'}${r.music?', music':''}</dd><dt>Scene</dt><dd>${r.scene?T.en.sc[r.scene]||'Custom':'Custom'}</dd>`:''}
+  <dt>Temperature</dt><dd>${isL?areaTxt(r):`${roomFor(q.no).act.toFixed(1)}° · set ${q.set.toFixed(1)}°`}</dd><dt>Lighting</dt><dd>${isL?ZONES.filter(([k])=>r.l[k]>0).length+' of 9 circuits on':st}</dd>${isL?`<dt>Entertainment</dt><dd>${r.tv?'TV on, '+esc(r.src):'TV off'}${r.music?', music':''}</dd><dt>Scene</dt><dd>${r.scene?T.en.sc[r.scene]||'Custom':'Custom'}</dd>`:''}
   ${lgRows(q,isL,r)}${q.alm?`<dt>Alert</dt><dd style="color:var(--alm)">${esc(q.alm)}</dd>`:''}${(()=>{const tk=activeTask(q.no);if(!tk)return'';const w=staffOf(tk);return`<dt>Staff</dt><dd>${esc(stageLabel(tk))} · ${esc(w?w.name.split(' ')[0]:'')}</dd>`})()}</dl>
   <div class="acts">${q.st==='vac'||q.st==='arr'?`<button class="rb p" data-ra="in" type="button">PMS check-in</button>`:`<button class="rb p" data-ra="outc" type="button">PMS check-out</button>`}
   <button class="rb" data-ra="tdown" type="button">Setpoint −</button><button class="rb" data-ra="tup" type="button">Setpoint +</button>
   <button class="rb" data-ra="loff" type="button">All lights off</button>${q.st==='vac'||q.st==='ooo'?`<button class="rb" data-ra="maint" type="button">${q.st==='ooo'?'End maintenance':'Set maintenance'}</button>`:''}${q.mur?'<button class="rb" data-ra="clean" type="button">Mark cleaned</button>':''}${q.alm?'<button class="rb" data-ra="ack" type="button">Acknowledge alert</button>':''}
   ${isL&&r.in?`<button class="rb" data-ra="msg" type="button">${r.msg?'Send again':'Send welcome message'}</button><span class="msgst ${r.msg?'wait':r.msgRead?'ok':''}">${r.msg?`Message on the guest's iPad since ${r.msgAt||'now'} · waiting for the guest`:r.msgRead?`Guest read the message at ${r.msgRead}`:''}</span>`:''}</div>`;
  {const no=S.sel||2808,isL=+no===2808,rm=roomFor(no),q0=S.hotel.find(x=>x.no===+no);
-  $('livec').innerHTML=withRoom(rm,()=>`<div class="mini">${planSVG('r')}</div><div><h2>Suite ${no} · live room feedback</h2><p class="live" style="margin:0 0 8px">● ${isL?'Live link to the demo panel · updates as the guest uses it':'Live from the suite\'s room processor'}</p>${!rm.in?`<p class="empty" style="margin:0 0 10px">${q0&&q0.st==='arr'?'Arrival today · suite prepared, waiting for the guest':q0&&q0.st==='ooo'?'Out of order · systems off':'Vacant · eco mode'}</p>`:''}<div class="rfb fb" style="margin-top:0">${feedbackHTML()}</div><div class="circ">${ZONES.map(([k,n,gp])=>`<div><span>${gp==='Living room'?'Living':gp} · ${n.toLowerCase()}</span><i><b style="width:${rm.l[k]}%"></b></i><span>${rm.l[k]}%</span></div>`).join('')}</div><dl class="dt"><dt>Climate</dt><dd>${rm.act.toFixed(1)}° now · set ${rm.set.toFixed(1)}° · ${rm.mode}</dd><dt>Scene</dt><dd>${rm.scene&&T.en.sc[rm.scene]?T.en.sc[rm.scene]:'Custom'}</dd><dt>Guest</dt><dd>${rm.in?esc(rm.guest)+' · '+(rm.occ?'in suite':'out'):'No guest'}</dd></dl><div class="acts">${['welcome','relax','movie','sleep','off'].map(k=>`<button class="rb" data-rsc="${k}" type="button">${T.en.sc[k]}</button>`).join('')}</div></div>`)}
+  $('livec').innerHTML=withRoom(rm,()=>`<div class="mini">${planSVG('r')}</div><div><h2>Suite ${no} · live room feedback</h2><p class="live" style="margin:0 0 8px">● ${isL?'Live link to the demo panel · updates as the guest uses it':'Live from the suite\'s room processor'}</p>${!rm.in?`<p class="empty" style="margin:0 0 10px">${q0&&q0.st==='arr'?'Arrival today · suite prepared, waiting for the guest':q0&&q0.st==='ooo'?'Out of order · systems off':'Vacant · eco mode'}</p>`:''}<div class="rfb fb" style="margin-top:0">${feedbackHTML()}</div><div class="circ">${ZONES.map(([k,n,gp])=>`<div><span>${gp==='Living room'?'Living':gp} · ${n.toLowerCase()}</span><i><b style="width:${rm.l[k]}%"></b></i><span>${rm.l[k]}%</span></div>`).join('')}</div><dl class="dt"><dt>Climate</dt><dd>${rm===R()?areaTxt(rm):`${rm.act.toFixed(1)}° now · set ${rm.set.toFixed(1)}° · ${rm.mode}`}</dd><dt>Scene</dt><dd>${rm.scene&&T.en.sc[rm.scene]?T.en.sc[rm.scene]:'Custom'}</dd><dt>Guest</dt><dd>${rm.in?esc(rm.guest)+' · '+(rm.occ?'in suite':'out'):'No guest'}</dd></dl><div class="acts">${['welcome','relax','movie','sleep','off'].map(k=>`<button class="rb" data-rsc="${k}" type="button">${T.en.sc[k]}</button>`).join('')}</div></div>`)}
  const seen=renderRec.seen||0;
  $('log').innerHTML=S.log.slice(0,25).map(e=>`<li class="${(e.n||0)>seen?'new':''}"><time>${esc(e.t)}</time><b>${esc(e.r)}</b><span>${esc(e.x)}</span></li>`).join('')||'<li class="empty">No events yet</li>';
  renderRec.seen=Date.now();
@@ -986,7 +993,7 @@ $('v-rec').addEventListener('click',e=>{const t=e.target.closest('[data-fl],[dat
   if(d.ra==='in')return LGE.checkin();
   if(d.ra==='outc')return LGE.checkout();
   if(d.ra==='maint')return LGE.maint();
-  if(d.ra==='tup'||d.ra==='tdown'){r.set=Math.min(28,Math.max(18,r.set+(d.ra==='tup'?.5:-.5)));return commit(`Reception set ${r.set.toFixed(1)}°C`)}
+  if(d.ra==='tup'||d.ra==='tdown'){const dv=d.ra==='tup'?.5:-.5;stepAreas(r,dv);return commit(`Reception setpoint ${dv>0?'+':'−'}0.5° in every area (${areaTxt(r,', ').replace(/\d+\.\d° · set /g,'')})`)}
   if(d.ra==='loff'){ZONES.forEach(([k])=>r.l[k]=0);r.scene='off';return commit('Reception switched all lights off')}
   if(d.ra==='clean'){r.mur=false;return commit('Housekeeping: suite cleaned')}
   if(d.ra==='ack'){r.balcony=false;return commit('Alert acknowledged')}
@@ -1712,7 +1719,7 @@ const CU=[['Blackout','black'],['Sheers','sheer'],['Bath shade','shade']];
 const CH=[['101','News 24','News · live'],['102','Hotel channel','Crockfords Tower · welcome'],['105','World news','Live'],['110','Nature','Documentary'],['120','Sports','Football · live']];
 const HOME=['Hotel TV','Netflix','Screen cast','Music','In-suite dining','Spa booking','Weather','Hotel guide'];
 const MENU=['Picture mode','Sound mode','Subtitles','Sleep timer · 30 min','Language'];
-const VOICE=[['Close the curtains',r=>{r.black=0;r.sheer=0;r.scene=''}],['Turn on the lights',r=>{ZONES.forEach(([k])=>r.l[k]=Math.max(r.l[k],70));r.scene=''}],['Play Netflix',r=>{r.tv=true;r.src='Netflix';rui.view='play';r.playing=true}],['Set the temperature to 21 degrees',r=>{r.set=21}],['Movie time',()=>applyScene('movie')],['Good night',()=>applyScene('sleep')]];
+const VOICE=[['Close the curtains',r=>{r.black=0;r.sheer=0;r.scene=''}],['Turn on the lights',r=>{ZONES.forEach(([k])=>r.l[k]=Math.max(r.l[k],70));r.scene=''}],['Play Netflix',r=>{r.tv=true;r.src='Netflix';rui.view='play';r.playing=true}],['Set the temperature to 21 degrees',r=>{r.set=21;setAllAreas(r)}],['Movie time',()=>applyScene('movie')],['Good night',()=>applyScene('sleep')]];
 const rui={mode:'media',layout:'media',page:0,view:'play',hi:0,mi:0,lg:0,cu:0,ch:0,vi:0,lcd:null,lcdT:0,osd:null,osdT:0,cap:null,capT:0,demo:null};
 function rlcd(t,sub){rui.lcd=[t,sub||''];rui.lcdT=Date.now()+2200}
 function rosd(t,v){rui.osd=[t,v];rui.osdT=Date.now()+2200}
@@ -1921,7 +1928,7 @@ document.addEventListener('click',e=>{const root=$('rcRoot');if(!root||!root.con
  if(d.go)location.hash='#'+d.go});
 setInterval(()=>{const r=R();if(!r.cm)return;let mv=false,done=[];Object.keys(r.cm).forEach(k=>{const d=r.cm[k];if(!d)return;mv=true;r[k]=Math.max(0,Math.min(100,r[k]+d*6));if(r[k]<=0||r[k]>=100){r.cm[k]=0;done.push(k)}});if(!mv)return;if(done.length)commit(done.map(k=>n(k)+(r[k]>=100?' fully open':' fully closed')).join(', '));else{A.commit()}},300);
 document.addEventListener('change',e=>{if(e.target.id==='rcUnit'){R().unit=e.target.value;commit('Temperature unit '+(e.target.value==='C'?'°C':'°F'))}});
-setInterval(()=>{const r=R();let ch=false;ZN.forEach(z=>{const c=zc(r,z),tgt=c.mode==='off'?r.act+OFF[z]+(r.balcony?1:0):c.set,d=tgt-c.act;if(Math.abs(d)>.05){c.act=+(c.act+Math.sign(d)*Math.min(.1,Math.abs(d))).toFixed(1);ch=true}});if(ch&&rcVis()&&!drag)render()},2000);
+setInterval(()=>{const r=R();let ch=false;ZN.forEach(z=>{const c=zc(r,z),tgt=c.mode==='off'?r.act+OFF[z]+(r.balcony?1:0):c.set,d=tgt-c.act;if(Math.abs(d)>.05){c.act=+(c.act+Math.sign(d)*Math.min(.1,Math.abs(d))).toFixed(1);ch=true}});if(ch&&rcVis()&&!drag)render();if(ch&&/^(reception|split)$/.test(document.body.dataset.v)&&A.renderAll)A.renderAll()},2000);
 document.addEventListener('input',e=>{const t=e.target,r=R();if(!t.dataset)return;if(t.dataset.z2){r.l[t.dataset.z2]=+t.value;r.scene=''}else if(t.dataset.cv){r[t.dataset.cv]=+t.value}else return;t.nextElementSibling.textContent=t.value+'%';A.commit()});
 let drag=false;document.addEventListener('pointerdown',e=>{const s=e.target.closest&&e.target.closest('#rcDial');if(s){drag=true;setFromPointer(s,e);A.commit()}});
 document.addEventListener('pointermove',e=>{if(!drag)return;const s=$('rcDial');if(s){setFromPointer(s,e);A.commit()}});
