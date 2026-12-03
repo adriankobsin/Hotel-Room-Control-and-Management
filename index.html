@@ -555,6 +555,13 @@ body[data-v=ipad] #rcRoot .rc-sim,body[data-v=ipad] #rcRoot .rc-note{display:non
 .msgst{font-size:12.5px;margin-left:8px;align-self:center}.msgst.wait{color:#a46a00}.msgst.ok{color:#1f8f5a;font-weight:600}
 body[data-v=engineering] #v-eng{display:block}
 #v-eng .card{margin-bottom:16px}
+.enlt{display:grid;gap:2px;margin-bottom:6px}.enlt b{font-size:30px;font-weight:600;color:#a9781f;font-variant-numeric:tabular-nums}.enlt b small{font-size:14px;color:var(--mute);font-weight:500}.enlt span{font-size:13px;color:var(--mute)}
+.enlsp i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}.enlsp i:first-child{margin-left:0}
+.ensg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.ensu{border:1px solid #dde1e6;border-radius:12px;padding:8px 10px;text-align:left;font:inherit;cursor:pointer;display:grid;gap:1px;background:linear-gradient(90deg,rgba(244,185,66,.28) var(--p),#fff var(--p))}
+.ensu span{display:flex;align-items:center;gap:4px}.ensu b{font-size:15px}.ensu em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}.ensu small{color:var(--mute);font-size:11.5px}.ensu.sel{outline:2px solid #c99a3a;outline-offset:1px}
+tr.ensel td{background:#fbf4e4}.engw{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}.engw button{border:1px solid #dde1e6;background:#fff;border-radius:10px;padding:6px 8px;font:inherit;cursor:pointer;display:grid;gap:0;text-align:left}.engw small{color:var(--mute);font-size:11.5px}.enmh{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-bottom:10px;color:var(--mute)}
+
 #etabs button em{font-style:normal;background:#e3405f;color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-left:4px}
 .ed{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:1px;margin-right:2px}
 .ed-ok{background:#22a35a}.ed-warn{background:#e0a100}.ed-off{background:#e3405f}.ed-busy{background:#3b8cff}
@@ -1186,7 +1193,7 @@ function renderEnergy(){const box=$('encard');if(!box||!S.hotel)return;const per
  const tops=E.rooms.slice().sort((x,y)=>y[1].save-x[1].save).slice(0,4),hi=E.rooms.slice().sort((x,y)=>y[1].a.t-x[1].a.t).slice(0,4);
  const li=([q,e],v)=>`<li><button type="button" data-jump="${q.no}"><b>${q.no}</b><span>${esc(v===0?(e.src[0]?e.src[0][0]:'—'):(q.alm||LBL[q.st]))}</span><em>${v===0?f2(e.save)+' kW saved':f2(e.a.t)+' kW'}</em></button></li>`;
  box.innerHTML=`<div class="enh"><div><h2>Energy · guest suites</h2><p class="mute">All 126 suites, measured against the same suites without GRMS automation. Tariff S$<input id="tarIn" type="number" step="0.01" min="0.05" max="1" value="${tariff().toFixed(2)}" aria-label="Tariff in Singapore dollars per kWh">/kWh</p></div>
-  <div class="eseg" role="tablist">${Object.entries(PERL).map(([k,v])=>`<button type="button" role="tab" aria-selected="${per===k}" class="${per===k?'on':''}" data-per="${k}">${v}</button>`).join('')}</div></div>
+  <div class="eseg" role="tablist">${Object.entries(PERL).map(([k,v])=>`<button type="button" role="tab" aria-selected="${per===k}" class="${per===k?'on':''}" data-per="${k}">${v}</button>`).join('')}</div><button type="button" class="rb" data-goen>Open energy monitoring</button></div>
  <div class="eng">
   <div class="ekpis">
    <div class="ek"><span>Energy used</span><b>${f0(uA)} <small>kWh</small></b><em>${sgd(uA*tariff())}</em></div>
@@ -1223,6 +1230,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-per],[data
  if(d.per){S.enPer=d.per;save();return renderEnergy()}
  if(d.rmode){S.ringMode=d.rmode;save();return renderRec()}
  if(d.jump){const q=S.hotel.find(x=>x.no===+d.jump);if(q){S.floor=q.f;S.sel=q.no;renderRec();$('ring').scrollIntoView({behavior:'smooth',block:'center'})}}});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-goen]'))return;try{sessionStorage.setItem('crockfords-eng-tab','en')}catch(_){}location.hash='#engineering';window.scrollTo(0,0)});
 document.addEventListener('change',e=>{if(e.target.id==='tarIn'){const v=+e.target.value;if(v>0.04&&v<1.5){S.tariff=+v.toFixed(3);save();renderEnergy()}}});
 setInterval(()=>{if($('v-rec').offsetParent&&!(document.activeElement&&document.activeElement.id==='tarIn'))renderEnergy()},5000);
 window.__en=()=>enRoom(R());
@@ -1937,7 +1945,7 @@ setInterval(()=>{if(document.body.dataset.app==='eng')$('eclk').textContent=new 
 function setView(){const ea=engApp();let v=['suite','reception','split','admin','ipad'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';if(ea)v='engineering';const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content=v==='ipad'?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover':'width=device-width,initial-scale=1';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
 window.addEventListener('hashchange',setView);
 function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin();renderOps();if(typeof renderRemote==='function')renderRemote();if(window.APP&&window.APP.renderRC)window.APP.renderRC();if(typeof renderEnergy==='function')renderEnergy();renderLogic();renderSys();if(window.renderEng)window.renderEng()}
-window.APP={T,$,esc,S:()=>S,R,commit,applyScene,ZONES,SCENES,planSVG,renderAll};
+window.APP={T,$,esc,S:()=>S,R,commit,applyScene,ZONES,SCENES,planSVG,renderAll,enRoom,enHotel,enHist,enChart,tariff,typ,EN_CO2,FA,FB};
 setInterval(()=>{const r=R();$('clock').textContent=now();
  if(r.mode!=='off'&&!r.balcony&&r.in){const d=r.set-r.act;if(Math.abs(d)>.05){r.act=+(r.act+Math.sign(d)*.1).toFixed(1);if(document.activeElement?.type!=='range'){$('plan').innerHTML=planSVG('p');$('pfb').innerHTML=feedbackHTML();if(r.tab===1)$('pane').innerHTML=paneHTML()}}}
  else if(r.balcony&&r.act<29){r.act=+(r.act+.1).toFixed(1)}
@@ -2099,13 +2107,14 @@ const M={
  kp:['Keypad','Crestron Horizon HZ2','Cresnet','ctl','bus'],tp:['Wall touch panel','Crestron TSW-1070','PoE','ctl','ip'],ipad:['Bedside iPad','iPad · Room Control','Wi-Fi','ctl','ip'],
  tstat:['Thermostat','Crestron CHV-TSTAT-FCU-PIR','Cresnet','clim','bus'],fcu:['Fan coil unit','EC fan coil, 0–10 V valve','Analogue','clim','bus'],
  sens:['Occupancy sensor','Crestron GLS-ODT-C-CN','Cresnet','sens','bus'],
- dgw:['DALI gateway','Crestron DIN-DALI-2','Cresnet','light','bus'],drv:['DALI driver','DALI-2 LED driver','DALI-2','light','dali'],shade:['Shade motor','Crestron shade motor','Cresnet','light','bus'],
+ dgw:['DALI-2 interface','Crestron DIN-DLI','Cresnet','light','bus'],drv:['DALI driver','DALI-2 LED driver','DALI-2','light','dali'],shade:['Shade motor','Crestron shade motor','Cresnet','light','bus'],
  lock:['Door lock','Online RFID / BLE lock','Lock gateway','lock','ip'],
  tv:['TV','Hospitality TV','IPTV','av','ip'],iptv:['IPTV player','IPTV set-top box','IPTV','av','ip'],cast:['Casting player','Screen casting player','Wi-Fi','av','ip'],amp:['In-room audio','Crestron NAX amplifier','Dante / PoE','av','ip'],
- ap:['Wi-Fi access point','In-suite access point','PoE','net','ip']};
-const FW={'Crestron DIN-AP4':['2.8001.00115','2.8001.00121'],'Crestron CP4N':['2.8001.00115','2.8001.00121'],'Crestron TSW-1070':['3.002.1061','3.002.1061'],'Crestron Horizon HZ2':['1.4.2','1.4.2'],'Crestron CHV-TSTAT-FCU-PIR':['2.1.0','2.2.0'],'Crestron GLS-ODT-C-CN':['1.0.6','1.0.6'],'Crestron DIN-DALI-2':['1.3.8','1.3.9'],'Hospitality TV':['T-HKMLAKUC 1460','T-HKMLAKUC 1472'],'IPTV set-top box':['5.4.2','5.4.2'],'Crestron NAX amplifier':['1.6.0012','1.6.0012'],'In-suite access point':['7.2.1','7.2.1'],'Online RFID / BLE lock':['4.18','4.18'],'iPad · Room Control':['iPadOS 26.1','iPadOS 26.1'],'Screen casting player':['2.9','2.9']};
-const CATS=[['net','Network'],['ctl','Control & touch'],['light','Lighting & shades'],['clim','Climate'],['sens','Occupancy sensors'],['lock','Door locks'],['av','TV & entertainment'],['pa','PA system'],['fire','Fire alarm'],['em','Emergency lighting'],['srv','Servers & integrations']];
-const TABS=[['ov','Overview'],['map','Tower map'],['net','Network'],['light','Lighting'],['clim','Climate & HVAC'],['sl','Sensors & locks'],['av','TV & entertainment'],['pf','PA & fire alarm'],['em','Emergency lighting'],['srv','Servers'],['alm','Alarms'],['mnt','Maintenance'],['stk','Spares & stock'],['rpt','Reports']];
+ ap:['Wi-Fi access point','In-suite access point','PoE','net','ip'],
+ em:['Suite energy meter','Schneider iEM3255 + CTs','Modbus RTU','enm','ems'],fm:['FCU energy meter','DIN energy meter, Modbus RTU','Modbus RTU','enm','bus']};
+const FW={'Crestron DIN-AP4':['2.8001.00115','2.8001.00121'],'Crestron CP4N':['2.8001.00115','2.8001.00121'],'Crestron TSW-1070':['3.002.1061','3.002.1061'],'Crestron Horizon HZ2':['1.4.2','1.4.2'],'Crestron CHV-TSTAT-FCU-PIR':['2.1.0','2.2.0'],'Crestron GLS-ODT-C-CN':['1.0.6','1.0.6'],'Crestron DIN-DLI':['1.3.8','1.3.9'],'Hospitality TV':['T-HKMLAKUC 1460','T-HKMLAKUC 1472'],'IPTV set-top box':['5.4.2','5.4.2'],'Crestron NAX amplifier':['1.6.0012','1.6.0012'],'In-suite access point':['7.2.1','7.2.1'],'Online RFID / BLE lock':['4.18','4.18'],'iPad · Room Control':['iPadOS 26.1','iPadOS 26.1'],'Screen casting player':['2.9','2.9']};
+const CATS=[['net','Network'],['ctl','Control & touch'],['light','Lighting & shades'],['clim','Climate'],['sens','Occupancy sensors'],['lock','Door locks'],['av','TV & entertainment'],['pa','PA system'],['fire','Fire alarm'],['em','Emergency lighting'],['srv','Servers & integrations'],['enm','Energy meters']];
+const TABS=[['ov','Overview'],['map','Tower map'],['net','Network'],['light','Lighting'],['clim','Climate & HVAC'],['en','Energy'],['sl','Sensors & locks'],['av','TV & entertainment'],['pf','PA & fire alarm'],['em','Emergency lighting'],['srv','Servers'],['alm','Alarms'],['mnt','Maintenance'],['stk','Spares & stock'],['rpt','Reports']];
 let tab='ov',selNo=2808,msg='',simF=31,simNo=2603,fireF=28;
 
 function seed(){const t=m=>Date.now()-m*6e4,F={};
@@ -2118,7 +2127,7 @@ function seed(){const t=m=>Date.now()-m*6e4,F={};
  f('PA:amp3','warn','Amplifier 3, channel 2 · speaker line impedance out of range',220);
  Object.assign(F,emFaults());return F}
 function E(){const s=S();if(!s.eng)s.eng={f:seed(),sw:{},proc:{},fire:null,swaps:[],am:{},act:{},fw:null,fwWin:null,stock:null};const e=s.eng;
- if(!e.stock)e.stock={};if(!e.em){e.em=emSeed();Object.assign(e.f,emFaults())}if(!e.pm)e.pm=pmSeed();if(!e.st)e.st=stSeed();return e}
+ if(!e.stock)e.stock={};if(!e.em){e.em=emSeed();Object.assign(e.f,emFaults())}if(!e.pm)e.pm=pmSeed();if(!e.st)e.st=stSeed();if(!e.enm)enSeed(e);return e}
 
 /* ---------- inventory ---------- */
 const ZN9=A.ZONES;
@@ -2133,14 +2142,16 @@ function suiteDevs(q){const v=q.f===37,no=q.no,L=[];const add=(k,m,loc)=>L.push(
  add('lock','lock','Entry door');
  add('tv1','tv','Living · 65 in');add('tv2','tv','Bedroom · 55 in');add('iptv1','iptv','Living');add('iptv2','iptv','Bedroom');add('cast','cast','Living');
  add('amp','amp','Living');add('ap','ap','Ceiling');
+ add('em','em','Corridor riser enclosure');add('fm1','fm','Suite DB · FCU-1');add('fm2','fm','Suite DB · FCU-2');
  return L}
 function bldDevs(){const L=[],add=(id,name,model,cat,loc,f)=>L.push({id,name,model,cat,loc,f,b:1});
  add('NET:fw1','Firewall · primary','Next-generation firewall','net','IT room');add('NET:fw2','Firewall · standby','Next-generation firewall','net','IT room');
  add('NET:core1','Core switch 1','10G core switch','net','IT room');add('NET:core2','Core switch 2','10G core switch','net','IT room');
+ for(let f=20;f<=37;f++)add('EMS:gw'+f,'Floor EMS gateway F'+f,'Schneider EcoStruxure Panel Server PAS600','enm','Floor '+f+' riser',f);
  for(let f=20;f<=37;f++){add('NET:F'+f,'Floor switch F'+f,'2 × 48-port PoE+ stack','net','Floor '+f+' riser',f);add('NET:CAP'+f,'Corridor access point F'+f,'Corridor access point','net','Floor '+f+' corridor',f)}
  add('SRV:head','Head-end server','Physical server · RAID 1','srv','IT room');add('SRV:nas','Backup NAS','Network storage · RAID 6','srv','IT room');
  add('SRV:pc1','Operator PC · front desk 1','Operator workstation','srv','Reception');add('SRV:pc2','Operator PC · front desk 2','Operator workstation','srv','Reception');add('SRV:pc3','Operator PC · engineering','Operator workstation','srv','Engineering office');add('SRV:ntp','Time server (NTP)','GPS time server','srv','IT room');
- [['opera','Opera Cloud · OHIP'],['lock','Door lock server'],['bms','BMS · BACnet/IP'],['ioc','IOC'],['gsms','GSMS']].forEach(([k,n])=>add('INT:'+k,n,'Interface','srv','Integration'));
+ [['opera','Opera Cloud · OHIP'],['lock','Door lock server'],['bms','BMS · BACnet/IP'],['ioc','IOC'],['gsms','GSMS'],['ems','Energy monitoring system']].forEach(([k,n])=>add('INT:'+k,n,'Interface','srv','Integration'));
  add('AV:iptv','IPTV headend','IPTV server · 86 channels','av','IT room');add('AV:cast','Casting gateway','Screen casting controller','av','IT room');add('AV:dsg','Digital signage server','Signage player server','av','IT room');
  add('PA:ctl','PA / VA controller','Voice alarm controller (EN 54-16)','pa','Fire control room');
  for(let i=1;i<=6;i++)add('PA:amp'+i,'PA amplifier '+i,'4-channel 500 W amplifier','pa','Fire control room');
@@ -2173,7 +2184,8 @@ function stat(d){const e=E(),now=Date.now();
   if(f)return f;return{s:'ok',why:''}}
  if(e.sw[d.f])return{s:'off',why:'Unreachable · floor switch F'+d.f+' down',c:1};
  const isP=d.m==='proc'||d.m==='procv';
- if(e.proc[d.no]){if(isP)return{s:'off',why:'No heartbeat from the processor',t:e.proc[d.no]};if(M[d.m][4]!=='ip')return{s:'off',why:'Unreachable · room processor offline',c:1}}
+ if(e.proc[d.no]){if(isP)return{s:'off',why:'No heartbeat from the processor',t:e.proc[d.no]};if(M[d.m][4]!=='ip'&&d.m!=='em')return{s:'off',why:'Unreachable · room processor offline',c:1}}
+ if(d.m==='em'){const g=e.f['EMS:gw'+d.f];if(g&&g.s==='off')return{s:'off',why:'Unreachable · floor EMS gateway F'+d.f+' down',c:1}}
  const f=e.f[d.id];if(f)return f;
  if(e.fire&&e.fire.f===d.f&&d.m==='tv')return{s:'ok',why:'Showing the evacuation message'};
  if(d.no===2808){const r=A.R();if(d.m==='tv')return{s:'ok',why:r.tv?'On · '+(r.src||'Hotel TV'):'Standby'};if(d.m==='amp')return{s:'ok',why:r.music?'Playing':'Idle'};
@@ -2186,7 +2198,7 @@ let CACHE=null;
 function all(){const L=[];hotel().forEach(q=>suiteDevs(q).forEach(d=>L.push(d)));bldDevs().forEach(d=>L.push(d));return L}
 function snapshot(){const L=all().map(d=>({d,st:stat(d)}));const by={};CATS.forEach(([k])=>by[k]={ok:0,warn:0,off:0,n:0});
  L.forEach(({d,st})=>{const b=by[cat(d)];b.n++;b[st.s==='busy'?'warn':st.s]++});return{L,by}}
-const addr=d=>{if(d.b&&d.id.startsWith('HV:'))return'BACnet/IP · device '+(3000+rr(d.id,900));if(d.b&&isFit(d))return'DALI-2 · gateway '+(d.f?Math.floor((d.f-20)/3)+1:7)+' · address '+(rr(d.id,63)+1);if(d.b)return d.id.startsWith('INT:')?'API':'10.100.'+(d.f||0)+'.'+(rr(d.id,200)+10);const t=M[d.m][4];if(t==='ip')return`10.${110+['ctl','clim','sens','light','lock','av','net'].indexOf(M[d.m][3])}.${d.f}.${(d.no%100)*20+rr(d.id,18)+1}`;if(t==='dali')return'DALI '+(rr(d.id,60)+1);return'Cresnet '+(rr(d.id,200)+16).toString(16).toUpperCase()};
+const addr=d=>{if(!d.b&&d.m==='em')return'Modbus RTU · gateway F'+d.f+' · unit '+((d.no%100)+1);if(!d.b&&d.m==='fm')return'Modbus RTU · DIN-AP4 COM1 · unit '+(d.id.endsWith('fm1')?1:2);if(d.b&&d.id.startsWith('HV:'))return'BACnet/IP · device '+(3000+rr(d.id,900));if(d.b&&isFit(d))return'DALI-2 · gateway '+(d.f?Math.floor((d.f-20)/3)+1:7)+' · address '+(rr(d.id,63)+1);if(d.b)return d.id.startsWith('INT:')?'API':'10.100.'+(d.f||0)+'.'+(rr(d.id,200)+10);const t=M[d.m][4];if(t==='ip')return`10.${110+['ctl','clim','sens','light','lock','av','net'].indexOf(M[d.m][3])}.${d.f}.${(d.no%100)*20+rr(d.id,18)+1}`;if(t==='dali')return'DALI '+(rr(d.id,60)+1);return'Cresnet '+(rr(d.id,200)+16).toString(16).toUpperCase()};
 const mac=d=>{const h=H(d.id).toString(16).padStart(8,'0');return'00:10:7F:'+h.slice(0,2)+':'+h.slice(2,4)+':'+h.slice(4,6)};
 const model=d=>d.b?d.model:M[d.m][1];
 const fwOf=d=>{const v=FW[model(d)];if(!v)return'—';const e=E();return!e.fw&&v[0]!==v[1]&&rr(d.id,6)===0?v[0]:v[1]};
@@ -2221,7 +2233,7 @@ const issues=(snap,fn)=>snap.L.filter(x=>fn(x.d)&&x.st.s!=='ok');
 /* ---------- sections ---------- */
 function kpis(snap,al){const n=snap.L.length,ok=snap.L.filter(x=>x.st.s==='ok').length,off=snap.L.filter(x=>x.st.s==='off').length,w=n-ok-off,sw=E().swaps.filter(x=>!x.done).length;
  return[['Health',(ok/n*100).toFixed(1)+'%',ok/n>.99?'#1f8f5a':ok/n>.97?'#a46a00':'#b0213e'],['Devices online',ok+' / '+n,'#0a7d6f'],['Offline',off,'#e3405f'],['Warnings',w,'#e0a100'],['Open alarms',al.length,'#b0213e'],['Spare swaps due',sw,'#3b8cff']].map(([l,v,c])=>`<div class="kpi"><b style="color:${c}">${v}</b><span>${l}</span></div>`).join('')}
-function tiles(snap){const go={net:'net',ctl:'map',light:'light',clim:'clim',sens:'sl',lock:'sl',av:'av',pa:'pf',fire:'pf',em:'em',srv:'srv'},p=pmStats(),ps=p.over?'warn':'ok';
+function tiles(snap){const go={enm:'en',net:'net',ctl:'map',light:'light',clim:'clim',sens:'sl',lock:'sl',av:'av',pa:'pf',fire:'pf',em:'em',srv:'srv'},p=pmStats(),ps=p.over?'warn':'ok';
  return`<div class="etiles">${CATS.map(([k,n])=>{const b=snap.by[k],p=b.n?b.ok/b.n*100:100,st=b.off?'off':b.warn?'warn':'ok';return`<button type="button" class="etile et-${st}" data-et="${go[k]}"><span class="etn">${n}</span><b>${b.off?b.off+' offline':b.warn?b.warn+' warning':'All online'}</b><span class="etbar"><i style="width:${p.toFixed(1)}%"></i></span><span class="etc">${dot('ok')}${b.ok}${b.warn?` ${dot('warn')}${b.warn}`:''}${b.off?` ${dot('off')}${b.off}`:''} <em>of ${b.n}</em></span></button>`}).join('')}<button type="button" class="etile et-${ps}" data-et="mnt"><span class="etn">Planned maintenance</span><b>${p.over?p.over+' overdue':'On schedule'}</b><span class="etbar"><i style="width:${p.comp}%"></i></span><span class="etc">${p.comp}% on time <em>· ${p.week} due this week</em></span></button></div>`}
 function simCard(){const H2=hotel(),fl=Array.from({length:18},(_,i)=>20+i),e=E();
  const sel=(id,v,arr,lab)=>`<select id="${id}" aria-label="${lab}">${arr.map(x=>`<option value="${x}" ${+x===+v?'selected':''}>${x}</option>`).join('')}</select>`;
@@ -2698,6 +2710,93 @@ async function rpDownload(kind,btn){const R=rpBuild(),name=R.F.title.replace(/[^
  try{const blob=kind==='pdf'?await A.rPDF(R):kind==='xlsx'?await A.rXLSX(R):A.rCSV(R);await A.rDownload(blob,name);A.log('ENG','Engineering report downloaded: '+R.F.title+' ('+kind.toUpperCase()+')')}catch(err){console.error(err);say('Could not build the file.')}finally{btn.disabled=false;btn.textContent=lab}}
 
 
+/* ---------- energy monitoring ---------- */
+let enPer='today',enF=28,enNo=2808;const LIVE=[];
+const n0=v=>Math.round(v).toLocaleString('en-GB'),n1=v=>(Math.round(v*10)/10).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1}),n2=v=>(+v).toFixed(2);
+const sg=v=>'S$'+(v>=1000?n0(v):v>=100?Math.round(v):(+v).toFixed(2));
+function enSeed(e){const H2=hotel().filter(q=>q.no!==2808);e.enm=1;if(H2.length<80)return;const now=Date.now(),m=x=>now-x*6e4;
+ e.f[H2[9].no+':em']={s:'off',why:'No Modbus response · check the RS-485 wiring at the meter',t:m(70)};
+ e.f[H2[40].no+':fm2']={s:'warn',why:'Negative power reading · CT fitted the wrong way round',t:m(300)};
+ e.f[H2[77].no+':em']={s:'warn',why:'Reading unchanged for 3 h · check the CT connections',t:m(180)};
+ e.f['EMS:gw'+H2[60].f]={s:'warn',why:'Modbus error rate 4.2% · check the bus termination',t:m(45)}}
+const hrsToday=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
+function suiteEn(q){const rm=q.no===2808?A.R():A.roomFor(q.no),e=A.enRoom(rm),t=A.typ(q.no===2808?{st:'occ'}:q),h=hrsToday();
+ const j=1+((rr(q.no+':'+Math.floor(Date.now()/4000),200)-100)/4000);
+ return{q,e,kw:e.a.t*j,base:e.b.t,used:t[0]*h,without:t[1]*h}}
+function enAll(){return hotel().map(suiteEn)}
+function mtrStat(no){const L=['em','fm1','fm2'].map(k=>{const d=findDev(no+':'+k);return d?{d,st:stat(d)}:null}).filter(Boolean);return L.some(x=>x.st.s==='off')?'off':L.some(x=>x.st.s!=='ok')?'warn':'ok'}
+function enSample(){const E2=A.enHotel(),j=1+((rr('lv'+Math.floor(Date.now()/2000),200)-100)/2500);LIVE.push({t:Date.now(),a:E2.a.t*j,b:E2.b.t,h:E2.a.hvac*j,l:E2.a.light,v:E2.a.av});if(LIVE.length>150)LIVE.shift()}
+function liveSVG(){if(!LIVE.length)return'';const W=640,H=180,pl=44,pb=22,pt=10,xs=LIVE.map(x=>x.a),bs=LIVE.map(x=>x.b),mx=Math.max(...bs,...xs)*1.05,mn=Math.min(...xs)*.92,n=150;
+ const X=i=>pl+(W-pl-8)*(i+(n-LIVE.length))/(n-1),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn||1));
+ const pa=LIVE.map((x,i)=>`${X(i).toFixed(1)},${Y(x.a).toFixed(1)}`).join(' '),pb2=LIVE.map((x,i)=>`${X(i).toFixed(1)},${Y(x.b).toFixed(1)}`).join(' ');
+ const area=`${X(0).toFixed(1)},${H-pb} ${pa} ${X(LIVE.length-1).toFixed(1)},${H-pb}`;
+ let g='';for(let k=0;k<=3;k++){const v=mn+(mx-mn)*k/3,y=Y(v);g+=`<line x1="${pl}" x2="${W-8}" y1="${y}" y2="${y}" stroke="#e6e9ee"/><text x="${pl-6}" y="${y+4}" text-anchor="end" style="font-size:10.5px;fill:var(--mute)">${n0(v)}</text>`}
+ g+=`<text x="${pl}" y="${H-6}" style="font-size:10.5px;fill:var(--mute)">5 min ago</text><text x="${W-8}" y="${H-6}" text-anchor="end" style="font-size:10.5px;fill:var(--mute)">now</text>`;
+ const last=LIVE[LIVE.length-1];
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Live power of all guest suites over the last five minutes">${g}<polygon points="${area}" fill="#f4b942" opacity=".18"/><polyline points="${pb2}" fill="none" stroke="#9aa3ad" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="${pa}" fill="none" stroke="#c99a3a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${X(LIVE.length-1)}" cy="${Y(last.a)}" r="4.5" fill="#c99a3a"><animate attributeName="r" values="4.5;7;4.5" dur="2s" repeatCount="indefinite"/></circle></svg>`}
+function liveTxt(){const x=LIVE[LIVE.length-1];if(!x)return'';return`<b>${n0(x.a)} <small>kW</small></b><span>without GRMS ${n0(x.b)} kW · saving ${n0(x.b-x.a)} kW · ${sg((x.b-x.a)*A.tariff())} an hour</span><span class="enlsp"><i style="background:#c99a3a"></i>HVAC ${n0(x.h)} kW <i style="background:#f4b942"></i>Lighting ${n0(x.l)} kW <i style="background:#8a929c"></i>AV ${n0(x.v)} kW</span>`}
+function enYear(h){const r=k=>(rr('yr'+k,1000)/1000),SEA=[.94,.95,1,1.05,1.08,1.07,1.04,1.03,1.02,1,.97,.95],m=new Date().getMonth(),A2=[],B2=[],L=[];
+ for(let i=11;i>=0;i--){const mi=(m-i+12)%12,d=new Date();d.setMonth(d.getMonth()-i);L.push(i===0?'This month':d.toLocaleDateString('en-GB',{month:'short'}));
+  if(i===0){A2.push(h.month[0]);B2.push(h.month[1])}else{const f=SEA[mi]/SEA[m]*(.95+r(i)*.1);A2.push(h.month[0]*f);B2.push(h.month[1]*f*(1+r(i+20)*.03))}}
+ return{A:A2,B:B2,L,u:A2.reduce((a,b)=>a+b,0),w:B2.reduce((a,b)=>a+b,0)}}
+function bars(A2,B2,L,W,H){const n=A2.length,mx=Math.max(...B2,...A2)*1.08||1,pl=8,pb=20,bw=(W-pl*2)/n;let s=`<line x1="${pl}" x2="${W-pl}" y1="${H-pb}" y2="${H-pb}" stroke="#d8dce2"/>`;
+ for(let i=0;i<n;i++){const x=pl+i*bw,w=Math.max(2,bw*.66),cx=x+(bw-w)/2,hb=(H-pb-6)*B2[i]/mx,ha=(H-pb-6)*A2[i]/mx;
+  s+=`<rect x="${cx}" y="${H-pb-hb}" width="${w}" height="${hb}" rx="2" fill="#e8ebef"/><rect x="${cx}" y="${H-pb-ha}" width="${w}" height="${ha}" rx="2" fill="${i===n-1?'#f4b942':'#c99a3a'}"><title>${L[i]}: ${n0(A2[i])} kWh used · ${n0(B2[i])} kWh without GRMS · ${sg((B2[i]-A2[i])*A.tariff())} saved</title></rect>`;
+  s+=`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle" style="font-size:10.5px;fill:var(--mute)">${L[i]}</text>`}
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" role="img" aria-label="Energy used each month against the no-GRMS baseline">${s}</svg>`}
+function enTab(snap,al){if(!LIVE.length){enSample();for(let i=0;i<59;i++)LIVE.unshift({...LIVE[0],t:LIVE[0].t-2000,a:LIVE[0].a*(1+(rr('bf'+i,200)-100)/2500)})}
+ const tar=A.tariff(),E2=A.enHotel(),TT=hotel().reduce((s2,q)=>{const t=A.typ(q);return[s2[0]+t[0],s2[1]+t[1]]},[0,0]),h=A.enHist('hotel2',E2.a.t,E2.b.t,TT[0],TT[1]),Y=enYear(h);
+ const P={today:['Today',h.today],week:['This week',h.week],month:['This month',h.month],year:['Last 12 months',[Y.u,Y.w]]},[pl,[u,w]]=P[enPer],sv=Math.max(0,w-u),pc=w?sv/w*100:0;
+ const M2=snap.L.filter(x=>cat(x.d)==='enm'),mOk=M2.filter(x=>x.st.s==='ok').length,mOff=M2.filter(x=>x.st.s==='off').length,mW=M2.length-mOk-mOff;
+ const rows=enAll(),fl=[...new Set(rows.map(x=>x.q.f))].sort((a,b)=>b-a);if(!fl.includes(enF))enF=fl[0];
+ const FL=fl.map(f=>{const r2=rows.filter(x=>x.q.f===f);const sum=k=>r2.reduce((a,x)=>a+x[k],0);return{f,n:r2.length,occ:r2.filter(x=>x.q.st==='occ'||x.q.st==='out').length,kw:sum('kw'),used:sum('used'),sv:Math.max(0,sum('without')-sum('used')),gw:stat(findDev('EMS:gw'+f)||{b:1,id:'EMS:gw'+f}),bad:r2.filter(x=>mtrStat(x.q.no)!=='ok').length}});
+ const mxkw=Math.max(...rows.map(x=>x.kw));
+ const sel=rows.find(x=>x.q.no===enNo)||rows[0];
+ const sumP=[['Today',h.today],['This week',h.week],['This month',h.month],['Last 12 months',[Y.u,Y.w]]];
+ const enAl=al.filter(a=>a.sys==='Energy meters'||/^(EMS:|INT:ems)/.test(a.id));
+ return`<section class="card"><div class="eh"><h2>Energy monitoring</h2><div class="eseg" role="tablist">${[['today','Today'],['week','Week'],['month','Month'],['year','Year']].map(([k,v])=>`<button type="button" role="tab" aria-selected="${enPer===k}" class="${enPer===k?'on':''}" data-en="per" data-v="${k}">${v}</button>`).join('')}</div><p class="emut">All 126 suites from the suite energy meters and FCU meters, against the same suites without GRMS automation · tariff S$${tar.toFixed(2)}/kWh (set on the reception energy card) · sample data, suite 2808 is live</p></div>
+ <div class="ekp2">
+  <div class="ek"><span>Power now · live</span><b id="enNowK">${n0(LIVE[LIVE.length-1].a)} <small>kW</small></b><em>${sg(LIVE[LIVE.length-1].a*tar)} an hour</em></div>
+  <div class="ek"><span>Used · ${pl.toLowerCase()}</span><b>${n0(u)} <small>kWh</small></b><em>${sg(u*tar)}</em></div>
+  <div class="ek sv"><span>Saved · ${pl.toLowerCase()}</span><b>${n0(sv)} <small>kWh</small></b><em>${sg(sv*tar)} · ${n1(pc)}% less</em></div>
+  <div class="ek sv"><span>Money saved · ${pl.toLowerCase()}</span><b>${sg(sv*tar)}</b><em>at S$${tar.toFixed(2)}/kWh</em></div>
+  <div class="ek"><span>CO₂ avoided · ${pl.toLowerCase()}</span><b>${sv*A.EN_CO2>=1000?n1(sv*A.EN_CO2/1000)+' <small>t</small>':n0(sv*A.EN_CO2)+' <small>kg</small>'}</b><em>Singapore grid factor</em></div>
+  <div class="ek"><span>Meters online</span><b style="color:${mOff?'#b0213e':mW?'#a46a00':'#15803d'}">${mOk} <small>/ ${M2.length}</small></b><em>${mOff} offline · ${mW} warning</em></div>
+ </div></section>
+ <div class="eg2"><section class="card"><div class="eh"><h2>Live power · all suites</h2><p class="emut">Updates every 2 seconds from the meters · gold: used, grey dashed: without GRMS</p></div><div class="enlt" id="enLiveT">${liveTxt()}</div><div id="enLive">${liveSVG()}</div></section>
+ <section class="card"><div class="eh"><h2>Savings over time</h2><p class="emut">Energy and money saved by the GRMS</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Period</th><th>Used</th><th>Saved</th><th>Money saved</th></tr></thead><tbody>${sumP.map(([l,[a,b]])=>`<tr><td><b>${l}</b></td><td>${n0(a)} kWh<small>${sg(a*tar)}</small></td><td>${n0(Math.max(0,b-a))} kWh<small>${n1(b?(b-a)/b*100:0)}% less</small></td><td><b style="color:#15803d">${sg(Math.max(0,b-a)*tar)}</b></td></tr>`).join('')}<tr><td><b>Projected per year</b><small>at this month's rate</small></td><td>${n0(h.month[0]*12)} kWh</td><td>${n0(Math.max(0,h.month[1]-h.month[0])*12)} kWh</td><td><b style="color:#15803d">${sg(Math.max(0,h.month[1]-h.month[0])*12*tar)}</b></td></tr></tbody></table></div></section></div>
+ <section class="card"><div class="echh"><b>${pl}: used against no GRMS</b><span><i style="background:#c99a3a"></i>Used <i style="background:#e8ebef;border:1px solid #d3d8de"></i>Without GRMS</span></div>${enPer==='year'?bars(Y.A,Y.B,Y.L,960,200):A.enChart(enPer,h,960,200)}</section>
+ <div class="eg2"><section class="card"><div class="eh"><h2>By floor</h2><p class="emut">Tap a floor to see its suites</p></div><div class="etw"><table class="tbl etb"><thead><tr><th>Floor</th><th>Power now</th><th>Today</th><th>Saved today</th><th>Meters</th></tr></thead><tbody>${FL.map(x=>`<tr class="${x.f===enF?'ensel':''}"><td><button type="button" class="elink" data-en="floor" data-v="${x.f}"><b>Floor ${x.f}</b></button><small>${x.occ} of ${x.n} suites occupied</small></td><td>${n1(x.kw)} kW</td><td>${n0(x.used)} kWh<small>${sg(x.used*tar)}</small></td><td><b style="color:#15803d">${n0(x.sv)} kWh</b><small>${sg(x.sv*tar)}</small></td><td><span class="nowrap">${dot(x.gw.s==='busy'?'warn':x.gw.s)} Gateway</span><small>${x.bad?x.bad+' suite'+(x.bad>1?'s':'')+' with meter issues':'All meters online'}</small></td></tr>`).join('')}</tbody></table></div></section>
+ <div><section class="card"><div class="eh"><h2>Floor ${enF} · suites</h2><p class="emut">Colour shows power now · dot shows meter status · tap a suite</p></div><div class="ensg">${rows.filter(x=>x.q.f===enF).map(x=>{const t=Math.max(0,Math.min(1,x.kw/(mxkw||1))),ms=mtrStat(x.q.no);return`<button type="button" class="ensu ${x.q.no===enNo?'sel':''}" data-en="suite" data-v="${x.q.no}" style="--p:${(t*100).toFixed(0)}%"><span>${dot(ms)}<b>${x.q.no}</b></span><em>${n2(x.kw)} kW</em><small>${n1(x.used)} kWh today</small></button>`}).join('')}</div></section>
+ ${suiteCard(sel,tar)}</div></div>
+ <div class="eg2"><section class="card"><div class="eh"><h2>Meter health and maintenance</h2><p class="emut">Every suite meter, FCU meter and floor gateway · offline and warning devices first</p></div>
+  <div class="enmh"><span>${dot('ok')}${mOk} online</span><span>${dot('warn')}${mW} warning</span><span>${dot('off')}${mOff} offline</span><span>${M2.filter(x=>x.d.m==='em').length} suite meters · ${M2.filter(x=>x.d.m==='fm').length} FCU meters · ${M2.filter(x=>x.d.b).length} gateways</span></div>
+  ${devTable(M2.filter(x=>x.st.s!=='ok').sort((a,b)=>(a.st.s==='off'?0:1)-(b.st.s==='off'?0:1)))}
+  <h3 class="eh3">Floor EMS gateways</h3><div class="engw">${M2.filter(x=>x.d.b).sort((a,b)=>a.d.f-b.d.f).map(x=>`<button type="button" data-ea="ping" data-id="${x.d.id}" title="${esc(SL[x.st.s]+(x.st.why?' · '+x.st.why:''))} · tap to ping">${dot(x.st.s==='busy'?'warn':x.st.s)}<b>F${x.d.f}</b><small>${SL[x.st.s]}</small></button>`).join('')}</div><p class="emut" style="margin-top:6px">Schneider EcoStruxure Panel Server PAS600 per floor riser · Modbus TCP to the energy system and the GRMS · tap a gateway to ping it</p></section>
+ <div><section class="card"><div class="eh"><h2>Energy alarms</h2><p class="emut">Acknowledge, assign an engineer or raise a GSMS ticket</p></div>${almTable(enAl)}</section>
+ <section class="card esim"><div class="eh"><h2>Presenter simulations</h2><p class="emut">Make a meter or gateway fail, then fix it from this page</p></div>
+  <div class="esr"><span>Floor ${enF}</span><button type="button" class="rb" data-en="gw">${(E().f['EMS:gw'+enF]||{}).s==='off'?'Restore EMS gateway':'EMS gateway down'}</button></div>
+  <div class="esr"><span>Suite ${enNo}</span><button type="button" class="rb" data-en="mo">Suite meter offline</button><button type="button" class="rb" data-en="ct">CT reversed on FCU-1 meter</button></div></section></div></div>`}
+function suiteCard(x,tar){if(!x)return'';const no=x.q.no,V=229.5+rr(no+':v'+Math.floor(Date.now()/4000),30)/10,pf=.94+rr(no+':pf',4)/100,e=x.e;
+ const mt=[['em','Suite meter · whole suite',x.kw,x.used],['fm1','FCU-1 meter · living',e.a.hvac*.56,x.used*e.a.hvac/(e.a.t||1)*.56],['fm2','FCU-2 meter · bedroom',e.a.hvac*.44,x.used*e.a.hvac/(e.a.t||1)*.44]];
+ return`<section class="card"><div class="eh"><h2>Suite ${no} · meters</h2><p class="emut">${esc(x.q.type||'')}${no===2808?' · live demo suite':''} · without GRMS ${n2(x.base)} kW now</p></div>
+ <div class="etw"><table class="tbl etb"><thead><tr><th>Meter</th><th>Live reading</th><th>Today</th><th></th></tr></thead><tbody>${mt.map(([k,n,kw,kwh])=>{const d=findDev(no+':'+k),st=stat(d),okr=st.s!=='off',neg=st.why&&/Negative/.test(st.why);
+  return`<tr class="es-${st.s}"><td><b>${n}</b><small>${esc(d.m==='em'?'Schneider iEM3255 + CTs':'DIN Modbus meter')} · ${esc(addr(d))}</small><small><span class="nowrap">${dot(st.s)} ${SL[st.s]}</span>${st.why?' · '+esc(st.why):''}</small></td>
+  <td>${okr?`<b>${neg?'−':''}${n2(kw)} kW</b><small>${n1(V)} V · ${n2(kw*1000/(V*pf))} A · PF ${n2(pf)}</small><small>Read ${1+rr(no+k+Math.floor(Date.now()/4000),3)} s ago</small>`:`<b>No data</b><small>Last reading ${ago((E().f[d.id]||{}).t||Date.now())}</small>`}</td>
+  <td>${okr?`${n1(kwh)} kWh<small>${sg(kwh*tar)}</small><small>Register ${n0(18000+rr(no+k,9000)+kwh)} kWh</small>`:'—'}</td>
+  <td class="eact"><button type="button" data-ea="ping" data-id="${d.id}">Ping</button><button type="button" data-en="read" data-v="${d.id}">Read now</button></td></tr>`}).join('')}</tbody></table></div>
+ <div class="ekpis" style="margin-top:10px"><div class="ek"><span>Used today</span><b>${n1(x.used)} <small>kWh</small></b><em>${sg(x.used*tar)}</em></div><div class="ek sv"><span>Saved today</span><b>${n1(Math.max(0,x.without-x.used))} <small>kWh</small></b><em>${sg(Math.max(0,x.without-x.used)*tar)}</em></div></div></section>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-en]');if(!b||!b.closest('#v-eng'))return;const k=b.dataset.en,v=b.dataset.v,e=E(),now=Date.now();
+ if(k==='per'){enPer=v;return render()}
+ if(k==='floor'){enF=+v;const f=hotel().find(q=>q.f===enF);if(f&&!hotel().some(q=>q.no===enNo&&q.f===enF))enNo=f.no;return render()}
+ if(k==='suite'){enNo=+v;return render()}
+ if(k==='read'){const d=findDev(v),st=stat(d);return say(st.s==='off'?`Read ${d.name} · suite ${d.no}: no response from Modbus unit (timeout after 3 tries)`:`Read ${d.name} · suite ${d.no}: registers read in ${40+rr(v+now,60)} ms · values updated`)}
+ if(k==='gw'){const id='EMS:gw'+enF;if((e.f[id]||{}).s==='off'){delete e.f[id];done('Floor EMS gateway F'+enF+' back online');say('Gateway F'+enF+' restored. Its suite meters report again.')}else{e.f[id]={s:'off',why:'Gateway not responding on the network',t:now};done('Floor EMS gateway F'+enF+' down: suite meters on floor '+enF+' not reporting');say('Gateway F'+enF+' is down. Its suite meters show as unreachable and an alarm is raised.')}return}
+ if(k==='mo'){e.f[enNo+':em']={s:'off',why:'No Modbus response · check the RS-485 wiring at the meter',t:now};done('Suite energy meter offline in suite '+enNo,enNo);return say('Suite '+enNo+' meter is offline. Ping it, read it, or raise a GSMS ticket from the alarm.')}
+ if(k==='ct'){e.f[enNo+':fm1']={s:'warn',why:'Negative power reading · CT fitted the wrong way round',t:now};done('FCU-1 meter in suite '+enNo+' reads negative power',enNo);return say('FCU-1 meter in suite '+enNo+' now reads negative power: a typical installation fault.')}});
+setInterval(()=>{if(document.visibilityState!=='visible')return;enSample();if(document.body.dataset.v==='engineering'&&tab==='en'){const a=$('enLive'),t=$('enLiveT'),k=$('enNowK');if(a)a.innerHTML=liveSVG();if(t)t.innerHTML=liveTxt();if(k)k.innerHTML=n0(LIVE[LIVE.length-1].a)+' <small>kW</small>'}},2000);
+const enGo=()=>{try{const t0=sessionStorage.getItem('crockfords-eng-tab');if(t0){tab=t0;sessionStorage.removeItem('crockfords-eng-tab')}}catch(_){}};enGo();window.addEventListener('hashchange',enGo);
+
 let inR=0;function render(force){if(inR){setTimeout(()=>render(true),0);return}inR=1;try{render0(force)}finally{inR=0}}
 function render0(force){const box=$('engBody');if(!box||document.body.dataset.v!=='engineering')return;const ae=document.activeElement;if(!force&&ae&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)&&box.contains(ae))return;const fid=ae&&box.contains(ae)&&ae.id,fsel=fid&&ae.selectionStart!=null&&ae.type!=='number'&&ae.type!=='date'?ae.selectionStart:null;
  const snap=snapshot(),al=alarms(snap);
@@ -2705,7 +2804,7 @@ function render0(force){const box=$('engBody');if(!box||document.body.dataset.v!
  $('etabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-et="${k}" class="${tab===k?'on':''}">${n}${k==='alm'&&al.length?` <em>${al.length}</em>`:''}</button>`).join('');
  const fire=E().fire;
  box.innerHTML=`${msg?`<div class="emsg">${esc(msg)}</div>`:''}${fire&&tab!=='pf'?`<div class="efire-b"><b>FIRE ALARM · FLOOR ${fire.f}</b><span>Activated ${hm(fire.t)} · cause and effect running</span><button type="button" class="rb" data-et="pf">Open fire alarm</button></div>`:''}`+
-  ({ov:()=>ov(snap,al),map:()=>mapTab(snap),net:()=>netTab(snap),light:()=>lightTab(snap),clim:()=>hvTab()+climTab(snap),sl:()=>slTab(snap),av:()=>avTab(snap),pf:()=>pfTab(snap),srv:()=>srvTab(snap),alm:()=>`<section class="card"><div class="eh"><h2>All alarms</h2><p class="emut">Critical first · acknowledge, assign an engineer or raise a GSMS ticket</p></div>${almTable(al)}</section>`,em:()=>emTab(snap),mnt:()=>mntTab(snap),stk:()=>stTab(snap),rpt:()=>rpTab()}[tab])();if(tab==='clim')hvTick();
+  ({ov:()=>ov(snap,al),map:()=>mapTab(snap),net:()=>netTab(snap),light:()=>lightTab(snap),clim:()=>hvTab()+climTab(snap),en:()=>enTab(snap,al),sl:()=>slTab(snap),av:()=>avTab(snap),pf:()=>pfTab(snap),srv:()=>srvTab(snap),alm:()=>`<section class="card"><div class="eh"><h2>All alarms</h2><p class="emut">Critical first · acknowledge, assign an engineer or raise a GSMS ticket</p></div>${almTable(al)}</section>`,em:()=>emTab(snap),mnt:()=>mntTab(snap),stk:()=>stTab(snap),rpt:()=>rpTab()}[tab])();if(tab==='clim')hvTick();
  if(fid){const x=$(fid);if(x){x.focus();if(fsel!=null)try{x.setSelectionRange(fsel,fsel)}catch(_){}}}}
 window.renderEng=render;
 
@@ -2806,7 +2905,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-et],[dat
   else{e.fire={f:fireF,t:now};A.notify('F'+fireF,'emergency',`FIRE ALARM floor ${fireF} · evacuation message on the floor`);
    if(fireF===28){A.ZONES.forEach(([k])=>R.l[k]=100);R.scene='custom';R.sheer=100;R.black=100;R.shade=100;R.music=false;R.tv=true;R.msg='Fire alarm on this floor. Please leave the suite now by the nearest staircase. Do not use the lifts.';R.msgAt=A.now?A.now():'';R.msgRead=null}
    done(`FIRE ALARM floor ${fireF} · lights 100%, curtains open, evacuation message on TVs and iPads, PA evacuation`,'F'+fireF);tab='pf'}render();return}
- if(s==='restore'){e.em=null;e.pm=null;e.st=null;e.hv=null;fv={};emOpen=null;Object.assign(e,{f:seed(),sw:{},proc:{},fire:null,am:{},act:{},fw:null,fwWin:null,stock:{}});e.swaps.forEach(w=>{if(!w.done)w.done=now});if(R.msg&&/Fire alarm/.test(R.msg))R.msg=null;done('Engineering simulations cleared');say('Everything restored to normal.');return}});
+ if(s==='restore'){e.em=null;e.pm=null;e.st=null;e.hv=null;fv={};emOpen=null;Object.assign(e,{f:seed(),sw:{},proc:{},fire:null,am:{},act:{},fw:null,fwWin:null,stock:{},enm:null});enSeed(e);e.swaps.forEach(w=>{if(!w.done)w.done=now});if(R.msg&&/Fire alarm/.test(R.msg))R.msg=null;done('Engineering simulations cleared');say('Everything restored to normal.');return}});
 setInterval(()=>{if(document.body.dataset.v==='engineering'&&document.visibilityState==='visible')render()},5000);
 setInterval(()=>{if(document.body.dataset.v==='engineering'&&tab==='clim'&&document.visibilityState==='visible')hvTick()},1500);
 setInterval(()=>{const s0=S();if(!s0.eng||!s0.eng.em||!s0.eng.em.run)return;if(!emFinish()&&document.body.dataset.v==='engineering'&&tab==='em')render()},1000);
