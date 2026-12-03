@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Room Control">
 <title>Crockfords Suite Control</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -522,6 +526,22 @@ body[data-v=split] .eng,body[data-v=split] .eng2{grid-template-columns:minmax(0,
 .lgn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fbf6ec;border:1px solid #efe2c6;font-size:13.5px;line-height:1.45}.lgn b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
 .lgb .rb.dis{opacity:.55;cursor:not-allowed;background:#f3f4f6;box-shadow:none}.lgb .rb.act.dis{opacity:1;background:#1f8f5a;color:#fff;cursor:default;box-shadow:0 0 0 3px #d8f1e3}.lgn em{font-style:normal;font-weight:700}.lgb .rb.act.dis small{text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}.lgb .rb.dis small{text-transform:none;letter-spacing:0;font-size:11px}
 .lgb .rb.nudge{animation:nudge .35s}@keyframes nudge{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+
+#syncpill{position:fixed;left:14px;bottom:14px;z-index:60;font:600 12px/1 inherit;padding:7px 12px 7px 24px;border-radius:999px;background:#fff;border:1px solid #d3d8de;color:#55606c;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#syncpill::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#9aa3ad}
+#syncpill.on::before{background:#22a35a;box-shadow:0 0 0 3px #d8f1e3}#syncpill.bad::before{background:#e3405f}
+body[data-v=ipad]{background:#000!important;overflow:hidden;height:100vh}
+body[data-v=ipad] header,body[data-v=ipad] .dock,body[data-v=ipad] #syncpill,body[data-v=ipad] #ntoasts,body[data-v=ipad] #npanel{display:none!important}
+body[data-v=ipad] main{padding:0!important;margin:0!important}
+body[data-v=ipad] .view{display:none!important}
+body[data-v=ipad] #v-suite{display:block!important}
+body[data-v=ipad] #v-suite>:not(#row1),body[data-v=ipad] #row1>:not(#rcwrap){display:none!important}
+body[data-v=ipad] #rcwrap{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+body[data-v=ipad] #rcwrap>figcaption{display:none}
+body[data-v=ipad] #rcRoot .rc{border:0!important;border-radius:0!important;box-shadow:none!important}
+body[data-v=ipad] #rcRoot,body[data-v=ipad] #rcRoot>*,body[data-v=ipad] #rcwrap{border-radius:0!important;overflow:hidden}
+body[data-v=ipad] #rcRoot [data-go]{visibility:hidden!important}
+body[data-v=ipad] #rcRoot .rc-sim,body[data-v=ipad] #rcRoot .rc-note{display:none!important}
 </style>
 </head>
 <body data-v="suite" style="color-scheme:light">
@@ -712,7 +732,28 @@ function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.room&&
 S=load();if(!S.notes)S.notes=freshNotes();if(!['Hotel TV','Netflix','Screen casting','Welcome channel','HDMI at desk'].includes(S.room.src))S.room.src='Hotel TV';
 let bc=null;try{bc=new BroadcastChannel(KEY);bc.onmessage=e=>{if(e.data&&e.data.room){S={...e.data,sel:S.sel,floor:S.floor};S.room.tab=keepTab;renderAll()}}}catch(e){}
 let keepTab=S.room.tab;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage(JSON.parse(JSON.stringify(S)))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage(JSON.parse(JSON.stringify(S)))}catch(e){}if(window.SYNC)SYNC.changed()}
+/* ---------- live sync across devices (physical iPad <-> laptop) ---------- */
+window.SYNC=(()=>{if(!/^https?:$/.test(location.protocol))return null;
+ const CID=Math.random().toString(36).slice(2);let v=-1,on=false,busy=false,timer=null,userWin=false,lastLog=null,userAt=0;
+ ['pointerdown','keydown','change'].forEach(e=>addEventListener(e,()=>userAt=Date.now(),true));
+ const pill=document.createElement('div');pill.id='syncpill';pill.textContent='Connecting…';document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(pill));if(document.body)document.body.appendChild(pill);
+ const show=(t,cl)=>{pill.textContent=t;pill.className=cl||''};
+ const strip=()=>{const o={...S};delete o.sel;delete o.floor;return o};
+ const apply=d=>{S={...d.s,sel:S.sel,floor:S.floor};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}lastLog=S.log&&S.log[0]&&S.log[0].n;renderAll()};
+ async function push(){timer=null;if(!on)return;if(busy){timer=setTimeout(push,120);return}busy=true;const force=userWin;userWin=false;
+  try{const r=await fetch('/api/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({base:force?'force':v,from:CID,s:strip()})});const d=await r.json();
+   if(d.ok){v=d.v;show('Live sync on','on')}else if(d.conflict){busy=false;return pull()}}catch(e){show('Live sync: reconnecting','bad')}busy=false}
+ async function pull(){if(!on||busy||timer)return;busy=true;
+  try{const r=await fetch('/api/state?v='+v,{cache:'no-store'});const d=await r.json();
+   if(d.off){on=false;show('Local only','off');busy=false;return}
+   if(d.s&&d.v!==v){v=d.v;if(d.from!==CID)apply(d)}else if(d.v!==undefined)v=d.v;
+   if(v===0){busy=false;userWin=true;return push()}
+   show('Live sync on','on')}catch(e){show('Live sync: reconnecting','bad')}busy=false}
+ setInterval(()=>{if(document.visibilityState==='visible')pull()},1000);
+ setTimeout(()=>{on=true;pull()},300);
+ return{changed(){if(!on)return;const head=S.log&&S.log[0]&&S.log[0].n;const user=Date.now()-userAt<2500;
+   if(!user&&head===lastLog)return;lastLog=head;if(user)userWin=true;if(!timer)timer=setTimeout(push,150)}}})();
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const v=JSON.parse(e.newValue);S={...v,sel:S.sel,floor:S.floor};renderAll()}catch(x){}}});
 function log(r,x){S.log.unshift({t:now(),r:String(r),x,n:Date.now()});S.log=S.log.slice(0,40)}
 const R=()=>S.room;
@@ -1648,10 +1689,10 @@ setInterval(()=>{if(document.visibilityState==='visible'&&document.hasFocus()&&M
 
 /* ---------- fit devices: iPad + remote row, wall panel row ---------- */
 {const row=$('row1'),rw=$('rcwrap'),rc=row&&row.querySelector('.rcol'),wall=$('ipadwrap'),dev=wall&&wall.querySelector('.device');
- const fit=()=>{if(!row||!row.offsetParent)return;const showR=rc&&getComputedStyle(rc).display!=='none',gap=showR?parseFloat(getComputedStyle(row).columnGap)||0:0,a=768/1024,k=showR?531/1825*a:0;
+ const fit=()=>{if(document.body.dataset.v==='ipad'){rw.style.width=Math.min(innerWidth,innerHeight*1024/768)+'px';if(window.APP&&APP.fitRC)APP.fitRC();return}if(!row||!row.offsetParent)return;const showR=rc&&getComputedStyle(rc).display!=='none',gap=showR?parseFloat(getComputedStyle(row).columnGap)||0:0,a=768/1024,k=showR?531/1825*a:0;
   const W1=Math.min(1240,(row.clientWidth-gap)/(1+k));rw.style.width=W1+'px';if(showR)rc.style.width=(k*W1)+'px';if(window.APP&&APP.fitRC)APP.fitRC();
   const ww=Math.min(1240,wall.parentElement.clientWidth),sc=ww/1100;dev.style.transform=`scale(${sc})`;dev.style.left='0px';wall.style.width=ww+'px';wall.style.height=Math.ceil(dev.offsetHeight*sc)+'px'};
- if(row){const ro2=new ResizeObserver(fit);ro2.observe(row);ro2.observe(dev);window.addEventListener('hashchange',()=>requestAnimationFrame(fit));window.fitDevices=fit;fit()}}
+ if(row){const ro2=new ResizeObserver(fit);ro2.observe(row);ro2.observe(dev);window.addEventListener('resize',()=>requestAnimationFrame(fit));window.addEventListener('orientationchange',()=>setTimeout(fit,300));window.addEventListener('hashchange',()=>requestAnimationFrame(fit));window.fitDevices=fit;fit()}}
 /* ---------- Crestron Cevo Mini remote ---------- */
 const IC={spk:'<path d="M4 9v6h4l5 4V5L8 9z"/>',plus:'<path d="M18 9v6M15 12h6"/>',minus:'<path d="M15 12h6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/>',cur:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/>',up:'<path d="M6 15l6-6 6 6"/>',dn:'<path d="M6 9l6 6 6-6"/>'};
 const svgI=(k,cls)=>`<svg viewBox="0 0 24 24" class="${cls||''}">${IC[k]}</svg>`;
@@ -1748,7 +1789,7 @@ function renderRemote(){if(!$('remote'))return;const r=R(),L=RL[rui.layout],t=Da
  setInterval(()=>{const r=R();if(r.tv&&r.playing&&rui.view==='play')r.pos=((r.pos||20)+.4)%100;if($('v-suite').offsetParent)renderRemote()},700)}
 
 /* ---------- views & loop ---------- */
-function setView(){const v=['suite','reception','split','admin'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
+function setView(){const v=['suite','reception','split','admin','ipad'].includes(location.hash.slice(1))?location.hash.slice(1):'suite';const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content=v==='ipad'?'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover':'width=device-width,initial-scale=1';document.body.dataset.v=v;document.querySelectorAll('.views a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));requestAnimationFrame(drawRing)}
 window.addEventListener('hashchange',setView);
 function renderAll(){R().tab=keepTab;renderPanel();renderRec();renderBell();renderAdmin();renderOps();if(typeof renderRemote==='function')renderRemote();if(window.APP&&window.APP.renderRC)window.APP.renderRC();if(typeof renderEnergy==='function')renderEnergy();renderLogic();renderSys()}
 window.APP={T,$,esc,S:()=>S,R,commit,applyScene,ZONES,SCENES,planSVG,renderAll};

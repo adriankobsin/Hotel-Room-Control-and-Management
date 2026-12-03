@@ -56,3 +56,12 @@ README.md     this file
 ## Documentation
 
 The system user manual (integration with Crestron, HVAC, PMS and maintenance systems, guest panel, reception, notifications and admin) is kept as a Claude doc alongside this project.
+
+
+## Live sync between devices (physical iPad + laptop)
+
+Open `/#ipad` on an iPad for the full-screen bedside Room Control. Every screen (iPad page, Room panel,
+Reception, Admin) shares one live state through `api/state.js`, stored in Upstash Redis connected to the
+Vercel project (env vars `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Taps are pushed at once and each screen
+checks for changes every second. Without the database the demo runs per browser, as before
+("Local only" in the bottom-left corner).
