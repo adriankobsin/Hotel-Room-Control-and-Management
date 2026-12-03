@@ -17,6 +17,7 @@
    COLOUR obsidian glass, ivory ink, champagne gold; status hues muted (teal arrival, oxblood DND, slate-blue MUR)
    TYPE Cormorant Garamond display + Jost interface
    LAYOUT panel: plan + scenes left, controls right; reception: tower | floor ring | suite detail, events below; phone stacks */
+.legend .lgsep{margin-left:8px;color:var(--mute)}
 :root{color-scheme:light;--bg:#f4f5f7;--ink:#14181d;--mute:#4b535d;--card:#ffffff;--line:#dfe3e8;--gold:#a8700a;--goldbg:#fdebc2;--vac:#dde1e6;--occ:#f4b942;--out:#fae3ad;--arr:#16c7b0;--dnd:#e3405f;--mur:#3b8cff;--alm:#ff7a2f}
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -1227,7 +1228,7 @@ function renderEnergy(){const box=$('encard');if(!box||!S.hotel)return;const per
  const dt=$('detail');if(dt&&!dt.querySelector('.den'))dt.querySelector('.dt')?.insertAdjacentHTML('beforeend',`<dt class="den">Power now</dt><dd>${f2(e.a.t)} kW</dd><dt>Saved today</dt><dd style="color:#15803d">${f1(ss)} kWh · ${sgd(ss*tariff())}</dd>`);
  // ring mode toggle
  const fh=$('fhead');if(fh&&!fh.querySelector('.eseg'))fh.insertAdjacentHTML('beforeend',`<div class="eseg sm">${[['status','Status'],['energy','Energy']].map(([k,v])=>`<button type="button" class="${(S.ringMode||'status')===k?'on':''}" data-rmode="${k}">${v}</button>`).join('')}</div>`);
- if(S.ringMode==='energy')$('legend').innerHTML=`<span>Power now</span><span class="grad"></span><span>0.2 kW</span><span>1.4 kW +</span><span><i style="background:var(--alm);border-radius:50%"></i>Alert</span>`;
+ if(S.ringMode==='energy')$('legend').innerHTML=`<span>Power now</span><span class="grad"></span><span>0.2 kW</span><span>1.4 kW +</span><span class="lgsep">Dots:</span><span><i style="background:var(--alm);border-radius:50%"></i>Alert</span><span><i style="background:var(--dnd);border-radius:50%"></i>Do not disturb</span><span><i style="background:var(--mur);border-radius:50%"></i>Make up room</span>`;
 }
 function enCol(q){const rm=q.no===2808?R():roomFor(q.no),t=Math.max(0,Math.min(1,(enRoom(rm).a.t-.2)/1.2));const a=[251,243,225],b=[199,121,15];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-per],[data-rmode],[data-jump]');if(!t||!t.closest('#v-rec'))return;const d=t.dataset;
