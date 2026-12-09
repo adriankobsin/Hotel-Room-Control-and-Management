@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* on-screen error report: shows any script error on the device itself (helps on iPads without a debugger) */
+(function(){var shown=0;function show(msg){try{if(shown>4)return;shown++;var b=document.getElementById('jserr');if(!b){b=document.createElement('div');b.id='jserr';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#7a1124;color:#fff;font:13px/1.4 -apple-system,system-ui,sans-serif;padding:10px 14px;border-radius:10px;max-height:40vh;overflow:auto;white-space:pre-wrap';b.onclick=function(){b.remove()};(document.body||document.documentElement).appendChild(b);b.textContent='Script error (tap to hide). Please screenshot this for Wave-AVI.\n'+navigator.userAgent}b.textContent+='\n\u2022 '+msg}catch(_){}}
+window.addEventListener('error',function(e){show((e.message||'error')+' @ line '+(e.lineno||'?')+':'+(e.colno||'?'))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('Promise: '+(r&&r.message||r))});})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -294,11 +300,11 @@ body[data-v=split] .rcol{display:none}
 .hs:active,.hs.pr{background:rgba(244,185,66,.22);box-shadow:0 0 0 2px rgba(244,185,66,.7),0 0 22px rgba(244,185,66,.5)}
 .hs.guide{box-shadow:0 0 0 3px #f4b942,0 0 28px rgba(244,185,66,.8);animation:gpulse 1s ease-in-out infinite}
 @keyframes gpulse{50%{box-shadow:0 0 0 6px rgba(244,185,66,.35),0 0 34px rgba(244,185,66,.9)}}
-.lcd{position:absolute;z-index:2;pointer-events:none;border-radius:999px;background:radial-gradient(120% 140% at 30% 20%,#2b2c30 0%,#0e0f11 72%);display:flex;align-items:center;justify-content:center;gap:6%;color:#f2f2f2;font:500 6cqw/1.1 Jost,system-ui,sans-serif;text-align:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.lcd{position:absolute;z-index:2;pointer-events:none;border-radius:999px;background:radial-gradient(120% 140% at 30% 20%,#2b2c30 0%,#0e0f11 72%);display:flex;align-items:center;justify-content:center;gap:6%;color:#f2f2f2;font:500 13px/1.1 Jost,system-ui,sans-serif;font-size:6cqw;text-align:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .lcd svg{width:44%;height:44%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#lsrc{flex-direction:column;gap:.15em;font-size:6.6cqw}
+#lsrc{flex-direction:column;gap:.15em;font-size:14px;font-size:6.6cqw}
 #lsrc small{font-size:.62em;color:#b4b8bf}
-#lsrc .dots{display:flex;gap:1.8cqw}#lsrc .dots i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#5a5d63}#lsrc .dots i.on{background:#f4b942}
+#lsrc .dots{display:flex;gap:4px;gap:1.8cqw}#lsrc .dots i{width:4px;height:4px;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#5a5d63}#lsrc .dots i.on{background:#f4b942}
 #lsrc.msg span:first-child{color:#f4b942}
 #lmode svg{width:22%;height:58%;opacity:.4}#lmode svg.on{opacity:1;color:#f4b942}
 #lvup,#lvdn{border-radius:50%}
