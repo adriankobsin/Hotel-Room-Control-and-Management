@@ -1,0 +1,18 @@
+{
+  "name": "crockfords-room-ch5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crockfords Tower Room Control for Crestron touch panels (CH5 / HTML5), built from the iPad Room Control in ../index.html",
+  "scripts": {
+    "build": "node build.mjs",
+    "archive": "node build.mjs && ch5-cli archive -p crockfords-room -d dist/crestron -o out && ch5-cli archive -p crockfords-room-demo -d dist/demo -o out",
+    "deploy": "ch5-cli deploy -p -H $PANEL_IP -t touchscreen out/crockfords-room.ch5z"
+  },
+  "devDependencies": {
+    "@crestron/ch5-crcomlib": "2.21.0",
+    "@crestron/ch5-utilities-cli": "2.19.0",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/jost": "5.3.1",
+    "esbuild": "^0.25.0"
+  }
+}

@@ -1,0 +1,525 @@
+[
+ {
+  "type": "d",
+  "join": 1,
+  "key": "in",
+  "dir": "fb",
+  "desc": "Guest checked in (high = occupied suite, low = vacant welcome screen)"
+ },
+ {
+  "type": "d",
+  "join": 2,
+  "key": "balcony",
+  "dir": "fb",
+  "desc": "Balcony door open (climate paused)"
+ },
+ {
+  "type": "d",
+  "join": 3,
+  "key": "eco",
+  "dir": "both",
+  "desc": "Suite eco mode (level)"
+ },
+ {
+  "type": "s",
+  "join": 1,
+  "key": "guest",
+  "dir": "fb",
+  "desc": "Guest name shown on the panel, e.g. \"Ms Laurent\""
+ },
+ {
+  "type": "s",
+  "join": 2,
+  "key": "lang",
+  "dir": "both",
+  "desc": "Guest language code: en, zh, zh-Hant, ja, ko, th, id, ms, vi, hi, fr, de, es, it, pt, ru"
+ },
+ {
+  "type": "s",
+  "join": 3,
+  "key": "event",
+  "dir": "out",
+  "desc": "Text of every guest action, e.g. \"Relax scene\" (for logging and reception notifications)"
+ },
+ {
+  "type": "a",
+  "join": 101,
+  "key": "l.e_dl",
+  "dir": "both",
+  "desc": "Entrance downlights level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 102,
+  "key": "l.l_dl",
+  "dir": "both",
+  "desc": "Living room downlights level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 103,
+  "key": "l.l_strip",
+  "dir": "both",
+  "desc": "Living room cove strip level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 104,
+  "key": "l.l_wall",
+  "dir": "both",
+  "desc": "Living room wall lights level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 105,
+  "key": "l.b_dl",
+  "dir": "both",
+  "desc": "Bedroom downlights level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 106,
+  "key": "l.b_wall",
+  "dir": "both",
+  "desc": "Bedside wall lights level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 107,
+  "key": "l.b_strip",
+  "dir": "both",
+  "desc": "Under-bed strip level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 108,
+  "key": "l.ba_dl",
+  "dir": "both",
+  "desc": "Bathroom downlights level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 109,
+  "key": "l.ba_strip",
+  "dir": "both",
+  "desc": "Vanity mirror strip level, 0–65535 = 0–100 %"
+ },
+ {
+  "type": "a",
+  "join": 110,
+  "key": "cct",
+  "dir": "both",
+  "desc": "Colour temperature in kelvin, 2700–4000"
+ },
+ {
+  "type": "d",
+  "join": 101,
+  "key": "scene.welcome",
+  "dir": "both",
+  "desc": "Welcome scene: panel pulses to recall; processor holds high while it is the active scene"
+ },
+ {
+  "type": "d",
+  "join": 102,
+  "key": "scene.relax",
+  "dir": "both",
+  "desc": "Relax scene: panel pulses to recall; processor holds high while it is the active scene"
+ },
+ {
+  "type": "d",
+  "join": 103,
+  "key": "scene.movie",
+  "dir": "both",
+  "desc": "Movie scene: panel pulses to recall; processor holds high while it is the active scene"
+ },
+ {
+  "type": "d",
+  "join": 104,
+  "key": "scene.read",
+  "dir": "both",
+  "desc": "Read scene: panel pulses to recall; processor holds high while it is the active scene"
+ },
+ {
+  "type": "d",
+  "join": 105,
+  "key": "scene.sleep",
+  "dir": "both",
+  "desc": "Sleep scene: panel pulses to recall; processor holds high while it is the active scene"
+ },
+ {
+  "type": "d",
+  "join": 106,
+  "key": "scene.off",
+  "dir": "both",
+  "desc": "Off scene: panel pulses to recall; processor holds high while it is the active scene"
+ },
+ {
+  "type": "d",
+  "join": 107,
+  "key": "scene.dining",
+  "dir": "both",
+  "desc": "Dining scene: panel pulses to recall; processor holds high while it is the active scene"
+ },
+ {
+  "type": "s",
+  "join": 101,
+  "key": "scene",
+  "dir": "fb",
+  "desc": "Active scene key (welcome, relax, movie, read, sleep, off, dining; empty = custom levels)"
+ },
+ {
+  "type": "d",
+  "join": 201,
+  "key": "tv",
+  "dir": "both",
+  "desc": "TV on (level)"
+ },
+ {
+  "type": "d",
+  "join": 202,
+  "key": "music",
+  "dir": "both",
+  "desc": "Background music on (level)"
+ },
+ {
+  "type": "a",
+  "join": 301,
+  "key": "set",
+  "dir": "both",
+  "desc": "Suite setpoint, °C × 10 (225 = 22.5 °C)"
+ },
+ {
+  "type": "a",
+  "join": 302,
+  "key": "act",
+  "dir": "fb",
+  "desc": "Suite room temperature, °C × 10"
+ },
+ {
+  "type": "a",
+  "join": 303,
+  "key": "hum",
+  "dir": "fb",
+  "desc": "Relative humidity, %"
+ },
+ {
+  "type": "a",
+  "join": 304,
+  "key": "mode",
+  "dir": "both",
+  "desc": "Suite mode: 0 off, 1 cool",
+  "enum": [
+   "off",
+   "cool"
+  ]
+ },
+ {
+  "type": "a",
+  "join": 305,
+  "key": "fan",
+  "dir": "both",
+  "desc": "Suite fan: 0 auto, 1 low, 2 medium, 3 high",
+  "enum": [
+   "auto",
+   "low",
+   "medium",
+   "high"
+  ]
+ },
+ {
+  "type": "a",
+  "join": 311,
+  "key": "zc.Living.set",
+  "dir": "both",
+  "desc": "Living setpoint, °C × 10"
+ },
+ {
+  "type": "a",
+  "join": 321,
+  "key": "zc.Living.act",
+  "dir": "fb",
+  "desc": "Living room temperature, °C × 10"
+ },
+ {
+  "type": "a",
+  "join": 331,
+  "key": "zc.Living.mode",
+  "dir": "both",
+  "desc": "Living mode: 0 off, 1 cool",
+  "enum": [
+   "off",
+   "cool"
+  ]
+ },
+ {
+  "type": "a",
+  "join": 341,
+  "key": "zc.Living.fan",
+  "dir": "both",
+  "desc": "Living fan: 0 auto, 1 low, 2 medium, 3 high",
+  "enum": [
+   "auto",
+   "low",
+   "medium",
+   "high"
+  ]
+ },
+ {
+  "type": "d",
+  "join": 311,
+  "key": "zc.Living.eco",
+  "dir": "both",
+  "desc": "Living eco (level)"
+ },
+ {
+  "type": "a",
+  "join": 312,
+  "key": "zc.Bedroom.set",
+  "dir": "both",
+  "desc": "Bedroom setpoint, °C × 10"
+ },
+ {
+  "type": "a",
+  "join": 322,
+  "key": "zc.Bedroom.act",
+  "dir": "fb",
+  "desc": "Bedroom room temperature, °C × 10"
+ },
+ {
+  "type": "a",
+  "join": 332,
+  "key": "zc.Bedroom.mode",
+  "dir": "both",
+  "desc": "Bedroom mode: 0 off, 1 cool",
+  "enum": [
+   "off",
+   "cool"
+  ]
+ },
+ {
+  "type": "a",
+  "join": 342,
+  "key": "zc.Bedroom.fan",
+  "dir": "both",
+  "desc": "Bedroom fan: 0 auto, 1 low, 2 medium, 3 high",
+  "enum": [
+   "auto",
+   "low",
+   "medium",
+   "high"
+  ]
+ },
+ {
+  "type": "d",
+  "join": 312,
+  "key": "zc.Bedroom.eco",
+  "dir": "both",
+  "desc": "Bedroom eco (level)"
+ },
+ {
+  "type": "a",
+  "join": 313,
+  "key": "zc.Bathroom.set",
+  "dir": "both",
+  "desc": "Bathroom setpoint, °C × 10"
+ },
+ {
+  "type": "a",
+  "join": 323,
+  "key": "zc.Bathroom.act",
+  "dir": "fb",
+  "desc": "Bathroom room temperature, °C × 10"
+ },
+ {
+  "type": "a",
+  "join": 333,
+  "key": "zc.Bathroom.mode",
+  "dir": "both",
+  "desc": "Bathroom mode: 0 off, 1 cool",
+  "enum": [
+   "off",
+   "cool"
+  ]
+ },
+ {
+  "type": "a",
+  "join": 343,
+  "key": "zc.Bathroom.fan",
+  "dir": "both",
+  "desc": "Bathroom fan: 0 auto, 1 low, 2 medium, 3 high",
+  "enum": [
+   "auto",
+   "low",
+   "medium",
+   "high"
+  ]
+ },
+ {
+  "type": "d",
+  "join": 313,
+  "key": "zc.Bathroom.eco",
+  "dir": "both",
+  "desc": "Bathroom eco (level)"
+ },
+ {
+  "type": "a",
+  "join": 401,
+  "key": "sheer",
+  "dir": "both",
+  "desc": "Sheer curtains position, 0–65535 = closed–open (panel sends a target; processor reports the position)"
+ },
+ {
+  "type": "d",
+  "join": 401,
+  "key": "cm.sheer.open",
+  "dir": "both",
+  "desc": "Sheer curtains open: panel pulses; processor holds high while opening"
+ },
+ {
+  "type": "d",
+  "join": 411,
+  "key": "cm.sheer.close",
+  "dir": "both",
+  "desc": "Sheer curtains close: panel pulses; processor holds high while closing"
+ },
+ {
+  "type": "d",
+  "join": 421,
+  "key": "cm.sheer.stop",
+  "dir": "out",
+  "desc": "Sheer curtains stop: panel pulses"
+ },
+ {
+  "type": "a",
+  "join": 402,
+  "key": "black",
+  "dir": "both",
+  "desc": "Blackout curtains position, 0–65535 = closed–open (panel sends a target; processor reports the position)"
+ },
+ {
+  "type": "d",
+  "join": 402,
+  "key": "cm.black.open",
+  "dir": "both",
+  "desc": "Blackout curtains open: panel pulses; processor holds high while opening"
+ },
+ {
+  "type": "d",
+  "join": 412,
+  "key": "cm.black.close",
+  "dir": "both",
+  "desc": "Blackout curtains close: panel pulses; processor holds high while closing"
+ },
+ {
+  "type": "d",
+  "join": 422,
+  "key": "cm.black.stop",
+  "dir": "out",
+  "desc": "Blackout curtains stop: panel pulses"
+ },
+ {
+  "type": "a",
+  "join": 403,
+  "key": "shade",
+  "dir": "both",
+  "desc": "Bathroom roller shade position, 0–65535 = closed–open (panel sends a target; processor reports the position)"
+ },
+ {
+  "type": "d",
+  "join": 403,
+  "key": "cm.shade.open",
+  "dir": "both",
+  "desc": "Bathroom roller shade open: panel pulses; processor holds high while opening"
+ },
+ {
+  "type": "d",
+  "join": 413,
+  "key": "cm.shade.close",
+  "dir": "both",
+  "desc": "Bathroom roller shade close: panel pulses; processor holds high while closing"
+ },
+ {
+  "type": "d",
+  "join": 423,
+  "key": "cm.shade.stop",
+  "dir": "out",
+  "desc": "Bathroom roller shade stop: panel pulses"
+ },
+ {
+  "type": "d",
+  "join": 501,
+  "key": "dnd",
+  "dir": "both",
+  "desc": "Do not disturb (level)"
+ },
+ {
+  "type": "d",
+  "join": 502,
+  "key": "mur",
+  "dir": "both",
+  "desc": "Make up room (level)"
+ },
+ {
+  "type": "d",
+  "join": 503,
+  "key": "request",
+  "dir": "out",
+  "desc": "Pulses when the guest sends a request from the guest directory (text on serial 501)"
+ },
+ {
+  "type": "s",
+  "join": 501,
+  "key": "request",
+  "dir": "out",
+  "desc": "Last guest directory request, e.g. \"In-suite dining · bedside iPad\""
+ },
+ {
+  "type": "s",
+  "join": 502,
+  "key": "msg",
+  "dir": "fb",
+  "desc": "Message from reception (empty = none)"
+ },
+ {
+  "type": "s",
+  "join": 503,
+  "key": "msgAt",
+  "dir": "fb",
+  "desc": "Time the message was sent, e.g. \"14:05\""
+ },
+ {
+  "type": "d",
+  "join": 504,
+  "key": "msgRead",
+  "dir": "out",
+  "desc": "Pulses when the guest taps \"Thank you\" on the message"
+ },
+ {
+  "type": "d",
+  "join": 601,
+  "key": "alarm.on",
+  "dir": "both",
+  "desc": "Alarm clock on (level)"
+ },
+ {
+  "type": "d",
+  "join": 602,
+  "key": "alarm.wake",
+  "dir": "both",
+  "desc": "Wake with lights and curtains (level)"
+ },
+ {
+  "type": "a",
+  "join": 601,
+  "key": "alarm.h",
+  "dir": "both",
+  "desc": "Alarm hour 0–23"
+ },
+ {
+  "type": "a",
+  "join": 602,
+  "key": "alarm.m",
+  "dir": "both",
+  "desc": "Alarm minute 0–59"
+ }
+]
